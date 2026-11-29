@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#120d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Gladiator Cut • Roman Arena Workout & Progress Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+          },
+          colors: {
+            obsidian: '#0f0b14',
+            arena: '#181220',
+            stonecard: '#1e1726',
+            imperial: '#991b1b',
+            crimson: '#dc2626',
+            royal: '#581c87',
+            bronze: '#b45309',
+            gold: '#f59e0b',
+            travertine: '#f5efe6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Hide horizontal scrollbar on day pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom Roman Gold Checkbox */
+    .gladiator-check:checked {
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      border-color: #fde68a;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+    .gladiator-check:checked + svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Roman Meander / Greek Key SVG Border Strip */
+    .roman-meander-border {
+      height: 8px;
+      width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='8' viewBox='0 0 32 8'%3E%3Cpath d='M0 7h12V1H4v4h4V3H6v1h1V2H5v4h6V0H0v1h10v5H0v1zm16 0h16V6H22V1h-6v6h2V3h2v2h-1v1h2V2h-4v4h14v1z' fill='%23d97706' fill-opacity='0.45'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
+
+    /* Rich Imperial Arena Background */
+    body {
+      background-color: #0f0b14;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(153, 27, 27, 0.28) 0%, transparent 55%),
+        radial-gradient(circle at 15% 35%, rgba(88, 28, 135, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 85% 65%, rgba(217, 119, 6, 0.16) 0%, transparent 50%);
+      color: #f4f4f5;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-28 relative overflow-x-hidden selection:bg-amber-500 selection:text-black">
+
+  <!-- FIXED ROMAN ARENA & GODS BACKGROUND ILLUSTRATIONS -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none" aria-hidden="true">
+    <!-- Radiant Sunburst of Sol Invictus / Mars behind Colosseum -->
+    <svg class="absolute top-12 left-1/2 -translate-x-1/2 w-[680px] h-[680px] opacity-[0.09] text-amber-400" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="110" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" />
+      <circle cx="200" cy="200" r="155" stroke="currentColor" stroke-width="1" />
+      <g stroke="currentColor" stroke-width="1.2">
+        <line x1="200" y1="10" x2="200" y2="390" />
+        <line x1="10" y1="200" x2="390" y2="200" />
+        <line x1="65" y1="65" x2="335" y2="335" />
+        <line x1="335" y1="65" x2="65" y2="335" />
+        <line x1="115" y1="25" x2="285" y2="375" />
+        <line x1="285" y1="25" x2="115" y2="375" />
+        <line x1="25" y1="115" x2="375" y2="285" />
+        <line x1="375" y1="115" x2="25" y2="285" />
+      </g>
+    </svg>
+
+    <!-- Classical Corinthian Marble Pillars Framing Left & Right Edges -->
+    <svg class="hidden sm:block fixed left-0 top-16 h-[88vh] w-16 opacity-[0.12] text-amber-200" viewBox="0 0 80 600" preserveAspectRatio="none" fill="currentColor">
+      <!-- Capital -->
+      <path d="M5 10h70v10H5zM10 20h60l-8 18H18z" />
+      <circle cx="12" cy="26" r="6" />
+      <circle cx="68" cy="26" r="6" />
+      <!-- Fluted Shaft -->
+      <rect x="20" y="38" width="40" height="530" fill-opacity="0.65" />
+      <rect x="25" y="42" width="4" height="522" fill="#0f0b14" />
+      <rect x="34" y="42" width="4" height="522" fill="#0f0b14" />
+      <rect x="43" y="42" width="4" height="522" fill="#0f0b14" />
+      <rect x="52" y="42" width="4" height="522" fill="#0f0b14" />
+      <!-- Base -->
+      <path d="M14 568h52v12H14zM8 580h64v14H8z" />
+    </svg>
+
+    <svg class="hidden sm:block fixed right-0 top-16 h-[88vh] w-16 opacity-[0.12] text-amber-200" viewBox="0 0 80 600" preserveAspectRatio="none" fill="currentColor">
+      <path d="M5 10h70v10H5zM10 20h60l-8 18H18z" />
+      <circle cx="12" cy="26" r="6" />
+      <circle cx="68" cy="26" r="6" />
+      <rect x="20" y="38" width="40" height="530" fill-opacity="0.65" />
+      <rect x="25" y="42" width="4" height="522" fill="#0f0b14" />
+      <rect x="34" y="42" width="4" height="522" fill="#0f0b14" />
+      <rect x="43" y="42" width="4" height="522" fill="#0f0b14" />
+      <rect x="52" y="42" width="4" height="522" fill="#0f0b14" />
+      <path d="M14 568h52v12H14zM8 580h64v14H8z" />
+    </svg>
+
+    <!-- Crossed Gladius Swords & Imperial Shield Watermark in Center -->
+    <svg class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/4 w-[380px] h-[380px] opacity-[0.06] text-amber-500" viewBox="0 0 200 200" fill="currentColor">
+      <!-- Sword 1 -->
+      <path d="M35 20L45 20L155 155L165 148L170 153L157 166L175 184L169 190L151 172L138 185L133 180L140 170L25 35Z" />
+      <!-- Sword 2 -->
+      <path d="M165 20L155 20L45 155L35 148L30 153L43 166L25 184L31 190L49 172L62 185L67 180L60 170L175 35Z" />
+      <!-- Scutum / Round Shield Boss -->
+      <circle cx="100" cy="100" r="38" fill="none" stroke="currentColor" stroke-width="6" />
+      <circle cx="100" cy="100" r="14" />
+    </svg>
+
+    <!-- Roman Colosseum Arches Silhouette anchored along the bottom -->
+    <svg class="fixed bottom-12 left-1/2 -translate-x-1/2 w-full max-w-4xl h-44 opacity-[0.14] text-amber-600" viewBox="0 0 800 180" preserveAspectRatio="xMidYMax slice" fill="currentColor">
+      <!-- Stepped Colosseum Tiers -->
+      <path d="M40 180V65h140V42h200V25h240v35h140v120H40zm30-15h26v-32c0-7 6-13 13-13s13 6 13 13v32h26v-32c0-7 6-13 13-13s13 6 13 13v32h26v-32c0-7 6-13 13-13s13 6 13 13v32h26v-32c0-7 6-13 13-13s13 6 13 13v32h26v-32c0-7 6-13 13-13s13 6 13 13v32h26v-32c0-7 6-13 13-13s13 6 13 13v32h26v-32c0-7 6-13 13-13s13 6 13 13v32h26v-32c0-7 6-13 13-13s13 6 13 13v32h26v-32c0-7 6-13 13-13s13 6 13 13v32h26v-32c0-7 6-13 13-13s13 6 13 13v32h26v-32c0-7 6-13 13-13s13 6 13 13v32h30V80H70v85zm140-65h26V72c0-7 6-13 13-13s13 6 13 13v28h26V72c0-7 6-13 13-13s13 6 13 13v28h26V72c0-7 6-13 13-13s13 6 13 13v28h26V72c0-7 6-13 13-13s13 6 13 13v28h26V72c0-7 6-13 13-13s13 6 13 13v28h26V72c0-7 6-13 13-13s13 6 13 13v28h26V65H210v35z"/>
+    </svg>
+  </div>
+
+  <!-- TOP IMPERIAL HEADER BAR -->
+  <header class="sticky top-0 z-30 bg-[#120d18]/92 backdrop-blur-md border-b border-amber-500/30 shadow-lg shadow-black/40">
+    <div class="roman-meander-border"></div>
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Crested Roman Gladiator Helmet Emblem -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-600 to-red-800 p-[1.5px] shadow-lg shadow-amber-600/30 shrink-0">
+          <div class="w-full h-full rounded-[10px] bg-gradient-to-b from-red-950 to-zinc-950 flex items-center justify-center">
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+              <!-- Plume Crest + Corinthian/Gladiator Visor -->
+              <path d="M12 2C7.5 2 4 5.2 4 9.5c0 .8.1 1.5.4 2.2L6 10.5C6 7.3 8.6 5 12 5s6 2.3 6 5.5l1.6 1.2c.3-.7.4-1.4.4-2.2C20 5.2 16.5 2 12 2zm0 4.5c-2.8 0-5 2.1-5 4.8V16l3.5 5v-6.5H9v-2h6v2h-1.5V21l3.5-5v-4.7c0-2.7-2.2-4.8-5-4.8z"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-display font-black text-base sm:text-lg tracking-wider bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 bg-clip-text text-transparent leading-none">
+              GLADIATOR CUT
+            </h1>
+            <span class="text-[9px] font-display font-bold px-1.5 py-0.5 rounded bg-red-900/70 text-amber-300 border border-amber-500/40 tracking-widest">SPQR</span>
+          </div>
+          <p class="text-[11px] text-amber-200/80 font-medium tracking-wide mt-0.5">Forge of Mars • V-Taper & Shred</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openInstallModal()" class="p-2 rounded-xl bg-gradient-to-b from-zinc-800 to-zinc-900 border border-amber-500/40 text-amber-200 hover:border-amber-400 transition text-xs font-semibold flex items-center gap-1.5 shadow-sm" title="Install as App">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span class="hidden sm:inline">Install App</span>
+        </button>
+        <button onclick="openResetModal()" class="px-2.5 py-2 rounded-xl bg-red-950/60 border border-red-700/50 text-red-200 hover:bg-red-900/70 hover:text-white transition text-xs font-semibold" title="Reset Weekly Checkmarks">
+          New Week
+        </button>
+      </div>
+    </div>
+
+    <!-- Day Selector Pills -->
+    <nav class="max-w-2xl mx-auto px-4 pb-2.5 flex gap-1.5 overflow-x-auto no-scrollbar" id="dayTabs">
+      <!-- Populated dynamically by JS -->
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="relative z-10 flex-1 max-w-2xl w-full mx-auto px-4 pt-4">
+    
+    <!-- WORKOUT VIEW -->
+    <section id="workoutView" class="space-y-4">
+      
+      <!-- Imperial Arena Day Banner -->
+      <div class="rounded-2xl p-[1.5px] bg-gradient-to-r from-amber-500/60 via-red-600/60 to-purple-600/60 shadow-2xl shadow-red-950/40">
+        <div class="bg-gradient-to-br from-[#231424] via-[#191221] to-[#120e18] rounded-[15px] p-4 relative overflow-hidden">
+          <!-- Decorative Laurel Wreath Watermark inside Card -->
+          <svg class="absolute -right-4 -bottom-4 w-32 h-32 text-amber-400/10 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M50 88c-18-5-32-22-32-43 0-12 5-23 13-31-2 8-1 16 3 23-6-4-10-10-11-17-3 10-1 21 6 29-7-2-13-7-16-14 0 11 5 21 14 27-7 0-14-3-19-8 3 11 11 19 22 22-6 2-13 2-19-1 6 8 16 12 27 11l12 2zm0 0c18-5 32-22 32-43 0-12-5-23-13-31 2 8 1 16-3 23 6-4 10-10 11-17 3 10 1 21-6 29 7-2 13-7 16-14 0 11-5 21-14 27 7 0 14-3 19-8-3 11-11 19-22 22 6 2 13 2 19-1-6 8-16 12-27 11l-12 2z"/>
+          </svg>
+
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span id="dayBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-display font-bold uppercase tracking-widest bg-gradient-to-r from-red-900/90 to-amber-900/80 text-amber-200 border border-amber-400/40">
+                  MONDAY
+                </span>
+                <span id="romanGodTag" class="text-[10px] font-display font-semibold text-purple-300/90 tracking-wider uppercase">
+                  • Temple of Mars
+                </span>
+              </div>
+              <h2 id="dayTitle" class="font-display text-lg sm:text-xl font-extrabold text-amber-50 leading-tight">
+                Upper Push (Chest, Shoulders, Triceps)
+              </h2>
+              <p id="daySubtitle" class="text-xs text-zinc-300/90 mt-1">
+                Heavy progressive overload + high-output boxing finisher.
+              </p>
+            </div>
+            <div class="text-right shrink-0 bg-black/35 border border-amber-500/25 rounded-xl px-2.5 py-1.5">
+              <span id="progressPercent" class="font-display text-lg font-black text-amber-400 leading-none">0%</span>
+              <p id="progressCount" class="text-[10px] text-amber-200/70 font-semibold mt-0.5">0/0 Done</p>
+            </div>
+          </div>
+
+          <!-- Imperial Crimson & Gold Progress Bar -->
+          <div class="w-full h-3 bg-black/50 border border-amber-500/20 rounded-full overflow-hidden mt-3.5 p-0.5 relative z-10">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-red-600 via-amber-500 to-yellow-300 rounded-full transition-all duration-300 shadow-[0_0_10px_rgba(245,158,11,0.5)]" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strength & Hypertrophy Section -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L9 9H2l5.5 4.2L5.5 21 12 16.5 18.5 21l-2-7.8L22 9h-7L12 2z"/>
+            </svg>
+            Strength & Hypertrophy Trials
+          </h3>
+          <span class="text-[11px] text-amber-200/60 font-medium">Log lbs & sets</span>
+        </div>
+        <div id="strengthList" class="space-y-3">
+          <!-- Exercise Cards injected via JS -->
+        </div>
+      </div>
+
+      <!-- Conditioning & Fat Loss Finisher Section -->
+      <div class="space-y-2.5 pt-1">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-red-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/>
+            </svg>
+            Arena Conditioning & Fat Shred
+          </h3>
+          <span class="text-[11px] text-red-300/70 font-medium">Bag • T70 • Yesoul</span>
+        </div>
+        <div id="conditioningList" class="space-y-3">
+          <!-- Conditioning Cards injected via JS -->
+        </div>
+      </div>
+
+      <!-- Custom Exercises Added for This Day (if any) -->
+      <div id="customSection" class="space-y-2.5 pt-1 hidden">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-purple-400" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            </svg>
+            Bonus Gladiator Trials (Custom)
+          </h3>
+          <span class="text-[11px] text-purple-300/70 font-medium">Added by you</span>
+        </div>
+        <div id="customList" class="space-y-3">
+          <!-- Custom Exercise Cards injected via JS -->
+        </div>
+      </div>
+
+      <!-- PROMINENT "+ ADD CUSTOM EXERCISE" BUTTON AT BOTTOM OF EACH DAY -->
+      <div class="pt-1">
+        <button onclick="openAddExerciseModal()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-purple-950/80 via-[#241633] to-amber-950/70 hover:from-purple-900/90 hover:to-amber-900/80 border-2 border-dashed border-amber-500/50 hover:border-amber-400 text-amber-200 font-bold text-xs sm:text-sm tracking-wide transition flex items-center justify-center gap-2.5 shadow-lg active:scale-[0.99]">
+          <span class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-zinc-950 flex items-center justify-center font-black text-lg leading-none shadow-md">
+            +
+          </span>
+          <span class="font-display tracking-wider uppercase">Add Custom Workout to <span id="addBtnDayName">Monday</span></span>
+        </button>
+      </div>
+
+      <!-- Log Workout Action Button -->
+      <div class="pt-2 pb-4">
+        <button onclick="logCurrentDayWorkout()" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-red-700 via-amber-600 to-amber-500 hover:from-red-600 hover:to-amber-400 active:scale-[0.99] text-zinc-950 font-display font-black text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-amber-600/25 border border-amber-300/50 transition flex items-center justify-center gap-2">
+          <svg class="w-5 h-5 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Record Victory & Log Session to History
+        </button>
+      </div>
+    </section>
+
+    <!-- PROGRESS HISTORY VIEW -->
+    <section id="historyView" class="hidden space-y-4">
+      <div class="rounded-2xl p-[1.5px] bg-gradient-to-r from-amber-500/50 via-purple-600/50 to-red-600/50">
+        <div class="bg-[#191221] rounded-[15px] p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="font-display text-lg font-extrabold text-amber-100">Chronicles of Strength</h2>
+              <p class="text-xs text-zinc-300/80">Your logged battles, weights & personal records.</p>
+            </div>
+            <span id="totalLogsBadge" class="px-3 py-1 rounded-xl bg-gradient-to-r from-amber-500/20 to-red-500/20 text-amber-300 text-xs font-display font-bold border border-amber-500/40">
+              0 Victories
+            </span>
+          </div>
+
+          <!-- Filter by Exercise -->
+          <div class="mt-3">
+            <label for="exerciseFilter" class="block text-[11px] font-semibold uppercase tracking-wider text-amber-300/80 mb-1.5">
+              Filter Weight Progression by Exercise
+            </label>
+            <select id="exerciseFilter" onchange="renderHistory()" class="w-full bg-[#100b16] border border-amber-500/30 rounded-xl px-3 py-2.5 text-sm text-amber-50 focus:outline-none focus:border-amber-400">
+              <option value="ALL">All Completed Sessions</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtered Exercise Progression Summary -->
+      <div id="progressionSummary" class="hidden bg-gradient-to-r from-[#241527] to-[#1b1324] border border-amber-400/50 rounded-2xl p-4 shadow-lg">
+        <!-- Injected dynamically when a specific exercise is selected -->
+      </div>
+
+      <!-- History Feed -->
+      <div id="historyList" class="space-y-3">
+        <!-- History cards injected dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM IMPERIAL NAVIGATION BAR -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#120d18]/95 backdrop-blur-md border-t border-amber-500/30 px-4 py-2 shadow-[0_-8px_25px_rgba(0,0,0,0.6)]">
+    <div class="max-w-2xl mx-auto grid grid-cols-2 gap-2.5">
+      <button id="navWorkoutBtn" onclick="switchView('workout')" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-red-500/20 border border-amber-500/40 text-amber-300 font-display font-bold text-xs tracking-wide transition">
+        <svg class="w-5 h-5 mb-0.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+        </svg>
+        Arena Plan
+      </button>
+      <button id="navHistoryBtn" onclick="switchView('history')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-amber-200 font-display font-semibold text-xs tracking-wide transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+        </svg>
+        Victory Log
+      </button>
+    </div>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div id="toastContent" class="bg-gradient-to-r from-[#261424] to-[#1a1222] border border-amber-400 text-amber-100 px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-bold flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+      <span id="toastMessage">Saved!</span>
+    </div>
+  </div>
+
+  <!-- ADD CUSTOM EXERCISE MODAL -->
+  <div id="addExerciseModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-[#21162b] to-[#140e1b] border border-amber-500/50 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-500/20 pb-3">
+        <div>
+          <span class="text-[10px] font-display font-bold uppercase tracking-widest text-amber-400">Custom Arena Trial</span>
+          <h3 class="font-display font-extrabold text-base text-white">Add Workout to <span id="modalDayLabel" class="text-amber-300">Monday</span></h3>
+        </div>
+        <button onclick="closeModal('addExerciseModal')" class="w-8 h-8 rounded-lg bg-zinc-800/80 text-zinc-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <form id="customExerciseForm" onsubmit="handleAddCustomExercise(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-200/80 mb-1">
+            Exercise / Workout Name *
+          </label>
+          <input type="text" id="customExName" required placeholder="e.g. Cable Hammer Curls, Barbell Shrugs, Jump Rope"
+            class="w-full bg-[#0f0b14] border border-amber-500/35 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-200/80 mb-1">
+              Target Sets × Reps
+            </label>
+            <input type="text" id="customExTarget" placeholder="e.g. 3 × 12 reps"
+              class="w-full bg-[#0f0b14] border border-amber-500/35 focus:border-amber-400 rounded-xl px-3 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-200/80 mb-1">
+              Default Sets / Rounds
+            </label>
+            <input type="number" inputmode="numeric" id="customExDefaultSets" value="3" min="1" max="50"
+              class="w-full bg-[#0f0b14] border border-amber-500/35 focus:border-amber-400 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none text-center" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-200/80 mb-1">
+              Equipment / Station
+            </label>
+            <select id="customExGear" class="w-full bg-[#0f0b14] border border-amber-500/35 focus:border-amber-400 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+              <option value="Mikolo Barbell & Rack">Mikolo Barbell & Rack</option>
+              <option value="Dual 1:1 Cables">Dual 1:1 Cables</option>
+              <option value="Pull-Up Bar / Bench">Pull-Up Bar / Bench</option>
+              <option value="Heavy Boxing Bag">Heavy Boxing Bag</option>
+              <option value="T70 Famistar Treadmill">T70 Famistar Treadmill</option>
+              <option value="Yesoul Stationary Bike">Yesoul Stationary Bike</option>
+              <option value="Bodyweight / Other">Bodyweight / Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-200/80 mb-1">
+              Tracking Type
+            </label>
+            <select id="customExType" class="w-full bg-[#0f0b14] border border-amber-500/35 focus:border-amber-400 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+              <option value="strength">Weights (lbs & Sets)</option>
+              <option value="conditioning">Cardio / Bag (Time & Rounds)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('addExerciseModal')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs">
+            Cancel
+          </button>
+          <button type="submit" class="py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-zinc-950 font-display font-extrabold text-xs uppercase tracking-wider shadow-lg">
+            + Add to Plan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- INSTALL PWA INSTRUCTIONS MODAL -->
+  <div id="installModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-[#21162b] to-[#140e1b] border border-amber-500/50 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-base text-amber-400">Install on Android / iOS</h3>
+        <button onclick="closeModal('installModal')" class="text-zinc-400 hover:text-white p-1">✕</button>
+      </div>
+      <p class="text-xs text-zinc-200 leading-relaxed">
+        Install <strong>Gladiator Cut</strong> onto your phone's home screen so it runs full-screen like a native APK app and keeps all your lifts saved offline:
+      </p>
+      <div class="bg-[#0f0b14] border border-amber-500/25 rounded-xl p-3.5 space-y-2.5 text-xs text-zinc-200">
+        <div class="flex items-start gap-2.5">
+          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">1</span>
+          <p>Open this page in <strong>Google Chrome</strong> (Android) or <strong>Safari</strong> (iPhone).</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">2</span>
+          <p>Tap the <strong>three-dots menu (⋮)</strong> in the top-right corner of Chrome (or Share icon on iOS).</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">3</span>
+          <p>Tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p>
+        </div>
+      </div>
+      <button onclick="closeModal('installModal')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-display font-bold text-xs uppercase tracking-wider">
+        Hail Caesar • Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- RESET WEEK CONFIRMATION MODAL -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-[#21162b] to-[#140e1b] border border-red-500/40 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <h3 class="font-display text-base font-extrabold text-amber-100">Begin New Arena Week?</h3>
+      <p class="text-xs text-zinc-300 leading-relaxed">
+        This clears all checkmarks across Monday–Sunday for a fresh week while <strong>preserving your saved weights, sets, custom exercises, and victory history</strong> so you can beat last week's numbers!
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="closeModal('resetModal')" class="py-2.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs">
+          Cancel
+        </button>
+        <button onclick="confirmResetWeek()" class="py-2.5 rounded-xl bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-display font-bold text-xs uppercase">
+          Reset Week
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. PROGRAM DATA (GLADIATOR CUT PLAN)
+    // ==========================================
+    const WORKOUT_PLAN = [
+      {
+        id: 'mon',
+        short: 'Mon',
+        name: 'Monday',
+        deity: 'Temple of Mars • God of War',
+        title: 'Upper Push (Chest, Shoulders, Triceps)',
+        subtitle: 'Heavy progressive overload + high-output boxing bag finisher.',
+        strength: [
+          { id: 'mon_1', name: 'Flat Barbell Bench Press', target: '4 × 6–8 reps', gear: 'Mikolo Barbell & Bench', defaultSets: '4' },
+          { id: 'mon_2', name: 'Incline Barbell Bench Press', target: '3 × 8–10 reps', gear: 'Mikolo Barbell & Incline Bench', defaultSets: '3' },
+          { id: 'mon_3', name: 'Standing Overhead Press (OHP)', target: '3 × 8–10 reps', gear: 'Mikolo Barbell', defaultSets: '3' },
+          { id: 'mon_4', name: 'Mid-Pulley Cable Chest Flyes', target: '3 × 12–15 reps', gear: 'Dual 1:1 Cables', defaultSets: '3' },
+          { id: 'mon_5', name: 'Cable Lateral Raises', target: '4 × 12–15 reps', gear: 'Low Pulley D-Handle', defaultSets: '4' },
+          { id: 'mon_6', name: 'V-Bar Cable Tricep Pushdowns', target: '3 × 12–15 reps', gear: 'High Pulley V-Bar', defaultSets: '3' },
+        ],
+        conditioning: [
+          { id: 'mon_c1', name: 'Boxing Bag HIIT Rounds', target: '6 rounds × 2 min work / 1 min rest (18m)', gear: 'Heavy Boxing Bag', defaultSets: '6' }
+        ]
+      },
+      {
+        id: 'tue',
+        short: 'Tue',
+        name: 'Tuesday',
+        deity: 'Forge of Hercules • Titan Back',
+        title: 'Gladiator Back & Biceps (Width & Thickness)',
+        subtitle: 'Carve the V-taper with heavy rows, lat pulldowns & incline cardio.',
+        strength: [
+          { id: 'tue_1', name: 'Pull-Ups (or Heavy Wide Lat Pulldowns)', target: '4 × 6–10 reps', gear: 'Pull-Up Bar / High Pulley', defaultSets: '4' },
+          { id: 'tue_2', name: 'Bent-Over Barbell Rows', target: '4 × 8–10 reps', gear: 'Mikolo Barbell', defaultSets: '4' },
+          { id: 'tue_3', name: 'Seated Close-Grip Cable Rows', target: '3 × 10–12 reps', gear: 'Low Pulley V-Bar', defaultSets: '3' },
+          { id: 'tue_4', name: 'Straight-Arm Cable Pushdowns', target: '3 × 12–15 reps', gear: 'High Pulley Lat Bar', defaultSets: '3' },
+          { id: 'tue_5', name: 'Face Pulls (Rear Delts & Upper Back)', target: '4 × 15 reps', gear: 'High/Mid Pulley', defaultSets: '4' },
+          { id: 'tue_6', name: 'Barbell Curls superset High Cable Curls', target: '3 × 10–12 reps', gear: 'Barbell + Dual High Cables', defaultSets: '3' },
+        ],
+        conditioning: [
+          { id: 'tue_c1', name: 'T70 Treadmill High-Incline Walk', target: '20–25 mins @ 3.0–3.5 mph, 8–12% incline', gear: 'T70 Famistar Treadmill', defaultSets: '1' }
+        ]
+      },
+      {
+        id: 'wed',
+        short: 'Wed',
+        name: 'Wednesday',
+        deity: 'Pillars of Atlas • Lower Power',
+        title: 'Lower Body & Core',
+        subtitle: 'Dense leg power, posterior chain & weighted cable core.',
+        strength: [
+          { id: 'wed_1', name: 'Barbell Back Squats', target: '4 × 6–8 reps', gear: 'Mikolo Rack & Barbell', defaultSets: '4' },
+          { id: 'wed_2', name: 'Romanian Deadlifts (RDLs)', target: '3 × 8–10 reps', gear: 'Mikolo Barbell', defaultSets: '3' },
+          { id: 'wed_3', name: 'Bulgarian Split Squats', target: '3 × 10 reps / leg', gear: 'Barbell & Bench', defaultSets: '3' },
+          { id: 'wed_4', name: 'Cable Pull-Throughs', target: '3 × 12–15 reps', gear: 'Low Pulley', defaultSets: '3' },
+          { id: 'wed_5', name: 'Hanging Leg Raises', target: '3 × 12–15 reps', gear: 'Rack Pull-Up Bar', defaultSets: '3' },
+          { id: 'wed_6', name: 'Kneeling Cable Crunches', target: '3 × 15 reps', gear: 'High Pulley', defaultSets: '3' },
+        ],
+        conditioning: [
+          { id: 'wed_c1', name: 'Yesoul Stationary Bike Flush', target: '15 mins steady cadence (75–85 RPM)', gear: 'Yesoul Stationary Bike', defaultSets: '1' }
+        ]
+      },
+      {
+        id: 'thu',
+        short: 'Thu',
+        name: 'Thursday',
+        deity: 'Messenger Mercury • Speed & Agility',
+        title: 'Active Recovery & Conditioning',
+        subtitle: 'Decompress the spine, bulletproof core & burn fat without joint stress.',
+        strength: [
+          { id: 'thu_1', name: 'Weighted or Bodyweight Dead Hangs', target: '3 × 30–45 sec', gear: 'Rack Pull-Up Bar', defaultSets: '3' },
+          { id: 'thu_2', name: 'Cable Pallof Presses (Anti-Rotation)', target: '3 × 12 reps / side', gear: 'Mid Pulley D-Handle', defaultSets: '3' },
+        ],
+        conditioning: [
+          { id: 'thu_c1', name: 'Yesoul Bike Sprint Intervals', target: '15 mins (30s hard sprint / 60s easy)', gear: 'Yesoul Stationary Bike', defaultSets: '10' },
+          { id: 'thu_c2', name: 'Technical Boxing Bag Rounds', target: '4 rounds × 3 min footwork & combos', gear: 'Heavy Boxing Bag', defaultSets: '4' }
+        ]
+      },
+      {
+        id: 'fri',
+        short: 'Fri',
+        name: 'Friday',
+        deity: 'Vulcan’s Anvil • Armor & Arms',
+        title: 'Upper Body Hybrid (Back Priority + Arms)',
+        subtitle: 'Second weekly back hit for dense traps, lats & shredded arms.',
+        strength: [
+          { id: 'fri_1', name: 'Rack Pulls (Bar set below knees)', target: '4 × 6–8 reps', gear: 'Mikolo Spotter Arms', defaultSets: '4' },
+          { id: 'fri_2', name: 'Neutral-Grip Chin-Ups or Lat Pulldowns', target: '3 × 8–12 reps', gear: 'Pull-Up Bar / High Pulley', defaultSets: '3' },
+          { id: 'fri_3', name: 'Single-Arm Cable Rows', target: '3 × 10–12 reps / arm', gear: 'Mid Pulley D-Handle', defaultSets: '3' },
+          { id: 'fri_4', name: 'Incline Bench Cable Flyes', target: '3 × 12–15 reps', gear: 'Low Pulleys + Incline Bench', defaultSets: '3' },
+          { id: 'fri_5', name: 'Cable Upright Rows superset Rear Delt Flyes', target: '3 × 12–15 reps', gear: 'Dual Cables', defaultSets: '3' },
+          { id: 'fri_6', name: 'Overhead Cable Tricep Ext. superset Hammer Curls', target: '3 × 12–15 reps', gear: 'High/Low Cables', defaultSets: '3' },
+        ],
+        conditioning: [
+          { id: 'fri_c1', name: 'T70 Treadmill Sprint Intervals', target: '10 rounds × 30s sprint / 60s walk (15m)', gear: 'T70 Famistar Treadmill', defaultSets: '10' }
+        ]
+      },
+      {
+        id: 'sat',
+        short: 'Sat',
+        name: 'Saturday',
+        deity: 'Colosseum Arena • Champion Trial',
+        title: 'Posterior Chain & Gladiator Conditioning',
+        subtitle: 'Heavy deadlifts, yoke traps & the ultimate bag + bike metabolic circuit.',
+        strength: [
+          { id: 'sat_1', name: 'Conventional Deadlifts', target: '3 × 5–6 reps (Heavy)', gear: 'Mikolo Barbell & Bumper Plates', defaultSets: '3' },
+          { id: 'sat_2', name: 'Barbell Hip Thrusts', target: '3 × 10–12 reps', gear: 'Barbell & Bench', defaultSets: '3' },
+          { id: 'sat_3', name: 'Barbell Reverse or Walking Lunges', target: '3 × 10 reps / leg', gear: 'Mikolo Barbell', defaultSets: '3' },
+          { id: 'sat_4', name: 'Heavy Barbell Shrugs', target: '4 × 10–12 reps', gear: 'Mikolo Barbell', defaultSets: '4' },
+          { id: 'sat_5', name: 'Cable Woodchoppers (High-to-Low)', target: '3 × 12 reps / side', gear: 'High Pulley D-Handle', defaultSets: '3' },
+        ],
+        conditioning: [
+          { id: 'sat_c1', name: 'Gladiator Bag & Bike Circuit', target: '4 rounds: 90s Bag + 90s Bike Sprint + 60s Rest', gear: 'Boxing Bag + Yesoul Bike', defaultSets: '4' }
+        ]
+      },
+      {
+        id: 'sun',
+        short: 'Sun',
+        name: 'Sunday',
+        deity: 'Elysian Fields • Restoration',
+        title: 'Full Rest & Recovery',
+        subtitle: 'Grow & recover. Hit protein target (0.8–1g/lb) and 7–9 hours of sleep.',
+        strength: [
+          { id: 'sun_1', name: 'Full Body Mobility & Stretching', target: '15–20 mins light flow', gear: 'Bodyweight', defaultSets: '1' }
+        ],
+        conditioning: [
+          { id: 'sun_c1', name: 'Optional Easy Recovery Walk', target: '20–30 mins low intensity', gear: 'Outdoor / T70 Treadmill', defaultSets: '1' }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. STATE & LOCALSTORAGE MANAGEMENT
+    // ==========================================
+    const STORAGE_KEY = 'gladiator_cut_state_v1';
+    const HISTORY_KEY = 'gladiator_cut_history_v1';
+    const CUSTOM_EX_KEY = 'gladiator_cut_custom_exercises_v1';
+
+    // Determine current day of week automatically (0=Sun -> index 6, 1=Mon -> index 0)
+    const jsDay = new Date().getDay();
+    const initialDayIndex = jsDay === 0 ? 6 : jsDay - 1;
+    let activeDayIndex = initialDayIndex;
+
+    // Load saved exercise inputs, custom exercises & history
+    let workoutState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    let historyLogs = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+    let customExercises = JSON.parse(localStorage.getItem(CUSTOM_EX_KEY)) || {};
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(workoutState));
+    }
+
+    function saveHistory() {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(historyLogs));
+    }
+
+    function saveCustomExercises() {
+      localStorage.setItem(CUSTOM_EX_KEY, JSON.stringify(customExercises));
+    }
+
+    function getCustomExercisesForDay(dayId) {
+      return customExercises[dayId] || [];
+    }
+
+    function getAllExercisesForDay(day) {
+      return [
+        ...day.strength,
+        ...day.conditioning,
+        ...getCustomExercisesForDay(day.id)
+      ];
+    }
+
+    function getExerciseData(exId, defaultSets = '') {
+      if (!workoutState[exId]) {
+        workoutState[exId] = {
+          checked: false,
+          weight: '',
+          sets: defaultSets,
+          notes: ''
+        };
+      }
+      return workoutState[exId];
+    }
+
+    // ==========================================
+    // 3. UI RENDERING FUNCTIONS
+    // ==========================================
+    function renderDayTabs() {
+      const container = document.getElementById('dayTabs');
+      container.innerHTML = '';
+
+      WORKOUT_PLAN.forEach((day, idx) => {
+        const allItems = getAllExercisesForDay(day);
+        const completedCount = allItems.filter(item => getExerciseData(item.id).checked).length;
+        const isAllDone = allItems.length > 0 && completedCount === allItems.length;
+        const isActive = idx === activeDayIndex;
+
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          activeDayIndex = idx;
+          renderDayTabs();
+          renderActiveDay();
+        };
+
+        btn.className = `flex-1 min-w-[48px] py-2 px-2.5 rounded-xl text-xs font-display font-bold transition flex flex-col items-center justify-center border ${
+          isActive
+            ? 'bg-gradient-to-b from-amber-400 to-amber-600 text-zinc-950 border-amber-200 shadow-lg shadow-amber-500/25'
+            : 'bg-[#1a1324]/90 text-amber-100/75 border-amber-500/20 hover:border-amber-400/50 hover:text-amber-100'
+        }`;
+
+        btn.innerHTML = `
+          <span>${day.short}</span>
+          <span class="w-1.5 h-1.5 rounded-full mt-1 ${
+            isAllDone
+              ? (isActive ? 'bg-zinc-950' : 'bg-emerald-400')
+              : completedCount > 0
+              ? (isActive ? 'bg-red-900' : 'bg-amber-400')
+              : 'bg-transparent'
+          }"></span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function createExerciseCard(item, isConditioning = false, isCustom = false) {
+      const data = getExerciseData(item.id, item.defaultSets);
+      const card = document.createElement('div');
+      card.className = `rounded-2xl border p-3.5 transition-all duration-200 shadow-md ${
+        data.checked
+          ? 'bg-[#16111d]/80 border-amber-500/45'
+          : isCustom
+          ? 'bg-gradient-to-br from-[#22162e] to-[#191222] border-purple-500/40'
+          : 'bg-gradient-to-br from-[#1f1729] to-[#171120] border-amber-500/20'
+      }`;
+
+      const weightLabel = isConditioning ? 'Speed / Res / Time' : 'Weight (lbs)';
+      const weightPlaceholder = isConditioning ? 'e.g. 10% / 18m' : '0';
+      const setsLabel = isConditioning ? 'Rounds' : 'Sets';
+
+      card.innerHTML = `
+        <div class="flex items-start gap-3">
+          <!-- Custom Roman Gold Checkbox -->
+          <label class="relative flex items-center justify-center w-7 h-7 mt-0.5 shrink-0 cursor-pointer">
+            <input type="checkbox" ${data.checked ? 'checked' : ''} 
+              onchange="toggleExercise('${item.id}', this.checked)"
+              class="gladiator-check peer appearance-none w-7 h-7 rounded-xl border-2 border-amber-500/50 bg-[#0f0b14] transition cursor-pointer" />
+            <svg class="w-4 h-4 text-zinc-950 pointer-events-none absolute opacity-0 transform scale-75 transition-all duration-150" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </label>
+
+          <!-- Exercise Info -->
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="text-sm font-bold leading-snug transition ${
+                data.checked ? 'line-through text-zinc-500' : 'text-amber-50'
+              }">${escapeHtml(item.name)}</h4>
+              ${isCustom ? `
+                <button onclick="deleteCustomExercise('${item.id}')" class="shrink-0 px-2 py-0.5 rounded-lg bg-red-950/70 hover:bg-red-900 border border-red-700/40 text-red-300 text-[10px] font-bold transition" title="Remove Custom Exercise">
+                  Delete
+                </button>
+              ` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
+              <span class="text-[11px] font-semibold text-amber-400">${escapeHtml(item.target)}</span>
+              <span class="text-amber-500/40 text-[10px]">•</span>
+              <span class="text-[11px] text-purple-200/75">${escapeHtml(item.gear)}</span>
+            </div>
+
+            <!-- Weight / Sets / Notes Input Grid -->
+            <div class="grid grid-cols-12 gap-2 mt-3 pt-2.5 border-t border-amber-500/15">
+              <div class="col-span-5">
+                <label class="block text-[10px] font-semibold uppercase tracking-wider text-amber-200/60 mb-1">${weightLabel}</label>
+                <input type="${isConditioning ? 'text' : 'number'}" inputmode="${isConditioning ? 'text' : 'decimal'}"
+                  value="${escapeHtml(data.weight)}"
+                  placeholder="${weightPlaceholder}"
+                  oninput="updateField('${item.id}', 'weight', this.value)"
+                  class="w-full bg-[#0f0b14] border border-amber-500/25 focus:border-amber-400 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white placeholder-zinc-600 focus:outline-none" />
+              </div>
+              <div class="col-span-3">
+                <label class="block text-[10px] font-semibold uppercase tracking-wider text-amber-200/60 mb-1">${setsLabel}</label>
+                <input type="number" inputmode="numeric"
+                  value="${escapeHtml(data.sets)}"
+                  placeholder="${escapeHtml(item.defaultSets)}"
+                  oninput="updateField('${item.id}', 'sets', this.value)"
+                  class="w-full bg-[#0f0b14] border border-amber-500/25 focus:border-amber-400 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white placeholder-zinc-600 focus:outline-none text-center" />
+              </div>
+              <div class="col-span-4">
+                <label class="block text-[10px] font-semibold uppercase tracking-wider text-amber-200/60 mb-1">Reps / Note</label>
+                <input type="text"
+                  value="${escapeHtml(data.notes)}"
+                  placeholder="e.g. 8,8,7"
+                  oninput="updateField('${item.id}', 'notes', this.value)"
+                  class="w-full bg-[#0f0b14] border border-amber-500/25 focus:border-amber-400 rounded-xl px-2.5 py-1.5 text-xs text-amber-50 placeholder-zinc-600 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderActiveDay() {
+      const day = WORKOUT_PLAN[activeDayIndex];
+      document.getElementById('dayBadge').textContent = day.name;
+      document.getElementById('romanGodTag').textContent = `• ${day.deity}`;
+      document.getElementById('dayTitle').textContent = day.title;
+      document.getElementById('daySubtitle').textContent = day.subtitle;
+      document.getElementById('addBtnDayName').textContent = day.name;
+
+      const strengthContainer = document.getElementById('strengthList');
+      const condContainer = document.getElementById('conditioningList');
+      const customSection = document.getElementById('customSection');
+      const customContainer = document.getElementById('customList');
+
+      strengthContainer.innerHTML = '';
+      condContainer.innerHTML = '';
+      customContainer.innerHTML = '';
+
+      day.strength.forEach(item => {
+        strengthContainer.appendChild(createExerciseCard(item, false, false));
+      });
+
+      day.conditioning.forEach(item => {
+        condContainer.appendChild(createExerciseCard(item, true, false));
+      });
+
+      const dayCustomItems = getCustomExercisesForDay(day.id);
+      if (dayCustomItems.length > 0) {
+        customSection.classList.remove('hidden');
+        dayCustomItems.forEach(item => {
+          customContainer.appendChild(createExerciseCard(item, item.isConditioning === true, true));
+        });
+      } else {
+        customSection.classList.add('hidden');
+      }
+
+      updateProgressBar();
+    }
+
+    function updateProgressBar() {
+      const day = WORKOUT_PLAN[activeDayIndex];
+      const allItems = getAllExercisesForDay(day);
+      const total = allItems.length;
+      const done = allItems.filter(i => getExerciseData(i.id).checked).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById('progressPercent').textContent = `${pct}%`;
+      document.getElementById('progressCount').textContent = `${done}/${total} Done`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    // ==========================================
+    // 4. CUSTOM EXERCISE & INTERACTION HANDLERS
+    // ==========================================
+    function openAddExerciseModal() {
+      const day = WORKOUT_PLAN[activeDayIndex];
+      document.getElementById('modalDayLabel').textContent = day.name;
+      document.getElementById('customExName').value = '';
+      document.getElementById('customExTarget').value = '';
+      document.getElementById('customExDefaultSets').value = '3';
+      document.getElementById('addExerciseModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('customExName').focus(), 100);
+    }
+
+    function handleAddCustomExercise(e) {
+      e.preventDefault();
+      const day = WORKOUT_PLAN[activeDayIndex];
+      const name = document.getElementById('customExName').value.trim();
+      if (!name) return;
+
+      const targetInput = document.getElementById('customExTarget').value.trim();
+      const defaultSets = document.getElementById('customExDefaultSets').value.trim() || '3';
+      const gear = document.getElementById('customExGear').value;
+      const type = document.getElementById('customExType').value;
+
+      const newEx = {
+        id: `custom_${day.id}_${Date.now()}`,
+        name: name,
+        target: targetInput || `${defaultSets} sets`,
+        gear: gear,
+        defaultSets: defaultSets,
+        isConditioning: type === 'conditioning'
+      };
+
+      if (!customExercises[day.id]) {
+        customExercises[day.id] = [];
+      }
+      customExercises[day.id].push(newEx);
+      saveCustomExercises();
+
+      closeModal('addExerciseModal');
+      renderActiveDay();
+      renderDayTabs();
+      populateExerciseFilter();
+      showToast(`Added "${name}" to ${day.name}!`);
+    }
+
+    function deleteCustomExercise(exId) {
+      const day = WORKOUT_PLAN[activeDayIndex];
+      if (!customExercises[day.id]) return;
+
+      customExercises[day.id] = customExercises[day.id].filter(ex => ex.id !== exId);
+      delete workoutState[exId];
+      saveCustomExercises();
+      saveState();
+
+      renderActiveDay();
+      renderDayTabs();
+      populateExerciseFilter();
+      showToast('Custom exercise removed.');
+    }
+
+    function toggleExercise(id, isChecked) {
+      const data = getExerciseData(id);
+      data.checked = isChecked;
+      saveState();
+      renderActiveDay();
+      renderDayTabs();
+    }
+
+    function updateField(id, field, value) {
+      const data = getExerciseData(id);
+      data[field] = value;
+      saveState();
+    }
+
+    function logCurrentDayWorkout() {
+      const day = WORKOUT_PLAN[activeDayIndex];
+      const allItems = getAllExercisesForDay(day);
+
+      const loggedEntries = allItems
+        .map(item => {
+          const d = getExerciseData(item.id, item.defaultSets);
+          const isCond = day.conditioning.some(c => c.id === item.id) || item.isConditioning === true;
+          return {
+            id: item.id,
+            name: item.name,
+            checked: d.checked,
+            weight: d.weight.trim(),
+            sets: d.sets.trim(),
+            notes: d.notes.trim(),
+            isConditioning: isCond
+          };
+        })
+        .filter(entry => entry.checked || entry.weight !== '' || entry.notes !== '');
+
+      if (loggedEntries.length === 0) {
+        showToast('Check off at least one exercise or enter weight first!');
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      const logRecord = {
+        logId: Date.now(),
+        date: dateStr,
+        isoDate: now.toISOString(),
+        dayName: day.name,
+        dayTitle: day.title,
+        entries: loggedEntries
+      };
+
+      historyLogs.unshift(logRecord);
+      saveHistory();
+      populateExerciseFilter();
+      showToast(`Victory recorded! ${day.name} logged to History.`);
+    }
+
+    // ==========================================
+    // 5. HISTORY & PROGRESSION TRACKING
+    // ==========================================
+    function populateExerciseFilter() {
+      const select = document.getElementById('exerciseFilter');
+      const currentVal = select.value;
+      select.innerHTML = '<option value="ALL">All Completed Sessions</option>';
+
+      WORKOUT_PLAN.forEach(day => {
+        const group = document.createElement('optgroup');
+        group.label = `${day.name} — ${day.title}`;
+        getAllExercisesForDay(day).forEach(ex => {
+          const opt = document.createElement('option');
+          opt.value = ex.id;
+          opt.textContent = ex.name;
+          group.appendChild(opt);
+        });
+        select.appendChild(group);
+      });
+
+      if (currentVal) select.value = currentVal;
+    }
+
+    function renderHistory() {
+      const filterVal = document.getElementById('exerciseFilter').value;
+      const listContainer = document.getElementById('historyList');
+      const summaryBox = document.getElementById('progressionSummary');
+      document.getElementById('totalLogsBadge').textContent = `${historyLogs.length} Victor${historyLogs.length === 1 ? 'y' : 'ies'}`;
+
+      listContainer.innerHTML = '';
+
+      if (historyLogs.length === 0) {
+        summaryBox.classList.add('hidden');
+        listContainer.innerHTML = `
+          <div class="bg-[#191221]/80 border border-dashed border-amber-500/30 rounded-2xl p-8 text-center">
+            <p class="font-display text-sm font-bold text-amber-200">No Victories Recorded Yet</p>
+            <p class="text-xs text-zinc-400 mt-1">Complete your trials on the Arena Plan and tap "Record Victory & Log Session" to chronicle your strength gains.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (filterVal === 'ALL') {
+        summaryBox.classList.add('hidden');
+        historyLogs.forEach(log => {
+          const card = document.createElement('div');
+          card.className = 'bg-gradient-to-br from-[#1f1729] to-[#16101e] border border-amber-500/25 rounded-2xl p-4 space-y-2.5 shadow-md';
+
+          const rowsHtml = log.entries.map(e => `
+            <div class="flex items-center justify-between text-xs py-1.5 border-b border-amber-500/10 last:border-none gap-2">
+              <span class="font-medium text-amber-50 truncate">${escapeHtml(e.name)}</span>
+              <span class="shrink-0 font-bold text-amber-400">
+                ${e.weight ? (e.isConditioning ? escapeHtml(e.weight) : escapeHtml(e.weight) + ' lbs') : '✓'}
+                ${e.sets ? ` × ${escapeHtml(e.sets)} sets` : ''}
+                ${e.notes ? ` (${escapeHtml(e.notes)})` : ''}
+              </span>
+            </div>
+          `).join('');
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="text-[10px] font-display font-bold uppercase tracking-wider text-amber-400">${escapeHtml(log.date)}</span>
+                <h4 class="font-display text-sm font-extrabold text-white">${escapeHtml(log.dayTitle)}</h4>
+              </div>
+              <button onclick="deleteHistoryLog(${log.logId})" class="text-zinc-500 hover:text-red-400 text-xs p-1" title="Delete Entry">✕</button>
+            </div>
+            <div class="pt-1">${rowsHtml}</div>
+          `;
+          listContainer.appendChild(card);
+        });
+      } else {
+        const matches = [];
+        historyLogs.forEach(log => {
+          const found = log.entries.find(e => e.id === filterVal);
+          if (found) {
+            matches.push({ date: log.date, ...found });
+          }
+        });
+
+        if (matches.length === 0) {
+          summaryBox.classList.add('hidden');
+          listContainer.innerHTML = `
+            <div class="bg-[#191221]/80 border border-amber-500/20 rounded-2xl p-6 text-center text-xs text-zinc-400">
+              No logged history for this specific exercise yet.
+            </div>
+          `;
+          return;
+        }
+
+        const numericWeights = matches
+          .map(m => parseFloat(m.weight))
+          .filter(n => !isNaN(n));
+        const maxWeight = numericWeights.length > 0 ? Math.max(...numericWeights) : null;
+
+        summaryBox.classList.remove('hidden');
+        summaryBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-display font-bold uppercase tracking-wider text-amber-400">Arena Record</span>
+              <h4 class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(matches[0].name)}</h4>
+            </div>
+            ${maxWeight !== null ? `
+              <div class="text-right bg-gradient-to-br from-amber-500/25 to-red-600/25 border border-amber-400/50 px-3 py-1.5 rounded-xl">
+                <span class="block text-[10px] font-display uppercase font-bold text-amber-300">Max Load PR</span>
+                <span class="font-display text-sm font-black text-white">${maxWeight} lbs</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        matches.forEach(m => {
+          const item = document.createElement('div');
+          item.className = 'bg-[#1c1426] border border-amber-500/20 rounded-xl px-4 py-3 flex items-center justify-between';
+          item.innerHTML = `
+            <div>
+              <p class="text-xs font-bold text-amber-50">${escapeHtml(m.date)}</p>
+              ${m.notes ? `<p class="text-[11px] text-purple-200/70 mt-0.5">Notes/Reps: ${escapeHtml(m.notes)}</p>` : ''}
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-extrabold text-amber-400">${m.weight ? (m.isConditioning ? escapeHtml(m.weight) : escapeHtml(m.weight) + ' lbs') : 'Completed'}</span>
+              ${m.sets ? `<span class="block text-[11px] text-zinc-400">${escapeHtml(m.sets)} sets/rounds</span>` : ''}
+            </div>
+          `;
+          listContainer.appendChild(item);
+        });
+      }
+    }
+
+    function deleteHistoryLog(logId) {
+      historyLogs = historyLogs.filter(l => l.logId !== logId);
+      saveHistory();
+      renderHistory();
+      showToast('Session removed from history.');
+    }
+
+    // ==========================================
+    // 6. NAVIGATION, MODALS & UTILITIES
+    // ==========================================
+    function switchView(view) {
+      const workoutView = document.getElementById('workoutView');
+      const historyView = document.getElementById('historyView');
+      const navWorkout = document.getElementById('navWorkoutBtn');
+      const navHistory = document.getElementById('navHistoryBtn');
+      const dayTabs = document.getElementById('dayTabs');
+
+      if (view === 'workout') {
+        workoutView.classList.remove('hidden');
+        historyView.classList.add('hidden');
+        dayTabs.classList.remove('hidden');
+        navWorkout.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-red-500/20 border border-amber-500/40 text-amber-300 font-display font-bold text-xs tracking-wide transition';
+        navHistory.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-amber-200 font-display font-semibold text-xs tracking-wide transition';
+      } else {
+        workoutView.classList.add('hidden');
+        historyView.classList.remove('hidden');
+        dayTabs.classList.add('hidden');
+        navHistory.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-red-500/20 border border-amber-500/40 text-amber-300 font-display font-bold text-xs tracking-wide transition';
+        navWorkout.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-amber-200 font-display font-semibold text-xs tracking-wide transition';
+        populateExerciseFilter();
+        renderHistory();
+      }
+    }
+
+    function openInstallModal() {
+      document.getElementById('installModal').classList.remove('hidden');
+    }
+
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function confirmResetWeek() {
+      Object.keys(workoutState).forEach(key => {
+        workoutState[key].checked = false;
+      });
+      saveState();
+      closeModal('resetModal');
+      renderDayTabs();
+      renderActiveDay();
+      showToast('Checkmarks cleared for the new arena week!');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Dynamic Web App Manifest injection for Android "Add to Home Screen" PWA support
+    function setupPWAManifest() {
+      const manifest = {
+        name: 'Gladiator Cut Workout Tracker',
+        short_name: 'Gladiator Cut',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#0f0b14',
+        theme_color: '#120d18',
+        description: 'Mikolo Squat Rack, T70 Treadmill, Yesoul Bike & Boxing Bag Tracker',
+        icons: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23991b1b'/%3E%3Cpath d='M50 15L20 27v25c0 21 13 40 30 45 17-5 30-24 30-45V27L50 15z' fill='%23f59e0b'/%3E%3C/svg%3E",
+            sizes: '192x192',
+            type: 'image/svg+xml'
+          }
+        ]
+      };
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+      document.head.appendChild(link);
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      setupPWAManifest();
+      renderDayTabs();
+      renderActiveDay();
+      populateExerciseFilter();
+    });
+  </script>
+</body>
+</html>
