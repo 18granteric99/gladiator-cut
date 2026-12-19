@@ -595,4 +595,39 @@
       const name = document.getElementById("newExName").value.trim();
       const target = document.getElementById("newExTarget").value.trim() || "Custom";
       const setCount = Math.max(1, Math.min(10, parseInt(document.getElementById("newExSets").value, 10) || 3));
- 
+      if (!name) return;
+
+      state.days[currentDay].exercises.push({
+        id: `${currentDay}_custom_${Date.now()}`,
+        name,
+        target,
+        sets: Array.from({ length: setCount }, () => ({ weight: "", reps: "", done: false }))
+      });
+      saveState();
+      document.getElementById("addModal").classList.remove("open");
+      renderDay();
+    };
+
+    document.getElementById("resetWeekBtn").onclick = () => {
+      if (!confirm("Uncheck all sets for the new week? Your previous weights and reps will stay pre-filled.")) return;
+      DAYS.forEach(d => {
+        state.days[d].exercises.forEach(ex => {
+          ex.sets.forEach(s => { s.done = false; });
+        });
+      });
+      saveState();
+      renderDay();
+    };
+
+    document.getElementById("saveSessionBtn").onclick = () => {
+      const dateStr = new Date().toLocaleDateString();
+      state.history.unshift({ day: currentDay, date: dateStr, snapshot: JSON.parse(JSON.stringify(state.days[currentDay].exercises)) });
+      saveState();
+      alert(`Saved ${currentDay} session for ${dateStr}!`);
+    };
+
+    renderTabs();
+    renderDay();
+  </script>
+</body>
+</html>
