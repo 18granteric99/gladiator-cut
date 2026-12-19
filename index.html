@@ -3,85 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1a0f0e" />
+  <meta name="theme-color" content="#1a0c0e" />
   <title>Gladiator Cut — Home Workout Tracker</title>
   <style>
     :root {
-      --bg-dark: #120b0a;
-      --bg-card: rgba(29, 17, 15, 0.92);
+      --bg-dark: #12090b;
+      --bg-card: rgba(30, 15, 18, 0.88);
       --gold: #d4af37;
-      --gold-light: #f3d266;
-      --crimson: #8b1e1e;
-      --crimson-bright: #b32626;
-      --text-main: #f5efe6;
-      --text-muted: #b8a898;
-      --border: rgba(212, 175, 55, 0.32);
+      --gold-light: #f6d872;
+      --gold-dim: rgba(212, 175, 55, 0.35);
+      --crimson: #8f1d24;
+      --crimson-bright: #b8252f;
+      --purple: #3b1742;
+      --text-main: #f8f1e5;
+      --text-muted: #c2b09c;
       --done: #2e7d32;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
       background-color: var(--bg-dark);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
+      position: relative;
+      overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(139, 30, 30, 0.35), transparent 55%),
+        radial-gradient(circle at 50% -10%, rgba(184, 37, 47, 0.42), transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(59, 23, 66, 0.45), transparent 50%),
+        radial-gradient(circle at 15% 75%, rgba(212, 175, 55, 0.16), transparent 45%),
         repeating-linear-gradient(
           90deg,
           rgba(212, 175, 55, 0.03) 0px,
           rgba(212, 175, 55, 0.03) 1px,
           transparent 1px,
-          transparent 28px
+          transparent 36px
         );
+    }
+
+    /* Fixed Roman/Greek Background Illustration Layer */
+    .roman-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .pillar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 32px;
+      opacity: 0.22;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .pillar-left { left: 0; }
+    .pillar-right { right: 0; transform: scaleX(-1); }
+
+    .colosseum-art {
+      position: fixed;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, 115vw);
+      opacity: 0.18;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Greek Key / Meander Top Strip */
+    .meander-strip {
+      height: 10px;
+      width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='10' viewBox='0 0 32 10'%3E%3Cpath d='M0 9h12V2H5v4h4V4H7v1h1V3H6v3h5V1H0m16 8h12V2h-7v4h4V4h-2v1h1V3h-2v3h5V1H16' fill='none' stroke='%23d4af37' stroke-width='1.2' stroke-opacity='0.75'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-color: #160a0d;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: linear-gradient(180deg, rgba(26, 12, 11, 0.98), rgba(18, 11, 10, 0.94));
+      background: linear-gradient(180deg, rgba(28, 12, 16, 0.96), rgba(18, 9, 11, 0.92));
       border-bottom: 2px solid var(--gold);
-      padding: 14px 16px 12px;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
     }
 
-    .header-top {
+    .header-inner {
+      padding: 12px 16px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.5));
+    }
+
     h1 {
-      font-size: 1.25rem;
-      letter-spacing: 1px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--gold-light);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
     .subtitle {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       margin-top: 2px;
+      letter-spacing: 0.3px;
     }
 
     .btn-small {
-      background: transparent;
+      background: rgba(212, 175, 55, 0.1);
       border: 1px solid var(--gold);
       color: var(--gold-light);
       padding: 6px 10px;
       border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       cursor: pointer;
     }
-
-    .btn-small:active { background: rgba(212, 175, 55, 0.2); }
+    .btn-small:active { background: rgba(212, 175, 55, 0.25); }
 
     .day-tabs {
+      position: relative;
+      z-index: 10;
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -92,41 +157,74 @@
 
     .day-tab {
       flex: 0 0 auto;
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
+      background: rgba(30, 15, 18, 0.82);
+      border: 1px solid var(--gold-dim);
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-family: Georgia, serif;
+      font-size: 0.84rem;
       font-weight: 700;
+      letter-spacing: 0.5px;
       cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
     }
     .day-tab.active {
-      background: linear-gradient(135deg, var(--crimson), #5e1212);
-      border-color: var(--gold);
+      background: linear-gradient(135deg, var(--crimson-bright), var(--purple));
+      border-color: var(--gold-light);
       color: var(--gold-light);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
     }
 
-    main { padding: 12px 16px; max-width: 720px; margin: 0 auto; }
+    main {
+      position: relative;
+      z-index: 10;
+      padding: 12px 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
 
     .day-banner {
-      background: linear-gradient(135deg, rgba(139, 30, 30, 0.4), rgba(29, 17, 15, 0.95));
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 12px 14px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(143, 29, 36, 0.72), rgba(59, 23, 66, 0.72), rgba(22, 11, 14, 0.92));
+      border: 1px solid var(--gold);
+      border-left: 5px solid var(--gold-light);
+      border-radius: 14px;
+      padding: 14px 16px;
       margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
-    .day-banner h2 { font-size: 1.05rem; color: var(--gold-light); }
-    .day-banner p { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; }
+    .day-banner h2 {
+      font-family: Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+    .day-banner p {
+      font-size: 0.8rem;
+      color: #e8dccb;
+      margin-top: 4px;
+    }
+    .banner-laurel {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 58px;
+      height: 58px;
+      opacity: 0.28;
+      pointer-events: none;
+    }
 
     .exercise-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--gold-dim);
       border-radius: 14px;
-      padding: 12px;
+      padding: 13px;
       margin-bottom: 12px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
     .ex-header {
@@ -135,12 +233,17 @@
       align-items: flex-start;
       gap: 8px;
       margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
     }
 
-    .ex-title { font-size: 0.98rem; font-weight: 700; color: var(--text-main); }
-    .ex-meta { font-size: 0.76rem; color: var(--gold); margin-top: 2px; }
-
-    .ex-actions { display: flex; gap: 6px; }
+    .ex-title {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .ex-meta { font-size: 0.75rem; color: var(--gold-light); margin-top: 2px; }
 
     .set-header-row, .set-row {
       display: grid;
@@ -150,13 +253,12 @@
     }
 
     .set-header-row {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
+      letter-spacing: 0.7px;
+      color: var(--gold);
       padding: 0 4px 6px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .set-row {
@@ -164,10 +266,11 @@
       border-radius: 8px;
       transition: background 0.15s;
     }
-    .set-row.completed { background: rgba(46, 125, 50, 0.2); }
+    .set-row.completed { background: rgba(46, 125, 50, 0.28); }
 
     .set-num {
-      font-size: 0.85rem;
+      font-family: Georgia, serif;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--gold-light);
       text-align: center;
@@ -175,8 +278,8 @@
 
     .set-input {
       width: 100%;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(10, 5, 6, 0.62);
+      border: 1px solid rgba(212, 175, 55, 0.32);
       border-radius: 8px;
       padding: 8px 10px;
       color: var(--text-main);
@@ -186,7 +289,7 @@
     .set-input:focus {
       outline: none;
       border-color: var(--gold-light);
-      background: rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 8px rgba(246, 216, 114, 0.25);
     }
 
     .set-check {
@@ -207,32 +310,38 @@
       flex: 1;
       padding: 7px 10px;
       border-radius: 8px;
-      border: 1px dashed var(--border);
-      background: rgba(212, 175, 55, 0.06);
+      border: 1px dashed var(--gold-dim);
+      background: rgba(212, 175, 55, 0.08);
       color: var(--gold-light);
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .btn-set.remove { color: #e59898; border-color: rgba(229, 152, 152, 0.35); background: rgba(139, 30, 30, 0.12); }
+    .btn-set.remove {
+      color: #f0a1a1;
+      border-color: rgba(240, 161, 161, 0.35);
+      background: rgba(143, 29, 36, 0.16);
+    }
 
     .add-ex-card {
       width: 100%;
       padding: 14px;
       border-radius: 12px;
       border: 2px dashed var(--gold);
-      background: rgba(212, 175, 55, 0.08);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(59, 23, 66, 0.22));
       color: var(--gold-light);
-      font-size: 0.92rem;
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
       font-weight: 700;
+      letter-spacing: 0.4px;
       cursor: pointer;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
@@ -244,38 +353,43 @@
     .modal {
       width: 100%;
       max-width: 420px;
-      background: #1d110f;
-      border: 1px solid var(--gold);
+      background: #1d0f12;
+      border: 2px solid var(--gold);
       border-radius: 14px;
       padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
     }
-    .modal h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .modal h3 { font-family: Georgia, serif; color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
     .modal label { display: block; font-size: 0.8rem; color: var(--text-muted); margin: 10px 0 4px; }
-    .modal input, .modal select {
+    .modal input {
       width: 100%;
       padding: 9px 10px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #120b0a;
+      border: 1px solid var(--gold-dim);
+      background: #12090b;
       color: var(--text-main);
       font-size: 0.9rem;
     }
     .modal-buttons { display: flex; gap: 10px; margin-top: 16px; }
     .btn-primary {
       flex: 1;
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
+      padding: 11px;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
       color: var(--gold-light);
+      font-family: Georgia, serif;
+      font-size: 0.92rem;
       font-weight: 700;
+      letter-spacing: 0.5px;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
     .btn-cancel {
       flex: 1;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      padding: 11px;
+      border: 1px solid var(--gold-dim);
+      border-radius: 10px;
       background: transparent;
       color: var(--text-muted);
       font-weight: 600;
@@ -287,23 +401,62 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(18, 11, 10, 0.96);
-      border-top: 1px solid var(--gold);
+      z-index: 40;
+      background: linear-gradient(180deg, rgba(18, 9, 11, 0.92), rgba(14, 7, 9, 0.98));
+      border-top: 2px solid var(--gold);
       padding: 10px 16px;
       display: flex;
-      gap: 10px;
       justify-content: center;
       backdrop-filter: blur(8px);
     }
-    .footer-bar button { max-width: 340px; width: 100%; }
+    .footer-bar button { max-width: 360px; width: 100%; }
   </style>
 </head>
 <body>
+  <!-- Roman/Greek Corinthian Side Columns -->
+  <svg class="pillar pillar-left" viewBox="0 0 40 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="40" height="800" fill="#d4af37" fill-opacity="0.12"/>
+    <rect x="4" y="0" width="4" height="800" fill="#f6d872"/>
+    <rect x="12" y="0" width="5" height="800" fill="#d4af37"/>
+    <rect x="21" y="0" width="5" height="800" fill="#d4af37"/>
+    <rect x="30" y="0" width="3" height="800" fill="#f6d872"/>
+  </svg>
+  <svg class="pillar pillar-right" viewBox="0 0 40 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="40" height="800" fill="#d4af37" fill-opacity="0.12"/>
+    <rect x="4" y="0" width="4" height="800" fill="#f6d872"/>
+    <rect x="12" y="0" width="5" height="800" fill="#d4af37"/>
+    <rect x="21" y="0" width="5" height="800" fill="#d4af37"/>
+    <rect x="30" y="0" width="3" height="800" fill="#f6d872"/>
+  </svg>
+
+  <!-- Colosseum Arches Background Silhouette -->
+  <svg class="colosseum-art" viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#d4af37" stroke="#f6d872" stroke-width="1">
+      <path d="M20 215 V120 H580 V215 Z" fill-opacity="0.22"/>
+      <path d="M60 120 V65 H540 V120 Z" fill-opacity="0.18"/>
+      <path d="M120 65 V25 H480 V65 Z" fill-opacity="0.14"/>
+      <!-- Lower arches -->
+      <path d="M55 215 v-45 a18 18 0 0 1 36 0 v45 M115 215 v-45 a18 18 0 0 1 36 0 v45 M175 215 v-45 a18 18 0 0 1 36 0 v45 M235 215 v-45 a18 18 0 0 1 36 0 v45 M295 215 v-45 a18 18 0 0 1 36 0 v45 M355 215 v-45 a18 18 0 0 1 36 0 v45 M415 215 v-45 a18 18 0 0 1 36 0 v45 M475 215 v-45 a18 18 0 0 1 36 0 v45" fill="#12090b"/>
+      <!-- Middle arches -->
+      <path d="M95 120 v-28 a14 14 0 0 1 28 0 v28 M155 120 v-28 a14 14 0 0 1 28 0 v28 M215 120 v-28 a14 14 0 0 1 28 0 v28 M275 120 v-28 a14 14 0 0 1 28 0 v28 M335 120 v-28 a14 14 0 0 1 28 0 v28 M395 120 v-28 a14 14 0 0 1 28 0 v28 M455 120 v-28 a14 14 0 0 1 28 0 v28" fill="#12090b"/>
+    </g>
+  </svg>
+
   <header>
-    <div class="header-top">
-      <div>
-        <h1>⚔️ Gladiator Cut</h1>
-        <div class="subtitle">Mikolo Rack • T70 Treadmill • Yesoul Bike • Heavy Bag</div>
+    <div class="meander-strip"></div>
+    <div class="header-inner">
+      <div class="brand">
+        <!-- Crossed Gladius & Laurel Emblem -->
+        <svg class="brand-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="29" fill="#3b1742" stroke="#d4af37" stroke-width="2.5"/>
+          <path d="M16 48 L48 16 M48 48 L16 16" stroke="#f6d872" stroke-width="4" stroke-linecap="round"/>
+          <path d="M21 41 L25 45 M43 41 L39 45" stroke="#b8252f" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="5" fill="#d4af37"/>
+        </svg>
+        <div>
+          <h1>Gladiator Cut</h1>
+          <div class="subtitle">Mikolo Rack • T70 • Yesoul • Heavy Bag</div>
+        </div>
       </div>
       <button class="btn-small" id="resetWeekBtn">Reset Week</button>
     </div>
@@ -429,205 +582,4 @@
           title: DEFAULT_PLAN[d].title,
           finisher: DEFAULT_PLAN[d].finisher,
           exercises: DEFAULT_PLAN[d].exercises.map((ex, i) => ({
-            id: `${d}_${i}_${Date.now()}`,
-            name: ex.name,
-            target: ex.target,
-            sets: Array.from({ length: ex.sets }, () => ({ weight: "", reps: "", done: false }))
-          }))
-        };
-      });
-      return data;
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return buildInitialState();
-        return JSON.parse(raw);
-      } catch {
-        return buildInitialState();
-      }
-    }
-
-    let state = loadState();
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function renderTabs() {
-      const tabs = document.getElementById("dayTabs");
-      tabs.innerHTML = "";
-      DAYS.forEach(day => {
-        const btn = document.createElement("button");
-        btn.className = "day-tab" + (day === currentDay ? " active" : "");
-        btn.textContent = day;
-        btn.onclick = () => {
-          currentDay = day;
-          renderTabs();
-          renderDay();
-        };
-        tabs.appendChild(btn);
-      });
-    }
-
-    function renderDay() {
-      const main = document.getElementById("appMain");
-      const dayData = state.days[currentDay];
-      main.innerHTML = "";
-
-      const banner = document.createElement("div");
-      banner.className = "day-banner";
-      banner.innerHTML = `<h2>${dayData.title}</h2><p>${dayData.finisher}</p>`;
-      main.appendChild(banner);
-
-      dayData.exercises.forEach((ex, exIdx) => {
-        const card = document.createElement("div");
-        card.className = "exercise-card";
-
-        const header = document.createElement("div");
-        header.className = "ex-header";
-        header.innerHTML = `
-          <div>
-            <div class="ex-title">${ex.name}</div>
-            <div class="ex-meta">${ex.target}</div>
-          </div>
-        `;
-
-        const delBtn = document.createElement("button");
-        delBtn.className = "btn-small";
-        delBtn.textContent = "Remove";
-        delBtn.onclick = () => {
-          if (confirm(`Remove "${ex.name}" from ${currentDay}?`)) {
-            dayData.exercises.splice(exIdx, 1);
-            saveState();
-            renderDay();
-          }
-        };
-        header.appendChild(delBtn);
-        card.appendChild(header);
-
-        const headRow = document.createElement("div");
-        headRow.className = "set-header-row";
-        headRow.innerHTML = `<span>Set</span><span style="text-align:center">Weight / Info</span><span style="text-align:center">Reps / Time</span><span style="text-align:center">Done</span>`;
-        card.appendChild(headRow);
-
-        ex.sets.forEach((set, setIdx) => {
-          const row = document.createElement("div");
-          row.className = "set-row" + (set.done ? " completed" : "");
-
-          const num = document.createElement("span");
-          num.className = "set-num";
-          num.textContent = setIdx + 1;
-
-          const wInput = document.createElement("input");
-          wInput.className = "set-input";
-          wInput.placeholder = "lbs";
-          wInput.value = set.weight;
-          wInput.oninput = e => { set.weight = e.target.value; saveState(); };
-
-          const rInput = document.createElement("input");
-          rInput.className = "set-input";
-          rInput.placeholder = "reps";
-          rInput.value = set.reps;
-          rInput.oninput = e => { set.reps = e.target.value; saveState(); };
-
-          const check = document.createElement("input");
-          check.type = "checkbox";
-          check.className = "set-check";
-          check.checked = set.done;
-          check.onchange = e => {
-            set.done = e.target.checked;
-            row.classList.toggle("completed", set.done);
-            saveState();
-          };
-
-          row.append(num, wInput, rInput, check);
-          card.appendChild(row);
-        });
-
-        const controls = document.createElement("div");
-        controls.className = "set-controls";
-
-        const addSetBtn = document.createElement("button");
-        addSetBtn.className = "btn-set";
-        addSetBtn.textContent = "+ Add Set";
-        addSetBtn.onclick = () => {
-          const last = ex.sets[ex.sets.length - 1];
-          ex.sets.push({ weight: last ? last.weight : "", reps: last ? last.reps : "", done: false });
-          saveState();
-          renderDay();
-        };
-
-        const remSetBtn = document.createElement("button");
-        remSetBtn.className = "btn-set remove";
-        remSetBtn.textContent = "− Remove Set";
-        remSetBtn.onclick = () => {
-          if (ex.sets.length > 1) {
-            ex.sets.pop();
-            saveState();
-            renderDay();
-          }
-        };
-
-        controls.append(addSetBtn, remSetBtn);
-        card.appendChild(controls);
-        main.appendChild(card);
-      });
-
-      const addExBtn = document.createElement("button");
-      addExBtn.className = "add-ex-card";
-      addExBtn.textContent = "+ Add Custom Workout to " + currentDay;
-      addExBtn.onclick = () => {
-        document.getElementById("newExName").value = "";
-        document.getElementById("newExTarget").value = "";
-        document.getElementById("newExSets").value = "3";
-        document.getElementById("addModal").classList.add("open");
-      };
-      main.appendChild(addExBtn);
-    }
-
-    document.getElementById("cancelModalBtn").onclick = () => {
-      document.getElementById("addModal").classList.remove("open");
-    };
-
-    document.getElementById("confirmAddBtn").onclick = () => {
-      const name = document.getElementById("newExName").value.trim();
-      const target = document.getElementById("newExTarget").value.trim() || "Custom";
-      const setCount = Math.max(1, Math.min(10, parseInt(document.getElementById("newExSets").value, 10) || 3));
-      if (!name) return;
-
-      state.days[currentDay].exercises.push({
-        id: `${currentDay}_custom_${Date.now()}`,
-        name,
-        target,
-        sets: Array.from({ length: setCount }, () => ({ weight: "", reps: "", done: false }))
-      });
-      saveState();
-      document.getElementById("addModal").classList.remove("open");
-      renderDay();
-    };
-
-    document.getElementById("resetWeekBtn").onclick = () => {
-      if (!confirm("Uncheck all sets for the new week? Your previous weights and reps will stay pre-filled.")) return;
-      DAYS.forEach(d => {
-        state.days[d].exercises.forEach(ex => {
-          ex.sets.forEach(s => { s.done = false; });
-        });
-      });
-      saveState();
-      renderDay();
-    };
-
-    document.getElementById("saveSessionBtn").onclick = () => {
-      const dateStr = new Date().toLocaleDateString();
-      state.history.unshift({ day: currentDay, date: dateStr, snapshot: JSON.parse(JSON.stringify(state.days[currentDay].exercises)) });
-      saveState();
-      alert(`Saved ${currentDay} session for ${dateStr}!`);
-    };
-
-    renderTabs();
-    renderDay();
-  </script>
-</body>
-</html>
+          
