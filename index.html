@@ -86,34 +86,70 @@
     }
 
     .header-inner {
-      padding: 10px 14px;
+      padding: 10px 14px 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
 
-    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
 
     .brand-emblem {
-      width: 36px;
-      height: 36px;
-      flex: 0 0 36px;
-      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.5));
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: #3b1742;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.45));
     }
 
     h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.08rem;
-      letter-spacing: 1.3px;
+      font-size: 1.05rem;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--gold-light);
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+      line-height: 1.1;
     }
 
-    .subtitle { font-size: 0.68rem; color: var(--text-muted); margin-top: 1px; }
+    .rank-line {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rank-name { color: var(--gold-light); font-weight: 700; }
+    .streak-pill { color: #ffb36b; font-weight: 700; }
 
-    .header-right { display: flex; align-items: center; gap: 6px; }
+    .xp-bar-wrap {
+      padding: 0 14px 8px;
+    }
+    .xp-track {
+      height: 5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson-bright), var(--gold), var(--gold-light));
+      transition: width 0.35s ease;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .points-badge {
       display: flex;
@@ -122,26 +158,37 @@
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(59, 23, 66, 0.6));
       border: 1px solid var(--gold-light);
       color: var(--gold-light);
-      padding: 5px 9px;
+      padding: 5px 8px;
       border-radius: 999px;
       font-family: Georgia, serif;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       white-space: nowrap;
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.22);
     }
 
     .btn-small {
       background: rgba(212, 175, 55, 0.1);
       border: 1px solid var(--gold);
       color: var(--gold-light);
-      padding: 6px 9px;
+      padding: 5px 8px;
       border-radius: 8px;
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
     }
     .btn-small:active { background: rgba(212, 175, 55, 0.25); }
+
+    .friend-banner {
+      background: linear-gradient(135deg, rgba(184, 37, 47, 0.9), rgba(59, 23, 66, 0.92));
+      border-bottom: 1px solid var(--gold-light);
+      color: #fff3d6;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
 
     .day-tabs {
       position: relative;
@@ -237,6 +284,17 @@
 
     .ex-title { font-family: Georgia, serif; font-size: 1rem; font-weight: 700; color: var(--text-main); }
     .ex-meta { font-size: 0.75rem; color: var(--gold-light); margin-top: 2px; }
+    .pr-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: rgba(246, 216, 114, 0.22);
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+    }
 
     .set-header-row, .set-row {
       display: grid;
@@ -350,14 +408,14 @@
     .challenge-list { margin: 0 0 10px 18px; font-size: 0.82rem; color: #e8dccb; line-height: 1.45; }
     .challenge-score-row {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
       align-items: center;
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px solid rgba(212, 175, 55, 0.18);
     }
-    .challenge-done-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--gold-light); font-weight: 700; }
+    .challenge-done-wrap { display: flex; align-items: center; gap: 5px; font-size: 0.76rem; color: var(--gold-light); font-weight: 700; }
     .exercise-card.challenge-completed {
       border-color: #4caf50;
       background: linear-gradient(135deg, rgba(46, 125, 50, 0.18), rgba(30, 15, 18, 0.92));
@@ -390,6 +448,10 @@
       background: linear-gradient(160deg, rgba(59, 23, 66, 0.55), rgba(30, 15, 18, 0.94));
       box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
     }
+    .sticker-card.equipped {
+      border: 2px solid #fff0a8;
+      box-shadow: 0 0 18px rgba(246, 216, 114, 0.55);
+    }
     .sticker-art {
       width: 72px;
       height: 72px;
@@ -408,28 +470,17 @@
     .style-Heroic { background: radial-gradient(circle, #6d2830, #1f1416); }
     .style-Mythic { background: radial-gradient(circle, #5b2c83, #190d24); }
 
-    .sticker-tag {
-      font-size: 0.62rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--gold-light);
-      opacity: 0.9;
-    }
-    .sticker-name {
-      font-family: Georgia, serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.25;
-    }
+    .sticker-tag { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold-light); opacity: 0.9; }
+    .sticker-name { font-family: Georgia, serif; font-size: 0.84rem; font-weight: 700; color: var(--text-main); line-height: 1.25; }
     .sticker-desc { font-size: 0.7rem; color: var(--text-muted); line-height: 1.25; }
+    .sticker-btn-row { display: flex; gap: 5px; }
 
-    .btn-buy, .btn-share {
-      width: 100%;
-      padding: 7px 8px;
+    .btn-buy, .btn-share, .btn-equip {
+      flex: 1;
+      padding: 6px 6px;
       border-radius: 8px;
       font-family: Georgia, serif;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid var(--gold);
@@ -437,16 +488,20 @@
     .btn-buy {
       background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
       color: var(--gold-light);
+      width: 100%;
     }
-    .btn-buy:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      background: rgba(60, 40, 42, 0.6);
-    }
-    .btn-share {
-      background: linear-gradient(135deg, var(--gold), #a6821c);
-      color: #160a0d;
-      border-color: var(--gold-light);
+    .btn-buy:disabled { opacity: 0.45; cursor: not-allowed; background: rgba(60, 40, 42, 0.6); }
+    .btn-share { background: linear-gradient(135deg, var(--gold), #a6821c); color: #160a0d; border-color: var(--gold-light); }
+    .btn-equip { background: rgba(59, 23, 66, 0.75); color: var(--gold-light); }
+    .btn-equip.active { background: #2e7d32; border-color: #a5d6a7; color: #fff; }
+
+    /* Victory Card Preview Modal */
+    #victoryCanvas {
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      display: block;
+      margin-bottom: 12px;
     }
 
     /* On-Screen Celebration Effects */
@@ -484,7 +539,7 @@
       box-shadow: 0 0 40px rgba(212, 175, 55, 0.55);
       pointer-events: none;
       opacity: 0;
-      animation: toastPop 2.1s ease forwards;
+      animation: toastPop 2.2s ease forwards;
       max-width: 88vw;
     }
     .fx-toast h3 { font-size: 1.2rem; letter-spacing: 0.6px; }
@@ -500,7 +555,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -529,22 +584,22 @@
       color: var(--text-main);
       font-size: 0.9rem;
     }
-    .modal-buttons { display: flex; gap: 10px; margin-top: 16px; }
+    .modal-buttons { display: flex; gap: 10px; margin-top: 14px; }
     .btn-primary {
       flex: 1;
-      padding: 11px;
+      padding: 11px 10px;
       border: 1px solid var(--gold);
       border-radius: 10px;
       background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
       color: var(--gold-light);
       font-family: Georgia, serif;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
     .btn-cancel {
       flex: 1;
-      padding: 11px;
+      padding: 11px 10px;
       border: 1px solid var(--gold-dim);
       border-radius: 10px;
       background: transparent;
@@ -561,12 +616,25 @@
       z-index: 40;
       background: linear-gradient(180deg, rgba(18, 9, 11, 0.92), rgba(14, 7, 9, 0.98));
       border-top: 2px solid var(--gold);
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
+      gap: 8px;
       justify-content: center;
       backdrop-filter: blur(8px);
     }
-    .footer-bar button { max-width: 360px; width: 100%; }
+    .footer-bar .btn-primary { max-width: 260px; }
+    .footer-bar .btn-card {
+      max-width: 130px;
+      padding: 11px 10px;
+      border: 1px solid var(--gold-light);
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #a6821c);
+      color: #160a0d;
+      font-family: Georgia, serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -599,23 +667,26 @@
 
   <header>
     <div class="meander-strip"></div>
+    <div id="friendBannerSlot"></div>
     <div class="header-inner">
       <div class="brand">
-        <svg class="brand-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="32" r="29" fill="#3b1742" stroke="#d4af37" stroke-width="2.5"/>
-          <path d="M16 48 L48 16 M48 48 L16 16" stroke="#f6d872" stroke-width="4" stroke-linecap="round"/>
-          <path d="M21 41 L25 45 M43 41 L39 45" stroke="#b8252f" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="32" cy="32" r="5" fill="#d4af37"/>
-        </svg>
+        <div class="brand-emblem" id="headerEmblem">⚔️</div>
         <div>
           <h1>Gladiator Cut</h1>
-          <div class="subtitle">Mikolo • T70 • Yesoul • Heavy Bag</div>
+          <div class="rank-line">
+            <span class="rank-name" id="rankLabel">Recruit</span>
+            <span class="streak-pill" id="streakLabel">🔥 0d</span>
+          </div>
         </div>
       </div>
       <div class="header-right">
         <div class="points-badge" id="pointsBadge">🪙 0</div>
+        <button class="btn-small" id="soundToggleBtn" title="Toggle Sound">🔊</button>
         <button class="btn-small" id="resetWeekBtn">Reset</button>
       </div>
+    </div>
+    <div class="xp-bar-wrap">
+      <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
     </div>
   </header>
 
@@ -623,9 +694,11 @@
   <main id="appMain"></main>
 
   <div class="footer-bar">
-    <button class="btn-primary" id="saveSessionBtn">Save &amp; Log Today's Session</button>
+    <button class="btn-primary" id="saveSessionBtn">Save &amp; Log Session</button>
+    <button class="btn-card" id="victoryCardBtn">🏅 Share Card</button>
   </div>
 
+  <!-- Add Custom Exercise Modal -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal">
       <h3>Add Custom Exercise</h3>
@@ -642,11 +715,35 @@
     </div>
   </div>
 
+  <!-- Victory Card Export Modal -->
+  <div class="modal-backdrop" id="cardModal">
+    <div class="modal">
+      <h3>Your Gladiator Victory Card</h3>
+      <canvas id="victoryCanvas" width="600" height="750"></canvas>
+      <div class="modal-buttons">
+        <button class="btn-cancel" id="closeCardBtn">Close</button>
+        <button class="btn-primary" id="downloadCardBtn">Download PNG</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = "gladiator_cut_v2";
     const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
     const COLOSSEUM_KEY = "Colosseum";
     const SHOP_KEY = "Shop";
+
+    const RANKS = [
+      { name: "Recruit", xp: 0 },
+      { name: "Trainee", xp: 100 },
+      { name: "Legionnaire", xp: 250 },
+      { name: "Centurion", xp: 500 },
+      { name: "Praetorian", xp: 900 },
+      { name: "Gladiator", xp: 1400 },
+      { name: "Champion", xp: 2100 },
+      { name: "Demigod", xp: 3000 },
+      { name: "Olympian", xp: 4500 }
+    ];
 
     const DEFAULT_PLAN = {
       Mon: {
@@ -725,7 +822,7 @@
       },
       Sun: {
         title: "Full Rest & Recovery",
-        finisher: "Optional 20-30 min easy outdoor walk",
+        finisher: "Optional 20-30 min easy outdoor walk (Streak Shield active)",
         exercises: [
           { name: "Optional Easy Walk", target: "20-30 min recovery", sets: 1 }
         ]
@@ -745,9 +842,7 @@
       { id: "full_centurion", type: "full", name: "The Centurion (500-Rep Chipper)", equip: "Mikolo Rack + Barbell + Dual Cables", time: "25–40 min", steps: ["100 Squats or Reverse Lunges", "100 Lat Pulldowns", "100 Cable Chest Press / Push-Ups", "100 Lateral Raises or Face Pulls", "100 Kneeling Cable Crunches"], placeholder: "Best time" }
     ];
 
-    // 84 Stickers: 24 Collector Edition + 60 New Pantheon Stickers
     const STICKERS = [
-      // === 24 COLLECTOR EDITION STICKERS ===
       { id: "c01", name: "Chibi Zeus Dumbbell", style: "Chibi", icon: "⚡", cost: 50, desc: "Sky father curling lightning bolts" },
       { id: "c02", name: "Chibi Poseidon Barbell", style: "Chibi", icon: "🔱", cost: 55, desc: "Sculpted sea king hitting rows" },
       { id: "c03", name: "Chibi Athena Deadlift", style: "Chibi", icon: "🦉", cost: 55, desc: "Marble-gold wisdom & heavy pulls" },
@@ -772,8 +867,6 @@
       { id: "c22", name: "Poseidon Iron Crest", style: "Heroic", icon: "🌊", cost: 80, desc: "Tidal strength & back width" },
       { id: "c23", name: "Prometheus Flame Press", style: "Mythic", icon: "🔥", cost: 115, desc: "Stole fire for the pump" },
       { id: "c24", name: "Cerberus 3-Heads, 3-Scoops", style: "Mythic", icon: "🐕", cost: 120, desc: "Triple pre-workout energy" },
-
-      // === 60 NEW PANTHEON STICKERS ===
       { id: "n01", name: "Chibi Vulcan Forge", style: "Chibi", icon: "🔨", cost: 55, desc: "Forging bumper plates in fire" },
       { id: "n02", name: "Chibi Artemis Bow", style: "Chibi", icon: "🏹", cost: 50, desc: "Precision reps every session" },
       { id: "n03", name: "Chibi Ares Flex", style: "Chibi", icon: "⚔️", cost: 60, desc: "Tiny god of maximum intensity" },
@@ -789,7 +882,6 @@
       { id: "n13", name: "Chibi Mars Helmet", style: "Chibi", icon: "🪖", cost: 55, desc: "Marching into push day" },
       { id: "n14", name: "Chibi Sphinx Plank", style: "Chibi", icon: "🐱", cost: 55, desc: "Riddle me this core burn" },
       { id: "n15", name: "Chibi Cyclops Spotter", style: "Chibi", icon: "👁️", cost: 60, desc: "One eye locked on your form" },
-
       { id: "n16", name: "Plato's Cave of Gains", style: "Meme", icon: "🕯️", cost: 45, desc: "Only shadows of calves remain" },
       { id: "n17", name: "Aristotle Spot Me Bro", style: "Meme", icon: "📚", cost: 45, desc: "Pure philosophy on the bench" },
       { id: "n18", name: "Marcus Aurelius Rest Day", style: "Meme", icon: "🧘", cost: 50, desc: "Stoic through the DOMS" },
@@ -805,7 +897,6 @@
       { id: "n28", name: "Pandora's Gym Bag", style: "Meme", icon: "🎒", cost: 45, desc: "Chalk, wraps, and old shakers" },
       { id: "n29", name: "Orpheus Don't Look Back", style: "Meme", icon: "🎶", cost: 45, desc: "Keep eyes forward on RDLs" },
       { id: "n30", name: "Ares Skips Cardio", style: "Meme", icon: "🏃", cost: 45, desc: "War yes, treadmill incline no" },
-
       { id: "n31", name: "SPQR Gym Legion", style: "Heroic", icon: "🚩", cost: 75, desc: "Standard of the iron faithful" },
       { id: "n32", name: "Roman Eagle Aquila", style: "Heroic", icon: "🦅", cost: 80, desc: "Soaring past old plateaus" },
       { id: "n33", name: "Are You Not Entertained?", style: "Heroic", icon: "🏟️", cost: 85, desc: "Crowd roaring at your PR" },
@@ -821,7 +912,6 @@
       { id: "n43", name: "Leonidas Drop Set", style: "Heroic", icon: "🗡️", cost: 85, desc: "Never yield to the burn" },
       { id: "n44", name: "Centurion Conditioning", style: "Heroic", icon: "🪖", cost: 80, desc: "Built to last every round" },
       { id: "n45", name: "Maximus Cable Fly", style: "Heroic", icon: "💪", cost: 75, desc: "Peak chest contraction" },
-
       { id: "n46", name: "Zeus Sovereign Thunder", style: "Mythic", icon: "🌩️", cost: 115, desc: "Supreme ruler of Mount Olympus" },
       { id: "n47", name: "Hades Obsidian Crown", style: "Mythic", icon: "👑", cost: 125, desc: "Lord of late-night sessions" },
       { id: "n48", name: "Poseidon Tidal Surge", style: "Mythic", icon: "🌀", cost: 115, desc: "Endless cardio engine" },
@@ -844,6 +934,33 @@
     let shopFilter = "all";
     let timerSeconds = 0;
     let timerInterval = null;
+    let audioCtx = null;
+
+    function playTone(freq, dur, type = "sine", vol = 0.09) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+
+    function playCoinSound() {
+      playTone(880, 0.08, "triangle", 0.08);
+      setTimeout(() => playTone(1320, 0.14, "triangle", 0.07), 65);
+    }
+
+    function playFanfare() {
+      [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, "triangle", 0.09), i * 95));
+    }
 
     function formatTimer(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, "0");
@@ -851,8 +968,68 @@
       return `${m}:${s}`;
     }
 
+    function getRankInfo(xp) {
+      let cur = RANKS[0];
+      let next = RANKS[1];
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].xp) {
+          cur = RANKS[i];
+          next = RANKS[i + 1] || null;
+        }
+      }
+      const pct = next ? Math.min(100, Math.round(((xp - cur.xp) / (next.xp - cur.xp)) * 100)) : 100;
+      return { cur, next, pct };
+    }
+
+    function getStreakMultiplier(streak) {
+      if (streak >= 14) return 2.0;
+      if (streak >= 7) return 1.5;
+      if (streak >= 3) return 1.2;
+      return 1.0;
+    }
+
+    function updateStreak() {
+      const today = new Date();
+      const todayStr = today.toDateString();
+      if (state.lastActiveDate === todayStr) return;
+
+      if (state.lastActiveDate) {
+        const last = new Date(state.lastActiveDate);
+        const diffDays = Math.round((today.setHours(0,0,0,0) - last.setHours(0,0,0,0)) / 86400000);
+        // Sunday Rest Day Shield: allow 2-day gap if Sunday was in between
+        const isSundayYesterday = new Date(Date.now() - 86400000).getDay() === 0;
+        if (diffDays === 1 || (diffDays === 2 && isSundayYesterday)) {
+          state.streak = (state.streak || 0) + 1;
+        } else if (diffDays > 1) {
+          state.streak = 1;
+        }
+      } else {
+        state.streak = 1;
+      }
+      state.lastActiveDate = todayStr;
+    }
+
+    function addXPAndDenarii(basePoints, label) {
+      const mult = getStreakMultiplier(state.streak || 0);
+      const earned = Math.round(basePoints * mult);
+      const prevRank = getRankInfo(state.xp).cur.name;
+      state.points = Math.max(0, state.points + earned);
+      state.xp = Math.max(0, state.xp + Math.max(0, earned));
+      const newRank = getRankInfo(state.xp).cur.name;
+      if (newRank !== prevRank && earned > 0) {
+        playFanfare();
+        triggerFX(`👑 Rank Up: ${newRank}!`, `Promoted in the Arena! Keep pushing.`, ["👑", "🌿", "⚡", "🏆", "✨"]);
+      }
+      return earned;
+    }
+
     function buildInitialState() {
-      const data = { days: {}, history: [], challenges: {}, points: 0, ownedStickers: [], dayBonusAwarded: {} };
+      const data = {
+        days: {}, history: [], challenges: {},
+        points: 0, xp: 0, streak: 0, lastActiveDate: "",
+        ownedStickers: [], equippedSticker: "",
+        dayBonusAwarded: {}, prs: {}, soundOn: true
+      };
       DAYS.forEach(d => {
         data.days[d] = {
           title: DEFAULT_PLAN[d].title,
@@ -873,13 +1050,17 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return buildInitialState();
         const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.days || !parsed.days.Mon || !Array.isArray(parsed.days.Mon.exercises)) {
-          return buildInitialState();
-        }
+        if (!parsed || !parsed.days || !parsed.days.Mon || !Array.isArray(parsed.days.Mon.exercises)) return buildInitialState();
         if (!parsed.challenges || typeof parsed.challenges !== "object") parsed.challenges = {};
         if (typeof parsed.points !== "number") parsed.points = 0;
+        if (typeof parsed.xp !== "number") parsed.xp = parsed.points;
+        if (typeof parsed.streak !== "number") parsed.streak = 0;
+        if (typeof parsed.lastActiveDate !== "string") parsed.lastActiveDate = "";
         if (!Array.isArray(parsed.ownedStickers)) parsed.ownedStickers = [];
+        if (typeof parsed.equippedSticker !== "string") parsed.equippedSticker = "";
         if (!parsed.dayBonusAwarded || typeof parsed.dayBonusAwarded !== "object") parsed.dayBonusAwarded = {};
+        if (!parsed.prs || typeof parsed.prs !== "object") parsed.prs = {};
+        if (typeof parsed.soundOn !== "boolean") parsed.soundOn = true;
         return parsed;
       } catch {
         return buildInitialState();
@@ -890,19 +1071,60 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updatePointsBadge();
+      updateHeaderUI();
     }
 
-    function updatePointsBadge() {
-      const el = document.getElementById("pointsBadge");
-      if (el) el.textContent = `🪙 ${state.points}`;
+    function updateHeaderUI() {
+      const pEl = document.getElementById("pointsBadge");
+      if (pEl) pEl.textContent = `🪙 ${state.points}`;
+
+      const info = getRankInfo(state.xp);
+      const rEl = document.getElementById("rankLabel");
+      if (rEl) rEl.textContent = info.cur.name;
+
+      const sEl = document.getElementById("streakLabel");
+      if (sEl) {
+        const mult = getStreakMultiplier(state.streak || 0);
+        sEl.textContent = `🔥 ${state.streak || 0}d${mult > 1 ? ` (${mult}x)` : ""}`;
+      }
+
+      const xEl = document.getElementById("xpFill");
+      if (xEl) xEl.style.width = `${info.pct}%`;
+
+      const emb = document.getElementById("headerEmblem");
+      if (emb) {
+        const eq = STICKERS.find(s => s.id === state.equippedSticker);
+        emb.textContent = eq ? eq.icon : "⚔️";
+      }
+
+      const sb = document.getElementById("soundToggleBtn");
+      if (sb) sb.textContent = state.soundOn ? "🔊" : "🔇";
+    }
+
+    function checkFriendChallenge() {
+      const slot = document.getElementById("friendBannerSlot");
+      if (!location.hash.startsWith("#c=")) return;
+      try {
+        const payload = JSON.parse(atob(location.hash.slice(3)));
+        if (payload && payload.name && payload.score) {
+          slot.innerHTML = `
+            <div class="friend-banner">
+              <span>⚔️ Friend Challenge: Beat <strong>${payload.score}</strong> on <strong>${payload.name}</strong>!</span>
+              <button class="btn-small" id="dismissChallengeBtn">Got It</button>
+            </div>
+          `;
+          document.getElementById("dismissChallengeBtn").onclick = () => {
+            slot.innerHTML = "";
+            history.replaceState(null, "", location.pathname + location.search);
+          };
+        }
+      } catch {}
     }
 
     function triggerFX(title, subtitle, emojis) {
       const layer = document.getElementById("fxLayer");
       const cx = window.innerWidth / 2;
       const cy = window.innerHeight * 0.45;
-
       for (let i = 0; i < 24; i++) {
         const p = document.createElement("span");
         p.className = "fx-particle";
@@ -917,12 +1139,11 @@
         layer.appendChild(p);
         setTimeout(() => p.remove(), 1450);
       }
-
       const toast = document.createElement("div");
       toast.className = "fx-toast";
       toast.innerHTML = `<h3>${title}</h3><p>${subtitle}</p>`;
       document.body.appendChild(toast);
-      setTimeout(() => toast.remove(), 2200);
+      setTimeout(() => toast.remove(), 2250);
     }
 
     function renderTabs() {
@@ -943,7 +1164,7 @@
     }
 
     function renderView() {
-      updatePointsBadge();
+      updateHeaderUI();
       if (currentTab === COLOSSEUM_KEY) renderColosseum();
       else if (currentTab === SHOP_KEY) renderShop();
       else renderDay();
@@ -955,23 +1176,40 @@
       const allDone = exercises.every(ex => ex.sets.length > 0 && ex.sets.every(s => s.done));
       if (allDone && !state.dayBonusAwarded[dayKey]) {
         state.dayBonusAwarded[dayKey] = true;
-        state.points += 50;
+        updateStreak();
+        const bonus = addXPAndDenarii(50, "Day Bonus");
         saveState();
-        triggerFX("⚔️ Day Conquered!", `+50 Bonus Denarii earned for completing ${dayKey}!`, ["🪙", "🌿", "⚡", "🏆", "✨"]);
+        playFanfare();
+        triggerFX("⚔️ Day Conquered!", `+${bonus} Bonus Denarii for completing ${dayKey}!`, ["🪙", "🌿", "⚡", "🏆", "✨"]);
       }
+    }
+
+    function checkPR(exName, weightVal) {
+      const w = parseFloat(weightVal);
+      if (isNaN(w) || w <= 0) return false;
+      const prev = state.prs[exName] || 0;
+      if (w > prev) {
+        state.prs[exName] = w;
+        const bonus = addXPAndDenarii(25, "PR Bonus");
+        saveState();
+        playFanfare();
+        triggerFX("🏆 NEW PR!", `${exName}: ${w} lbs (+${bonus} Denarii!)`, ["🏆", "🔥", "⚡", "🪙"]);
+        return true;
+      }
+      return false;
     }
 
     function renderDay() {
       const main = document.getElementById("appMain");
       const dayData = state.days[currentTab];
-      document.getElementById("saveSessionBtn").textContent = "Save & Log Today's Session";
+      document.getElementById("saveSessionBtn").textContent = "Save & Log Session";
       main.innerHTML = "";
 
       const banner = document.createElement("div");
       banner.className = "day-banner";
       banner.innerHTML = `
         <h2>${dayData.title}</h2>
-        <p>${dayData.finisher} • +5 🪙/set, +50 🪙 full day</p>
+        <p>${dayData.finisher} • +5 🪙/set • +25 🪙/PR • +50 🪙 full day</p>
         <svg class="banner-laurel" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
           <path d="M22 50 C10 38, 12 20, 26 12 M42 50 C54 38, 52 20, 38 12" fill="none" stroke="#f6d872" stroke-width="3" stroke-linecap="round"/>
           <circle cx="32" cy="14" r="3" fill="#f6d872"/>
@@ -982,10 +1220,16 @@
       dayData.exercises.forEach((ex, exIdx) => {
         const card = document.createElement("div");
         card.className = "exercise-card";
+        const bestPR = state.prs[ex.name];
 
         const header = document.createElement("div");
         header.className = "ex-header";
-        header.innerHTML = `<div><div class="ex-title">${ex.name}</div><div class="ex-meta">${ex.target}</div></div>`;
+        header.innerHTML = `
+          <div>
+            <div class="ex-title">${ex.name}${bestPR ? `<span class="pr-tag">PR: ${bestPR} lb</span>` : ""}</div>
+            <div class="ex-meta">${ex.target}</div>
+          </div>
+        `;
 
         const delBtn = document.createElement("button");
         delBtn.className = "btn-small";
@@ -1032,9 +1276,17 @@
           check.onchange = e => {
             set.done = e.target.checked;
             row.classList.toggle("completed", set.done);
-            state.points = Math.max(0, state.points + (set.done ? 5 : -5));
-            saveState();
-            if (set.done) checkDayCompletion(currentTab);
+            if (set.done) {
+              updateStreak();
+              addXPAndDenarii(5, "Set");
+              playCoinSound();
+              saveState();
+              if (checkPR(ex.name, set.weight)) renderDay();
+              checkDayCompletion(currentTab);
+            } else {
+              state.points = Math.max(0, state.points - 5);
+              saveState();
+            }
           };
 
           row.append(num, wInput, rInput, check);
@@ -1082,6 +1334,19 @@
       main.appendChild(addExBtn);
     }
 
+    function shareChallenge(c, score) {
+      const code = btoa(JSON.stringify({ name: c.name, score: score || "Completed" }));
+      const url = `${location.origin}${location.pathname}#c=${code}`;
+      const text = `⚔️ I just conquered "${c.name}" (${score || "Done"}) in Gladiator Cut! Think you can beat me? ${url}`;
+      if (navigator.share) {
+        navigator.share({ title: `Challenge: ${c.name}`, text }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => alert("Challenge link copied! Send it to a friend to beat your score."));
+      } else {
+        prompt("Copy this challenge link:", text);
+      }
+    }
+
     function renderColosseum() {
       const main = document.getElementById("appMain");
       document.getElementById("saveSessionBtn").textContent = "Save Colosseum Progress";
@@ -1091,7 +1356,7 @@
       banner.className = "day-banner";
       banner.innerHTML = `
         <h2>The Colosseum — Arena Challenges</h2>
-        <p>Complete any challenge for +100 Denarii 🪙 and an arena celebration!</p>
+        <p>Complete any challenge for +100 Denarii 🪙 and send a challenge link to friends!</p>
         <svg class="banner-laurel" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
           <path d="M22 50 C10 38, 12 20, 26 12 M42 50 C54 38, 52 20, 38 12" fill="none" stroke="#f6d872" stroke-width="3" stroke-linecap="round"/>
           <circle cx="32" cy="14" r="3" fill="#f6d872"/>
@@ -1100,254 +1365,4 @@
       main.appendChild(banner);
 
       const timerCard = document.createElement("div");
-      timerCard.className = "timer-card";
-      timerCard.innerHTML = `
-        <div>
-          <div class="timer-label">Arena Stopwatch</div>
-          <div class="timer-display" id="arenaTimerDisplay">${formatTimer(timerSeconds)}</div>
-        </div>
-        <div class="timer-actions">
-          <button class="btn-small" id="timerToggleBtn">${timerInterval ? "Pause" : "Start"}</button>
-          <button class="btn-small" id="timerResetBtn">Reset</button>
-        </div>
-      `;
-      main.appendChild(timerCard);
-
-      document.getElementById("timerToggleBtn").onclick = () => {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-        } else {
-          timerInterval = setInterval(() => {
-            timerSeconds++;
-            const el = document.getElementById("arenaTimerDisplay");
-            if (el) el.textContent = formatTimer(timerSeconds);
-          }, 1000);
-        }
-        const btn = document.getElementById("timerToggleBtn");
-        if (btn) btn.textContent = timerInterval ? "Pause" : "Start";
-      };
-
-      document.getElementById("timerResetBtn").onclick = () => {
-        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-        timerSeconds = 0;
-        const el = document.getElementById("arenaTimerDisplay");
-        if (el) el.textContent = "00:00";
-        const btn = document.getElementById("timerToggleBtn");
-        if (btn) btn.textContent = "Start";
-      };
-
-      const pills = document.createElement("div");
-      pills.className = "filter-pills";
-      [
-        { key: "all", label: "All" },
-        { key: "finisher", label: "Finishers" },
-        { key: "full", label: "Full Replacements" }
-      ].forEach(f => {
-        const p = document.createElement("button");
-        p.className = "filter-pill" + (challengeFilter === f.key ? " active" : "");
-        p.textContent = f.label;
-        p.onclick = () => { challengeFilter = f.key; renderColosseum(); };
-        pills.appendChild(p);
-      });
-      main.appendChild(pills);
-
-      CHALLENGES.filter(c => challengeFilter === "all" || c.type === challengeFilter).forEach(c => {
-        if (!state.challenges[c.id]) state.challenges[c.id] = { score: "", done: false };
-        const entry = state.challenges[c.id];
-
-        const card = document.createElement("div");
-        card.className = "exercise-card" + (entry.done ? " challenge-completed" : "");
-        card.innerHTML = `
-          <div class="ex-header">
-            <div>
-              <span class="challenge-badge ${c.type === "finisher" ? "badge-finisher" : "badge-full"}">${c.type === "finisher" ? "Finisher" : "Full Replacement"} • ${c.time}</span>
-              <div class="ex-title">${c.name}</div>
-              <div class="ex-meta">${c.equip}</div>
-            </div>
-          </div>
-          <ul class="challenge-list">${c.steps.map(s => `<li>${s}</li>`).join("")}</ul>
-        `;
-
-        const scoreRow = document.createElement("div");
-        scoreRow.className = "challenge-score-row";
-
-        const scoreInput = document.createElement("input");
-        scoreInput.className = "set-input";
-        scoreInput.style.textAlign = "left";
-        scoreInput.placeholder = c.placeholder;
-        scoreInput.value = entry.score;
-        scoreInput.oninput = e => { entry.score = e.target.value; saveState(); };
-
-        const doneLabel = document.createElement("label");
-        doneLabel.className = "challenge-done-wrap";
-        const doneCheck = document.createElement("input");
-        doneCheck.type = "checkbox";
-        doneCheck.className = "set-check";
-        doneCheck.checked = entry.done;
-        doneCheck.onchange = e => {
-          entry.done = e.target.checked;
-          card.classList.toggle("challenge-completed", entry.done);
-          state.points = Math.max(0, state.points + (entry.done ? 100 : -100));
-          saveState();
-          if (entry.done) {
-            triggerFX("🔥 Challenge Won!", `+100 Denarii for conquering ${c.name}!`, ["🔥", "⚔️", "🪙", "🏆", "🛡️"]);
-          }
-        };
-        doneLabel.append(doneCheck, document.createTextNode("Done"));
-        scoreRow.append(scoreInput, doneLabel);
-        card.appendChild(scoreRow);
-        main.appendChild(card);
-      });
-    }
-
-    function shareSticker(sticker) {
-      const shareText = `⚔️ I just unlocked "${sticker.name}" (${sticker.style}) in Gladiator Cut! Total owned: ${state.ownedStickers.length}/${STICKERS.length} stickers • 🪙 ${state.points} Denarii.`;
-      if (navigator.share) {
-        navigator.share({ title: `Gladiator Cut — ${sticker.name}`, text: shareText }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(shareText).then(() => {
-          alert("Copied share message to clipboard! Paste it on social media to flex your progress.");
-        });
-      } else {
-        prompt("Copy and share your progress:", shareText);
-      }
-    }
-
-    function renderShop() {
-      const main = document.getElementById("appMain");
-      document.getElementById("saveSessionBtn").textContent = `Owned: ${state.ownedStickers.length} / ${STICKERS.length} Stickers`;
-      main.innerHTML = "";
-
-      const banner = document.createElement("div");
-      banner.className = "day-banner";
-      banner.innerHTML = `
-        <h2>The Pantheon Sticker Shop</h2>
-        <p>Spend Denarii 🪙 on ${STICKERS.length} Collector Edition, Greek, Roman &amp; Mythic stickers!</p>
-        <svg class="banner-laurel" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <path d="M22 50 C10 38, 12 20, 26 12 M42 50 C54 38, 52 20, 38 12" fill="none" stroke="#f6d872" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="32" cy="14" r="3" fill="#f6d872"/>
-        </svg>
-      `;
-      main.appendChild(banner);
-
-      const pills = document.createElement("div");
-      pills.className = "filter-pills";
-      [
-        { key: "all", label: `All (${STICKERS.length})` },
-        { key: "Meme", label: "Meme / Funny" },
-        { key: "Chibi", label: "Chibi" },
-        { key: "Heroic", label: "Heroic" },
-        { key: "Mythic", label: "Mythic" },
-        { key: "owned", label: `Owned (${state.ownedStickers.length})` }
-      ].forEach(f => {
-        const p = document.createElement("button");
-        p.className = "filter-pill" + (shopFilter === f.key ? " active" : "");
-        p.textContent = f.label;
-        p.onclick = () => { shopFilter = f.key; renderShop(); };
-        pills.appendChild(p);
-      });
-      main.appendChild(pills);
-
-      const grid = document.createElement("div");
-      grid.className = "sticker-grid";
-
-      const filtered = STICKERS.filter(s => {
-        if (shopFilter === "all") return true;
-        if (shopFilter === "owned") return state.ownedStickers.includes(s.id);
-        return s.style === shopFilter;
-      });
-
-      filtered.forEach(s => {
-        const owned = state.ownedStickers.includes(s.id);
-        const card = document.createElement("div");
-        card.className = "sticker-card" + (owned ? " owned" : "");
-        card.innerHTML = `
-          <div>
-            <div class="sticker-tag">${s.style}</div>
-            <div class="sticker-art style-${s.style}">${s.icon}</div>
-            <div class="sticker-name">${s.name}</div>
-            <div class="sticker-desc">${s.desc}</div>
-          </div>
-        `;
-
-        if (owned) {
-          const shareBtn = document.createElement("button");
-          shareBtn.className = "btn-share";
-          shareBtn.textContent = "📤 Share";
-          shareBtn.onclick = () => shareSticker(s);
-          card.appendChild(shareBtn);
-        } else {
-          const buyBtn = document.createElement("button");
-          buyBtn.className = "btn-buy";
-          buyBtn.textContent = `Buy • ${s.cost} 🪙`;
-          buyBtn.disabled = state.points < s.cost;
-          buyBtn.onclick = () => {
-            if (state.points < s.cost) return;
-            state.points -= s.cost;
-            state.ownedStickers.push(s.id);
-            saveState();
-            triggerFX(`🎉 Unlocked ${s.icon}`, `${s.name} added to your Pantheon!`, [s.icon, "✨", "🪙", "🌿", "🏛️"]);
-            renderShop();
-          };
-          card.appendChild(buyBtn);
-        }
-
-        grid.appendChild(card);
-      });
-
-      main.appendChild(grid);
-    }
-
-    document.getElementById("cancelModalBtn").onclick = () => {
-      document.getElementById("addModal").classList.remove("open");
-    };
-
-    document.getElementById("confirmAddBtn").onclick = () => {
-      const name = document.getElementById("newExName").value.trim();
-      const target = document.getElementById("newExTarget").value.trim() || "Custom";
-      const setCount = Math.max(1, Math.min(10, parseInt(document.getElementById("newExSets").value, 10) || 3));
-      if (!name) return;
-
-      state.days[currentTab].exercises.push({
-        id: `${currentTab}_custom_${Date.now()}`,
-        name,
-        target,
-        sets: Array.from({ length: setCount }, () => ({ weight: "", reps: "", done: false }))
-      });
-      saveState();
-      document.getElementById("addModal").classList.remove("open");
-      renderDay();
-    };
-
-    document.getElementById("resetWeekBtn").onclick = () => {
-      if (!confirm("Uncheck all sets for the new week? Your weights, reps, Denarii, Colosseum PRs, and owned stickers stay saved.")) return;
-      DAYS.forEach(d => {
-        state.days[d].exercises.forEach(ex => ex.sets.forEach(s => { s.done = false; }));
-      });
-      state.dayBonusAwarded = {};
-      saveState();
-      renderView();
-    };
-
-    document.getElementById("saveSessionBtn").onclick = () => {
-      saveState();
-      if (currentTab === COLOSSEUM_KEY) {
-        alert("Colosseum progress saved!");
-        return;
-      }
-      if (currentTab === SHOP_KEY) {
-        alert(`You own ${state.ownedStickers.length} of ${STICKERS.length} stickers!`);
-        return;
-      }
-      const dateStr = new Date().toLocaleDateString();
-      state.history.unshift({ day: currentTab, date: dateStr, snapshot: JSON.parse(JSON.stringify(state.days[currentTab].exercises)) });
-      saveState();
-      alert(`Saved ${currentTab} session for ${dateStr}!`);
-    };
-
-    renderTabs();
-    renderView();
-  </script>
-</body>
-</html>
+      timerCard.className = "timer
