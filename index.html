@@ -745,11 +745,9 @@
       { id: "full_centurion", type: "full", name: "The Centurion (500-Rep Chipper)", equip: "Mikolo Rack + Barbell + Dual Cables", time: "25–40 min", steps: ["100 Squats or Reverse Lunges", "100 Lat Pulldowns", "100 Cable Chest Press / Push-Ups", "100 Lateral Raises or Face Pulls", "100 Kneeling Cable Crunches"], placeholder: "Best time" }
     ];
 
-    // 60 Greek, Roman & Mythology Stickers
+    // 84 Stickers: 24 Collector Edition + 60 New Pantheon Stickers
     const STICKERS = [
-          // 84 Stickers: 24 Collector Edition (from sheet) + 60 New Pantheon Stickers
-    const STICKERS = [
-      // === 24 COLLECTOR EDITION STICKERS (FROM NEW SHEET) ===
+      // === 24 COLLECTOR EDITION STICKERS ===
       { id: "c01", name: "Chibi Zeus Dumbbell", style: "Chibi", icon: "⚡", cost: 50, desc: "Sky father curling lightning bolts" },
       { id: "c02", name: "Chibi Poseidon Barbell", style: "Chibi", icon: "🔱", cost: 55, desc: "Sculpted sea king hitting rows" },
       { id: "c03", name: "Chibi Athena Deadlift", style: "Chibi", icon: "🦉", cost: 55, desc: "Marble-gold wisdom & heavy pulls" },
@@ -776,7 +774,6 @@
       { id: "c24", name: "Cerberus 3-Heads, 3-Scoops", style: "Mythic", icon: "🐕", cost: 120, desc: "Triple pre-workout energy" },
 
       // === 60 NEW PANTHEON STICKERS ===
-      // 1-15: Chibi Sculpt Edition
       { id: "n01", name: "Chibi Vulcan Forge", style: "Chibi", icon: "🔨", cost: 55, desc: "Forging bumper plates in fire" },
       { id: "n02", name: "Chibi Artemis Bow", style: "Chibi", icon: "🏹", cost: 50, desc: "Precision reps every session" },
       { id: "n03", name: "Chibi Ares Flex", style: "Chibi", icon: "⚔️", cost: 60, desc: "Tiny god of maximum intensity" },
@@ -793,7 +790,6 @@
       { id: "n14", name: "Chibi Sphinx Plank", style: "Chibi", icon: "🐱", cost: 55, desc: "Riddle me this core burn" },
       { id: "n15", name: "Chibi Cyclops Spotter", style: "Chibi", icon: "👁️", cost: 60, desc: "One eye locked on your form" },
 
-      // 16-30: Meme / Funny Edition
       { id: "n16", name: "Plato's Cave of Gains", style: "Meme", icon: "🕯️", cost: 45, desc: "Only shadows of calves remain" },
       { id: "n17", name: "Aristotle Spot Me Bro", style: "Meme", icon: "📚", cost: 45, desc: "Pure philosophy on the bench" },
       { id: "n18", name: "Marcus Aurelius Rest Day", style: "Meme", icon: "🧘", cost: 50, desc: "Stoic through the DOMS" },
@@ -810,7 +806,6 @@
       { id: "n29", name: "Orpheus Don't Look Back", style: "Meme", icon: "🎶", cost: 45, desc: "Keep eyes forward on RDLs" },
       { id: "n30", name: "Ares Skips Cardio", style: "Meme", icon: "🏃", cost: 45, desc: "War yes, treadmill incline no" },
 
-      // 31-45: Heroic / Engraving Edition
       { id: "n31", name: "SPQR Gym Legion", style: "Heroic", icon: "🚩", cost: 75, desc: "Standard of the iron faithful" },
       { id: "n32", name: "Roman Eagle Aquila", style: "Heroic", icon: "🦅", cost: 80, desc: "Soaring past old plateaus" },
       { id: "n33", name: "Are You Not Entertained?", style: "Heroic", icon: "🏟️", cost: 85, desc: "Crowd roaring at your PR" },
@@ -827,7 +822,6 @@
       { id: "n44", name: "Centurion Conditioning", style: "Heroic", icon: "🪖", cost: 80, desc: "Built to last every round" },
       { id: "n45", name: "Maximus Cable Fly", style: "Heroic", icon: "💪", cost: 75, desc: "Peak chest contraction" },
 
-      // 46-60: Mythic / Legend Edition
       { id: "n46", name: "Zeus Sovereign Thunder", style: "Mythic", icon: "🌩️", cost: 115, desc: "Supreme ruler of Mount Olympus" },
       { id: "n47", name: "Hades Obsidian Crown", style: "Mythic", icon: "👑", cost: 125, desc: "Lord of late-night sessions" },
       { id: "n48", name: "Poseidon Tidal Surge", style: "Mythic", icon: "🌀", cost: 115, desc: "Endless cardio engine" },
@@ -843,8 +837,6 @@
       { id: "n58", name: "Vulcan Molten Iron", style: "Mythic", icon: "🌋", cost: 130, desc: "Back forged in lava" },
       { id: "n59", name: "Mars Emperor of Gain", style: "Mythic", icon: "☄️", cost: 140, desc: "Champion of the Colosseum" },
       { id: "n60", name: "Olympus Ascendant", style: "Mythic", icon: "🏛️", cost: 150, desc: "Master of all 84 stickers" }
-    ];
-
     ];
 
     let currentTab = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
@@ -1210,7 +1202,7 @@
     }
 
     function shareSticker(sticker) {
-      const shareText = `⚔️ I just unlocked "${sticker.name}" (${sticker.style}) in Gladiator Cut! Total owned: ${state.ownedStickers.length}/60 stickers • 🪙 ${state.points} Denarii.`;
+      const shareText = `⚔️ I just unlocked "${sticker.name}" (${sticker.style}) in Gladiator Cut! Total owned: ${state.ownedStickers.length}/${STICKERS.length} stickers • 🪙 ${state.points} Denarii.`;
       if (navigator.share) {
         navigator.share({ title: `Gladiator Cut — ${sticker.name}`, text: shareText }).catch(() => {});
       } else if (navigator.clipboard) {
@@ -1224,14 +1216,14 @@
 
     function renderShop() {
       const main = document.getElementById("appMain");
-      document.getElementById("saveSessionBtn").textContent = `Owned: ${state.ownedStickers.length} / 60 Stickers`;
+      document.getElementById("saveSessionBtn").textContent = `Owned: ${state.ownedStickers.length} / ${STICKERS.length} Stickers`;
       main.innerHTML = "";
 
       const banner = document.createElement("div");
       banner.className = "day-banner";
       banner.innerHTML = `
         <h2>The Pantheon Sticker Shop</h2>
-        <p>Spend Denarii 🪙 on 60 Greek, Roman &amp; Mythic stickers—then share your unlocks!</p>
+        <p>Spend Denarii 🪙 on ${STICKERS.length} Collector Edition, Greek, Roman &amp; Mythic stickers!</p>
         <svg class="banner-laurel" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
           <path d="M22 50 C10 38, 12 20, 26 12 M42 50 C54 38, 52 20, 38 12" fill="none" stroke="#f6d872" stroke-width="3" stroke-linecap="round"/>
           <circle cx="32" cy="14" r="3" fill="#f6d872"/>
@@ -1242,7 +1234,7 @@
       const pills = document.createElement("div");
       pills.className = "filter-pills";
       [
-        { key: "all", label: "All (60)" },
+        { key: "all", label: `All (${STICKERS.length})` },
         { key: "Meme", label: "Meme / Funny" },
         { key: "Chibi", label: "Chibi" },
         { key: "Heroic", label: "Heroic" },
@@ -1345,7 +1337,7 @@
         return;
       }
       if (currentTab === SHOP_KEY) {
-        alert(`You own ${state.ownedStickers.length} of 60 stickers!`);
+        alert(`You own ${state.ownedStickers.length} of ${STICKERS.length} stickers!`);
         return;
       }
       const dateStr = new Date().toLocaleDateString();
