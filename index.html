@@ -1189,4 +1189,263 @@
       };
 
       const pills = document.createElement("div"); pills.className = "filter-pills";
-      [{ key: "all", label: "All" }, { key: "finisher", label: "Finishers" }, { key: "full", label: "Full Replacements" }].forEach
+      [{ key: "all", label: "All" }, { key: "finisher", label: "Finishers" }, { key: "full", label: "Full Replacements" }].forEach(f => {
+        const p = document.createElement("button"); p.className = "filter-pill" + (challengeFilter === f.key ? " active" : ""); p.textContent = f.label;
+        p.onclick = () => { challengeFilter = f.key; renderColosseum(); }; pills.appendChild(p);
+      });
+      main.appendChild(pills);
+
+      CHALLENGES.filter(c => challengeFilter === "all" || c.type === challengeFilter).forEach(c => {
+        if (!state.challenges[c.id]) state.challenges[c.id] = { score: "", done: false };
+        const entry = state.challenges[c.id];
+        const card = document.createElement("div");
+        card.className = "exercise-card" + (entry.done ? " challenge-completed" : "");
+        card.innerHTML = `<div class="ex-header"><div><span class="challenge-badge ${c.type === "finisher" ? "badge-finisher" : "badge-full"}">${c.type === "finisher" ? "Finisher" : "Full Replacement"} • ${c.time}</span><div class="ex-title">${c.name}</div><div class="ex-meta">${c.equip}</div></div></div><ul class="challenge-list">${c.steps.map(s => `<li>${s}</li>`).join("")}</ul>`;
+        const scoreRow = document.createElement("div"); scoreRow.className = "challenge-score-row";
+        const scoreInput = document.createElement("input"); scoreInput.className = "set-input"; scoreInput.style.textAlign = "left"; scoreInput.placeholder = c.placeholder; scoreInput.value = entry.score; scoreInput.oninput = e => { entry.score = e.target.value; saveState(); };
+        const chalBtn = document.createElement("button"); chalBtn.className = "btn-small"; chalBtn.textContent = "⚔️ Duel"; chalBtn.onclick = () => shareChallenge(c, entry.score);
+        const doneLabel = document.createElement("label"); doneLabel.className = "challenge-done-wrap";
+        const doneCheck = document.createElement("input"); doneCheck.type = "checkbox"; doneCheck.className = "set-check"; doneCheck.checked = entry.done;
+        doneCheck.onchange = e => {
+          entry.done = e.target.checked; card.classList.toggle("challenge-completed", entry.done);
+          if (entry.done) { updateStreak(); const earned = addXPAndDenarii(100); saveState(); playFanfare(); triggerFX("🔥 Challenge Won!", `+${earned} Denarii for conquering ${c.name}!`, ["🔥", "⚔️", "🪙", "🏆", "🛡️"]); }
+          else { state.points = Math.max(0, state.points - 100); saveState(); }
+        };
+        doneLabel.append(doneCheck, document.createTextNode("Done"));
+        scoreRow.append(scoreInput, chalBtn, doneLabel);
+        card.appendChild(scoreRow);
+        main.appendChild(card);
+      });
+    }
+
+    async function shareCanvasAsImage(canvas, filename, title) {
+      return new Promise(resolve => {
+        canvas.toBlob(async blob => {
+          if (!blob) return resolve();
+          const file = new File([blob], filename, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], title }); return resolve(); } catch {}
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = filename; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          resolve();
+        }, "image/png");
+      });
+    }
+
+    async function shareSticker(sticker) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512; canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createRadialGradient(256, 256, 40, 256, 256, 260);
+      grad.addColorStop(0, "#6b151b");
+      grad.addColorStop(1, "#12090b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = "#f6d872"; ctx.lineWidth = 10; ctx.strokeRect(18, 18, 476, 476);
+
+      ctx.fillStyle = "#f6d872"; ctx.textAlign = "center";
+      ctx.font = "bold 22px Georgia, serif";
+      ctx.fillText(sticker.name.toUpperCase(), 256, 70, 440);
+
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      await new Promise(res => {
+        img.onload = () => {
+          ctx.save();
+          ctx.beginPath(); ctx.roundRect ? ctx.roundRect(126, 98, 260, 260, 18) : ctx.rect(126, 98, 260, 260);
+          ctx.clip();
+          ctx.drawImage(img, 126, 98, 260, 260);
+          ctx.restore();
+          ctx.lineWidth = 4; ctx.strokeStyle = "#f6d872";
+          ctx.strokeRect(126, 98, 260, 260);
+          res();
+        };
+        img.onerror = () => {
+          ctx.font = "140px sans-serif";
+          ctx.fillText(sticker.icon, 256, 280);
+          res();
+        };
+        img.src = `stickers/${sticker.id}.png`;
+      });
+
+      const rank = getRankInfo(state.xp).cur.name;
+      ctx.fillStyle = "#e8dccb"; ctx.font = "20px Georgia, serif";
+      ctx.fillText(`${sticker.style} • Rank: ${rank}`, 256, 405);
+      ctx.fillStyle = "#d4af37"; ctx.font = "bold 18px Georgia, serif";
+      ctx.fillText(`${state.ownedStickers.length}/${STICKERS.length} Unlocked • 🪙 ${state.points} Denarii`, 256, 445);
+
+      await shareCanvasAsImage(canvas, `${sticker.id}.png`, `Gladiator Cut — ${sticker.name}`);
+    }
+
+    function renderShop() {
+      const main = document.getElementById("appMain");
+      document.getElementById("saveSessionBtn").textContent = `Owned: ${state.ownedStickers.length} / ${STICKERS.length}`;
+      main.innerHTML = "";
+
+      const banner = document.createElement("div");
+      banner.className = "day-banner";
+      banner.innerHTML = `<h2>The Pantheon Sticker Shop</h2><p>Buy stickers with Denarii, equip one as your profile icon, or share PNG cards!</p>`;
+      main.appendChild(banner);
+
+      const pills = document.createElement("div"); pills.className = "filter-pills";
+      [{ key: "all", label: `All (${STICKERS.length})` }, { key: "Meme", label: "Meme" }, { key: "Chibi", label: "Chibi" }, { key: "Heroic", label: "Heroic" }, { key: "Mythic", label: "Mythic" }, { key: "owned", label: `Owned (${state.ownedStickers.length})` }].forEach(f => {
+        const p = document.createElement("button"); p.className = "filter-pill" + (shopFilter === f.key ? " active" : ""); p.textContent = f.label;
+        p.onclick = () => { shopFilter = f.key; renderShop(); }; pills.appendChild(p);
+      });
+      main.appendChild(pills);
+
+      const grid = document.createElement("div"); grid.className = "sticker-grid";
+      STICKERS.filter(s => shopFilter === "all" || (shopFilter === "owned" ? state.ownedStickers.includes(s.id) : s.style === shopFilter)).forEach(s => {
+        const owned = state.ownedStickers.includes(s.id);
+        const equipped = state.equippedSticker === s.id;
+        const card = document.createElement("div");
+        card.className = "sticker-card" + (owned ? " owned" : "") + (equipped ? " equipped" : "");
+        card.innerHTML = `
+          <div>
+            <div class="sticker-tag">${s.style}${equipped ? " • AVATAR" : ""}</div>
+            <div class="sticker-art style-${s.style}">
+              <img src="stickers/${s.id}.png" alt="${s.name}" loading="lazy" onerror="this.outerHTML='${s.icon}'" />
+            </div>
+            <div class="sticker-name">${s.name}</div>
+            <div class="sticker-desc">${s.desc}</div>
+          </div>`;
+        if (owned) {
+          const btnRow = document.createElement("div"); btnRow.className = "sticker-btn-row";
+          const eqBtn = document.createElement("button"); eqBtn.className = "btn-equip" + (equipped ? " active" : ""); eqBtn.textContent = equipped ? "✓ Icon" : "Use Icon";
+          eqBtn.onclick = () => { state.equippedSticker = equipped ? "" : s.id; saveState(); playCoinSound(); renderShop(); };
+          const shBtn = document.createElement("button"); shBtn.className = "btn-share"; shBtn.textContent = "📤"; shBtn.onclick = () => shareSticker(s);
+          btnRow.append(eqBtn, shBtn); card.appendChild(btnRow);
+        } else {
+          const buyBtn = document.createElement("button"); buyBtn.className = "btn-buy"; buyBtn.textContent = `Buy • ${s.cost} 🪙`; buyBtn.disabled = state.points < s.cost;
+          buyBtn.onclick = () => {
+            if (state.points < s.cost) return;
+            state.points -= s.cost;
+            state.ownedStickers.push(s.id);
+            state.equippedSticker = s.id;
+            saveState(); playFanfare();
+            triggerFX(`🎉 Unlocked ${s.icon}`, `${s.name} set as your profile icon!`, [s.icon, "✨", "🪙", "🌿", "🏛️"]);
+            renderShop();
+          };
+          card.appendChild(buyBtn);
+        }
+        grid.appendChild(card);
+      });
+      main.appendChild(grid);
+    }
+
+    async function generateVictoryCard() {
+      const canvas = document.getElementById("victoryCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, "#3b1742"); grad.addColorStop(0.5, "#6b151b"); grad.addColorStop(1, "#12090b");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 10; ctx.strokeRect(20, 20, W - 40, H - 40);
+      ctx.strokeStyle = "#f6d872"; ctx.lineWidth = 2; ctx.strokeRect(34, 34, W - 68, H - 68);
+      ctx.fillStyle = "#f6d872"; ctx.font = "bold 42px Georgia, serif"; ctx.textAlign = "center";
+      ctx.fillText("GLADIATOR CUT", W / 2, 110);
+      ctx.fillStyle = "#e8dccb"; ctx.font = "20px Georgia, serif";
+      ctx.fillText("ARENA VICTORY CARD", W / 2, 145);
+
+      const eq = STICKERS.find(s => s.id === state.equippedSticker);
+      const boxSize = 180;
+      const boxX = (W - boxSize) / 2;
+      const boxY = 175;
+      const radius = 18;
+
+      ctx.fillStyle = "#1d0f12";
+      ctx.strokeStyle = "#f6d872";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(boxX, boxY, boxSize, boxSize, radius);
+      else ctx.rect(boxX, boxY, boxSize, boxSize);
+      ctx.fill();
+      ctx.stroke();
+
+      if (eq) {
+        const img = new Image(); img.crossOrigin = "anonymous";
+        await new Promise(res => {
+          img.onload = () => {
+            ctx.save();
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(boxX + 4, boxY + 4, boxSize - 8, boxSize - 8, radius - 4);
+            else ctx.rect(boxX + 4, boxY + 4, boxSize - 8, boxSize - 8);
+            ctx.clip();
+            ctx.fillStyle = "#12090b";
+            ctx.fillRect(boxX + 4, boxY + 4, boxSize - 8, boxSize - 8);
+            const scale = Math.min((boxSize - 8) / img.width, (boxSize - 8) / img.height);
+            const drawW = img.width * scale;
+            const drawH = img.height * scale;
+            ctx.drawImage(img, boxX + (boxSize - drawW) / 2, boxY + (boxSize - drawH) / 2, drawW, drawH);
+            ctx.restore();
+            res();
+          };
+          img.onerror = () => { ctx.font = "80px sans-serif"; ctx.fillText(eq.icon, W / 2, boxY + 115); res(); };
+          img.src = `stickers/${eq.id}.png`;
+        });
+      } else {
+        ctx.font = "80px sans-serif"; ctx.fillText("⚔️", W / 2, boxY + 115);
+      }
+
+      const rank = getRankInfo(state.xp).cur.name;
+      ctx.fillStyle = "#f6d872"; ctx.font = "bold 30px Georgia, serif";
+      ctx.fillText(`RANK: ${rank.toUpperCase()}`, W / 2, 395);
+
+      const dayKey = DAYS.includes(currentTab) ? currentTab : DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
+      let volume = 0, setsDone = 0;
+      state.days[dayKey].exercises.forEach(ex => ex.sets.forEach(s => { if (s.done) { setsDone++; volume += (parseFloat(s.weight) || 0) * (parseFloat(s.reps) || 0); } }));
+
+      ctx.fillStyle = "rgba(18, 9, 11, 0.72)"; ctx.fillRect(60, 435, W - 120, 190);
+      ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 2; ctx.strokeRect(60, 435, W - 120, 190);
+      ctx.fillStyle = "#f8f1e5"; ctx.font = "bold 24px Georgia, serif";
+      ctx.fillText(`🔥 ${state.streak || 0}-Day Streak`, W / 2, 480);
+      ctx.fillText(`🪙 ${state.points} Denarii • ${state.ownedStickers.length}/${STICKERS.length} Stickers`, W / 2, 528);
+      ctx.fillStyle = "#f6d872";
+      ctx.fillText(`${dayKey}: ${setsDone} Sets • ${volume.toLocaleString()} lbs`, W / 2, 578);
+      ctx.fillStyle = "#c2b09c"; ctx.font = "18px Georgia, serif";
+      ctx.fillText(new Date().toLocaleDateString(), W / 2, 680);
+    }
+
+    document.getElementById("victoryCardBtn").onclick = async () => {
+      await generateVictoryCard();
+      document.getElementById("cardModal").classList.add("open");
+    };
+    document.getElementById("closeCardBtn").onclick = () => document.getElementById("cardModal").classList.remove("open");
+    document.getElementById("shareVictoryCardBtn").onclick = () => {
+      shareCanvasAsImage(document.getElementById("victoryCanvas"), `gladiator-cut-victory-${Date.now()}.png`, "Gladiator Cut Victory Card");
+    };
+
+    document.getElementById("soundToggleBtn").onclick = () => { state.soundOn = !state.soundOn; saveState(); if (state.soundOn) playCoinSound(); };
+    document.getElementById("cancelModalBtn").onclick = () => document.getElementById("addModal").classList.remove("open");
+    document.getElementById("confirmAddBtn").onclick = () => {
+      const name = document.getElementById("newExName").value.trim();
+      const target = document.getElementById("newExTarget").value.trim() || "Custom";
+      const setCount = Math.max(1, Math.min(10, parseInt(document.getElementById("newExSets").value, 10) || 3));
+      if (!name) return;
+      state.days[currentTab].exercises.push({ id: `${currentTab}_custom_${Date.now()}`, name, target, sets: Array.from({ length: setCount }, () => ({ weight: "", reps: "", done: false })) });
+      saveState(); document.getElementById("addModal").classList.remove("open"); renderDay();
+    };
+    document.getElementById("resetWeekBtn").onclick = () => {
+      if (!confirm("Uncheck all sets for the new week? Your weights, reps, Rank, Streak, PRs, Denarii, and stickers stay saved.")) return;
+      DAYS.forEach(d => state.days[d].exercises.forEach(ex => ex.sets.forEach(s => { s.done = false; })));
+      state.dayBonusAwarded = {}; saveState(); renderView();
+    };
+    document.getElementById("saveSessionBtn").onclick = () => {
+      saveState();
+      if (currentTab === COLOSSEUM_KEY) { alert("Colosseum progress saved!"); return; }
+      if (currentTab === SHOP_KEY) { alert(`You own ${state.ownedStickers.length} of ${STICKERS.length} stickers!`); return; }
+      const dateStr = new Date().toLocaleDateString();
+      state.history.unshift({ day: currentTab, date: dateStr, snapshot: JSON.parse(JSON.stringify(state.days[currentTab].exercises)) });
+      saveState(); alert(`Saved ${currentTab} session for ${dateStr}! Tap "Share Card" to export your Victory Card.`);
+    };
+
+    checkFriendChallenge();
+    renderTabs();
+    renderView();
+  </script>
+</body>
+</html>
