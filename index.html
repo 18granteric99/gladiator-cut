@@ -582,4 +582,202 @@
           title: DEFAULT_PLAN[d].title,
           finisher: DEFAULT_PLAN[d].finisher,
           exercises: DEFAULT_PLAN[d].exercises.map((ex, i) => ({
+            id: `${d}_${i}_${Date.now()}`,
+            name: ex.name,
+            target: ex.target,
+            sets: Array.from({ length: ex.sets }, () => ({ weight: "", reps: "", done: false }))
+          }))
+        };
+      });
+      return data;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return buildInitialState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.days || !parsed.days[currentDay] || !Array.isArray(parsed.days[currentDay].exercises)) {
+          return buildInitialState();
+        }
+        return parsed;
+      } catch {
+        return buildInitialState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function renderTabs() {
+      const tabs = document.getElementById("dayTabs");
+      tabs.innerHTML = "";
+      DAYS.forEach(day => {
+        const btn = document.createElement("button");
+        btn.className = "day-tab" + (day === currentDay ? " active" : "");
+        btn.textContent = day;
+        btn.onclick = () => {
+          currentDay = day;
+          renderTabs();
+          renderDay();
+        };
+        tabs.appendChild(btn);
+      });
+    }
+
+    function renderDay() {
+      const main = document.getElementById("appMain");
+      const dayData = state.days[currentDay];
+      main.innerHTML = "";
+
+      const banner = document.createElement("div");
+      banner.className = "day-banner";
+      banner.innerHTML = `
+        <h2>${dayData.title}</h2>
+        <p>${dayData.finisher}</p>
+        <svg class="banner-laurel" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 50 C10 38, 12 20, 26 12 M42 50 C54 38, 52 20, 38 12" fill="none" stroke="#f6d872" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="14" r="3" fill="#f6d872"/>
+        </svg>
+      `;
+      main.appendChild(banner);
+
+      dayData.exercises.forEach((ex, exIdx) => {
+        const card = document.createElement("div");
+        card.className = "exercise-card";
+
+        const header = document.createElement("div");
+        header.className = "ex-header";
+        header.innerHTML = `
+          <div>
+            <div class="ex-title">${ex.name}</div>
+            <div class="ex-meta">${ex.target}</div>
+          </div>
+        `;
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-small";
+        delBtn.textContent = "Remove";
+        delBtn.onclick = () => {
+          if (confirm(`Remove "${ex.name}" from ${currentDay}?`)) {
+            dayData.exercises.splice(exIdx, 1);
+            saveState();
+            renderDay();
+          }
+        };
+        header.appendChild(delBtn);
+        card.appendChild(header);
+
+        const headRow = document.createElement("div");
+        headRow.className = "set-header-row";
+        headRow.innerHTML = `<span>Set</span><span style="text-align:center">Weight / Info</span><span style="text-align:center">Reps / Time</span><span style="text-align:center">Done</span>`;
+        card.appendChild(headRow);
+
+        ex.sets.forEach((set, setIdx) => {
+          const row = document.createElement("div");
+          row.className = "set-row" + (set.done ? " completed" : "");
+
+          const num = document.createElement("span");
+          num.className = "set-num";
+          num.textContent = setIdx + 1;
+
+          const wInput = document.createElement("input");
+          wInput.className = "set-input";
+          wInput.placeholder = "lbs";
+          wInput.value = set.weight;
+          wInput.oninput = e => { set.weight = e.target.value; saveState(); };
+
+          const rInput = document.createElement("input");
+          rInput.className = "set-input";
+          rInput.placeholder = "reps";
+          rInput.value = set.reps;
+          rInput.oninput = e => { set.reps = e.target.value; saveState(); };
+
+          const check = document.createElement("input");
+          check.type = "checkbox";
+          check.className = "set-check";
+          check.checked = set.done;
+          check.onchange = e => {
+            set.done = e.target.checked;
+            row.classList.toggle("completed", set.done);
+            saveState();
+          };
+
+          row.append(num, wInput, rInput, check);
+          card.appendChild(row);
+        });
+
+        const controls = document.createElement("div");
+        controls.className = "set-controls";
+
+        const addSetBtn = document.createElement("button");
+        addSetBtn.className = "btn-set";
+        addSetBtn.textContent = "+ Add Set";
+        addSetBtn.onclick = () => {
+          const last = ex.sets[ex.sets.length - 1];
+          ex.sets.push({ weight: last ? last.weight : "", reps: last ? last.reps : "", done: false });
+          saveState();
+          renderDay();
+        };
+
+        const remSetBtn = document.createElement("button");
+        remSetBtn.className = "btn-set remove";
+        remSetBtn.textContent = "− Remove Set";
+        remSetBtn.onclick = () => {
+          if (ex.sets.length > 1) {
+            ex.sets.pop();
+            saveState();
+            renderDay();
+          }
+        };
+
+        controls.append(addSetBtn, remSetBtn);
+        card.appendChild(controls);
+        main.appendChild(card);
+      });
+
+      const addExBtn = document.createElement("button");
+      addExBtn.className = "add-ex-card";
+      addExBtn.textContent = "+ Add Custom Workout to " + currentDay;
+      addExBtn.onclick = () => {
+        document.getElementById("newExName").value = "";
+        document.getElementById("newExTarget").value = "";
+        document.getElementById("newExSets").value = "3";
+        document.getElementById("addModal").classList.add("open");
+      };
+      main.appendChild(addExBtn);
+    }
+
+    document.getElementById("cancelModalBtn").onclick = () => {
+      document.getElementById("addModal").classList.remove("open");
+    };
+
+    document.getElementById("confirmAddBtn").onclick = () => {
+      const name = document.getElementById("newExName").value.trim();
+      const target = document.getElementById("newExTarget").value.trim() || "Custom";
+      const setCount = Math.max(1, Math.min(10, parseInt(document.getElementById("newExSets").value, 10) || 3));
+      if (!name) return;
+
+      state.days[currentDay].exercises.push({
+        id: `${currentDay}_custom_${Date.now()}`,
+        name,
+        target,
+        sets: Array.from({ length: setCount }, () => ({ weight: "", reps: "", done: false }))
+      });
+      saveState();
+      document.getElementById("addModal").classList.remove("open");
+      renderDay();
+    };
+
+    document.getElementById("resetWeekBtn").onclick = () => {
+      if (!confirm("Uncheck all sets for the new week? Your previous weights and reps will stay pre-filled.")) return;
+      DAYS.forEach(d => {
+        state.days[d].exercises.forEach(ex => {
+          ex.sets.forEach(s => { s.done = false; });
+        });
+      });
+      saveState();
           
