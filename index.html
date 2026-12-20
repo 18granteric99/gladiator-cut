@@ -1,4 +1,4 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -96,9 +96,9 @@ DOCTYPE html>
     .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
 
     .brand-emblem {
-      width: 38px;
-      height: 38px;
-      flex: 0 0 38px;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
       border-radius: 50%;
       border: 2px solid var(--gold);
       background: #3b1742;
@@ -107,6 +107,7 @@ DOCTYPE html>
       justify-content: center;
       font-size: 1.3rem;
       overflow: hidden;
+      cursor: pointer;
       filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.45));
     }
     .brand-emblem img { width: 100%; height: 100%; object-fit: cover; }
@@ -401,28 +402,29 @@ DOCTYPE html>
     }
     .sticker-card.equipped { border: 2px solid #fff0a8; box-shadow: 0 0 18px rgba(246, 216, 114, 0.55); }
     .sticker-art {
-      width: 72px;
-      height: 72px;
-      margin: 2px auto 4px;
-      border-radius: 50%;
+      width: 96px;
+      height: 96px;
+      margin: 4px auto 6px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.1rem;
+      font-size: 2.3rem;
       border: 2px solid var(--gold);
       overflow: hidden;
       position: relative;
+      background: #12090b;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
-    .sticker-art img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .sticker-art img { width: 100%; height: 100%; object-fit: cover; }
     .style-Chibi { background: radial-gradient(circle, #ff9a9e, #a14b8e); }
     .style-Meme { background: radial-gradient(circle, #f6d365, #b83b2f); }
     .style-Heroic { background: radial-gradient(circle, #6d2830, #1f1416); }
     .style-Mythic { background: radial-gradient(circle, #5b2c83, #190d24); }
 
     .sticker-tag { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold-light); opacity: 0.9; }
-    .sticker-name { font-family: Georgia, serif; font-size: 0.84rem; font-weight: 700; color: var(--text-main); line-height: 1.25; }
-    .sticker-desc { font-size: 0.7rem; color: var(--text-muted); line-height: 1.25; }
+    .sticker-name { font-family: Georgia, serif; font-size: 0.82rem; font-weight: 700; color: var(--text-main); line-height: 1.25; }
+    .sticker-desc { font-size: 0.68rem; color: var(--text-muted); line-height: 1.25; }
     .sticker-btn-row { display: flex; gap: 5px; }
 
     .btn-buy, .btn-share, .btn-equip {
@@ -602,7 +604,7 @@ DOCTYPE html>
     <div id="friendBannerSlot"></div>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-emblem" id="headerEmblem">⚔️</div>
+        <div class="brand-emblem" id="headerEmblem" title="Tap to change profile icon">⚔️</div>
         <div>
           <h1>Gladiator Cut</h1>
           <div class="rank-line">
@@ -774,7 +776,8 @@ DOCTYPE html>
       { id: "full_centurion", type: "full", name: "The Centurion (500-Rep Chipper)", equip: "Mikolo Rack + Barbell + Dual Cables", time: "25–40 min", steps: ["100 Squats or Reverse Lunges", "100 Lat Pulldowns", "100 Cable Chest Press / Push-Ups", "100 Lateral Raises or Face Pulls", "100 Kneeling Cable Crunches"], placeholder: "Best time" }
     ];
 
-        const STICKERS = [
+    // All 53 uploaded PNG stickers in /stickers/ (s01.png - s53.png)
+    const STICKERS = [
       { id: "s01", name: "Alexander Wept (No More PRs)", style: "Meme", icon: "😭", cost: 250, desc: "For there were no more PRs to conquer" },
       { id: "s02", name: "Re-Rack Your Weights, Spartacus", style: "Meme", icon: "🏋️", cost: 200, desc: "Whoever is Spartacus, re-rack your weights!" },
       { id: "s03", name: "Emperor Demands Full Depth", style: "Meme", icon: "👎", cost: 250, desc: "No quarter squats in the Colosseum" },
@@ -829,7 +832,6 @@ DOCTYPE html>
       { id: "s52", name: "Chibi Poseidon Barbell Squat", style: "Chibi", icon: "🔱", cost: 150, desc: "Sculpted sea king hitting squats" },
       { id: "s53", name: "Chibi Zeus Dumbbell & Lightning", style: "Chibi", icon: "⚡", cost: 150, desc: "Sky father curling lightning bolts" }
     ];
-
 
     let currentTab = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
     let challengeFilter = "all";
@@ -974,6 +976,12 @@ DOCTYPE html>
       const sb = document.getElementById("soundToggleBtn");
       if (sb) sb.textContent = state.soundOn ? "🔊" : "🔇";
     }
+
+    document.getElementById("headerEmblem").onclick = () => {
+      currentTab = SHOP_KEY;
+      renderTabs();
+      renderView();
+    };
 
     function checkFriendChallenge() {
       const slot = document.getElementById("friendBannerSlot");
@@ -1181,235 +1189,4 @@ DOCTYPE html>
       };
 
       const pills = document.createElement("div"); pills.className = "filter-pills";
-      [{ key: "all", label: "All" }, { key: "finisher", label: "Finishers" }, { key: "full", label: "Full Replacements" }].forEach(f => {
-        const p = document.createElement("button"); p.className = "filter-pill" + (challengeFilter === f.key ? " active" : ""); p.textContent = f.label;
-        p.onclick = () => { challengeFilter = f.key; renderColosseum(); }; pills.appendChild(p);
-      });
-      main.appendChild(pills);
-
-      CHALLENGES.filter(c => challengeFilter === "all" || c.type === challengeFilter).forEach(c => {
-        if (!state.challenges[c.id]) state.challenges[c.id] = { score: "", done: false };
-        const entry = state.challenges[c.id];
-        const card = document.createElement("div");
-        card.className = "exercise-card" + (entry.done ? " challenge-completed" : "");
-        card.innerHTML = `<div class="ex-header"><div><span class="challenge-badge ${c.type === "finisher" ? "badge-finisher" : "badge-full"}">${c.type === "finisher" ? "Finisher" : "Full Replacement"} • ${c.time}</span><div class="ex-title">${c.name}</div><div class="ex-meta">${c.equip}</div></div></div><ul class="challenge-list">${c.steps.map(s => `<li>${s}</li>`).join("")}</ul>`;
-        const scoreRow = document.createElement("div"); scoreRow.className = "challenge-score-row";
-        const scoreInput = document.createElement("input"); scoreInput.className = "set-input"; scoreInput.style.textAlign = "left"; scoreInput.placeholder = c.placeholder; scoreInput.value = entry.score; scoreInput.oninput = e => { entry.score = e.target.value; saveState(); };
-        const chalBtn = document.createElement("button"); chalBtn.className = "btn-small"; chalBtn.textContent = "⚔️ Duel"; chalBtn.onclick = () => shareChallenge(c, entry.score);
-        const doneLabel = document.createElement("label"); doneLabel.className = "challenge-done-wrap";
-        const doneCheck = document.createElement("input"); doneCheck.type = "checkbox"; doneCheck.className = "set-check"; doneCheck.checked = entry.done;
-        doneCheck.onchange = e => {
-          entry.done = e.target.checked; card.classList.toggle("challenge-completed", entry.done);
-          if (entry.done) { updateStreak(); const earned = addXPAndDenarii(100); saveState(); playFanfare(); triggerFX("🔥 Challenge Won!", `+${earned} Denarii for conquering ${c.name}!`, ["🔥", "⚔️", "🪙", "🏆", "🛡️"]); }
-          else { state.points = Math.max(0, state.points - 100); saveState(); }
-        };
-        doneLabel.append(doneCheck, document.createTextNode("Done"));
-        scoreRow.append(scoreInput, chalBtn, doneLabel);
-        card.appendChild(scoreRow);
-        main.appendChild(card);
-      });
-    }
-
-    async function shareCanvasAsImage(canvas, filename, title) {
-      return new Promise(resolve => {
-        canvas.toBlob(async blob => {
-          if (!blob) return resolve();
-          const file = new File([blob], filename, { type: "image/png" });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try { await navigator.share({ files: [file], title }); return resolve(); } catch {}
-          }
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url; a.download = filename; a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          resolve();
-        }, "image/png");
-      });
-    }
-
-    async function shareSticker(sticker) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 512; canvas.height = 512;
-      const ctx = canvas.getContext("2d");
-
-      const grad = ctx.createRadialGradient(256, 256, 40, 256, 256, 260);
-      grad.addColorStop(0, "#6b151b");
-      grad.addColorStop(1, "#12090b");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 512, 512);
-      ctx.strokeStyle = "#f6d872"; ctx.lineWidth = 10; ctx.strokeRect(18, 18, 476, 476);
-
-      ctx.fillStyle = "#f6d872"; ctx.textAlign = "center";
-      ctx.font = "bold 26px Georgia, serif";
-      ctx.fillText(sticker.name.toUpperCase(), 256, 86);
-
-      // Draw custom sticker PNG if available, else fallback to emoji
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      await new Promise(res => {
-        img.onload = () => {
-          ctx.save();
-          ctx.beginPath(); ctx.arc(256, 238, 110, 0, Math.PI * 2); ctx.clip();
-          ctx.drawImage(img, 146, 128, 220, 220);
-          ctx.restore();
-          ctx.beginPath(); ctx.arc(256, 238, 110, 0, Math.PI * 2);
-          ctx.lineWidth = 5; ctx.strokeStyle = "#f6d872"; ctx.stroke();
-          res();
-        };
-        img.onerror = () => {
-          ctx.font = "140px sans-serif";
-          ctx.fillText(sticker.icon, 256, 288);
-          res();
-        };
-        img.src = `stickers/${sticker.id}.png`;
-      });
-
-      const rank = getRankInfo(state.xp).cur.name;
-      ctx.fillStyle = "#e8dccb"; ctx.font = "20px Georgia, serif";
-      ctx.fillText(`${sticker.style} • Rank: ${rank}`, 256, 398);
-      ctx.fillStyle = "#d4af37"; ctx.font = "bold 18px Georgia, serif";
-      ctx.fillText(`${state.ownedStickers.length}/${STICKERS.length} Unlocked • 🪙 ${state.points} Denarii`, 256, 440);
-
-      await shareCanvasAsImage(canvas, `${sticker.id}.png`, `Gladiator Cut — ${sticker.name}`);
-    }
-
-    function renderShop() {
-      const main = document.getElementById("appMain");
-      document.getElementById("saveSessionBtn").textContent = `Owned: ${state.ownedStickers.length} / ${STICKERS.length}`;
-      main.innerHTML = "";
-
-      const banner = document.createElement("div");
-      banner.className = "day-banner";
-      banner.innerHTML = `<h2>The Pantheon Sticker Shop</h2><p>Upload custom PNGs to <code>stickers/&lt;id&gt;.png</code> to replace emoji icons automatically!</p>`;
-      main.appendChild(banner);
-
-      const pills = document.createElement("div"); pills.className = "filter-pills";
-      [{ key: "all", label: `All (${STICKERS.length})` }, { key: "Meme", label: "Meme" }, { key: "Chibi", label: "Chibi" }, { key: "Heroic", label: "Heroic" }, { key: "Mythic", label: "Mythic" }, { key: "owned", label: `Owned (${state.ownedStickers.length})` }].forEach(f => {
-        const p = document.createElement("button"); p.className = "filter-pill" + (shopFilter === f.key ? " active" : ""); p.textContent = f.label;
-        p.onclick = () => { shopFilter = f.key; renderShop(); }; pills.appendChild(p);
-      });
-      main.appendChild(pills);
-
-      const grid = document.createElement("div"); grid.className = "sticker-grid";
-      STICKERS.filter(s => shopFilter === "all" || (shopFilter === "owned" ? state.ownedStickers.includes(s.id) : s.style === shopFilter)).forEach(s => {
-        const owned = state.ownedStickers.includes(s.id);
-        const equipped = state.equippedSticker === s.id;
-        const card = document.createElement("div");
-        card.className = "sticker-card" + (owned ? " owned" : "") + (equipped ? " equipped" : "");
-        card.innerHTML = `
-          <div>
-            <div class="sticker-tag">${s.style}${equipped ? " • EQUIPPED" : ""}</div>
-            <div class="sticker-art style-${s.style}">
-              <img src="stickers/${s.id}.png" alt="${s.name}" onerror="this.outerHTML='${s.icon}'" />
-            </div>
-            <div class="sticker-name">${s.name}</div>
-            <div class="sticker-desc">${s.desc}</div>
-          </div>`;
-        if (owned) {
-          const btnRow = document.createElement("div"); btnRow.className = "sticker-btn-row";
-          const eqBtn = document.createElement("button"); eqBtn.className = "btn-equip" + (equipped ? " active" : ""); eqBtn.textContent = equipped ? "✓ On" : "Equip";
-          eqBtn.onclick = () => { state.equippedSticker = equipped ? "" : s.id; saveState(); playCoinSound(); renderShop(); };
-          const shBtn = document.createElement("button"); shBtn.className = "btn-share"; shBtn.textContent = "📤"; shBtn.onclick = () => shareSticker(s);
-          btnRow.append(eqBtn, shBtn); card.appendChild(btnRow);
-        } else {
-          const buyBtn = document.createElement("button"); buyBtn.className = "btn-buy"; buyBtn.textContent = `Buy • ${s.cost} 🪙`; buyBtn.disabled = state.points < s.cost;
-          buyBtn.onclick = () => {
-            if (state.points < s.cost) return;
-            state.points -= s.cost; state.ownedStickers.push(s.id); saveState(); playFanfare();
-            triggerFX(`🎉 Unlocked ${s.icon}`, `${s.name} added to your Pantheon!`, [s.icon, "✨", "🪙", "🌿", "🏛️"]);
-            renderShop();
-          };
-          card.appendChild(buyBtn);
-        }
-        grid.appendChild(card);
-      });
-      main.appendChild(grid);
-    }
-
-    async function generateVictoryCard() {
-      const canvas = document.getElementById("victoryCanvas");
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width, H = canvas.height;
-      const grad = ctx.createLinearGradient(0, 0, W, H);
-      grad.addColorStop(0, "#3b1742"); grad.addColorStop(0.5, "#6b151b"); grad.addColorStop(1, "#12090b");
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 10; ctx.strokeRect(20, 20, W - 40, H - 40);
-      ctx.strokeStyle = "#f6d872"; ctx.lineWidth = 2; ctx.strokeRect(34, 34, W - 68, H - 68);
-      ctx.fillStyle = "#f6d872"; ctx.font = "bold 42px Georgia, serif"; ctx.textAlign = "center";
-      ctx.fillText("GLADIATOR CUT", W / 2, 110);
-      ctx.fillStyle = "#e8dccb"; ctx.font = "20px Georgia, serif";
-      ctx.fillText("ARENA VICTORY CARD", W / 2, 145);
-
-      const eq = STICKERS.find(s => s.id === state.equippedSticker);
-      ctx.beginPath(); ctx.arc(W / 2, 265, 76, 0, Math.PI * 2); ctx.fillStyle = "#1d0f12"; ctx.fill();
-      ctx.lineWidth = 5; ctx.strokeStyle = "#f6d872"; ctx.stroke();
-
-      if (eq) {
-        const img = new Image(); img.crossOrigin = "anonymous";
-        await new Promise(res => {
-          img.onload = () => { ctx.save(); ctx.beginPath(); ctx.arc(W/2, 265, 73, 0, Math.PI*2); ctx.clip(); ctx.drawImage(img, W/2-73, 265-73, 146, 146); ctx.restore(); res(); };
-          img.onerror = () => { ctx.font = "76px sans-serif"; ctx.fillText(eq.icon, W / 2, 290); res(); };
-          img.src = `stickers/${eq.id}.png`;
-        });
-      } else {
-        ctx.font = "76px sans-serif"; ctx.fillText("⚔️", W / 2, 290);
-      }
-
-      const rank = getRankInfo(state.xp).cur.name;
-      ctx.fillStyle = "#f6d872"; ctx.font = "bold 30px Georgia, serif";
-      ctx.fillText(`RANK: ${rank.toUpperCase()}`, W / 2, 395);
-
-      const dayKey = DAYS.includes(currentTab) ? currentTab : DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
-      let volume = 0, setsDone = 0;
-      state.days[dayKey].exercises.forEach(ex => ex.sets.forEach(s => { if (s.done) { setsDone++; volume += (parseFloat(s.weight) || 0) * (parseFloat(s.reps) || 0); } }));
-
-      ctx.fillStyle = "rgba(18, 9, 11, 0.72)"; ctx.fillRect(60, 435, W - 120, 190);
-      ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 2; ctx.strokeRect(60, 435, W - 120, 190);
-      ctx.fillStyle = "#f8f1e5"; ctx.font = "bold 24px Georgia, serif";
-      ctx.fillText(`🔥 ${state.streak || 0}-Day Streak`, W / 2, 480);
-      ctx.fillText(`🪙 ${state.points} Denarii • ${state.ownedStickers.length}/${STICKERS.length} Stickers`, W / 2, 528);
-      ctx.fillStyle = "#f6d872";
-      ctx.fillText(`${dayKey}: ${setsDone} Sets • ${volume.toLocaleString()} lbs`, W / 2, 578);
-      ctx.fillStyle = "#c2b09c"; ctx.font = "18px Georgia, serif";
-      ctx.fillText(new Date().toLocaleDateString(), W / 2, 680);
-    }
-
-    document.getElementById("victoryCardBtn").onclick = async () => {
-      await generateVictoryCard();
-      document.getElementById("cardModal").classList.add("open");
-    };
-    document.getElementById("closeCardBtn").onclick = () => document.getElementById("cardModal").classList.remove("open");
-    document.getElementById("shareVictoryCardBtn").onclick = () => {
-      shareCanvasAsImage(document.getElementById("victoryCanvas"), `gladiator-cut-victory-${Date.now()}.png`, "Gladiator Cut Victory Card");
-    };
-
-    document.getElementById("soundToggleBtn").onclick = () => { state.soundOn = !state.soundOn; saveState(); if (state.soundOn) playCoinSound(); };
-    document.getElementById("cancelModalBtn").onclick = () => document.getElementById("addModal").classList.remove("open");
-    document.getElementById("confirmAddBtn").onclick = () => {
-      const name = document.getElementById("newExName").value.trim();
-      const target = document.getElementById("newExTarget").value.trim() || "Custom";
-      const setCount = Math.max(1, Math.min(10, parseInt(document.getElementById("newExSets").value, 10) || 3));
-      if (!name) return;
-      state.days[currentTab].exercises.push({ id: `${currentTab}_custom_${Date.now()}`, name, target, sets: Array.from({ length: setCount }, () => ({ weight: "", reps: "", done: false })) });
-      saveState(); document.getElementById("addModal").classList.remove("open"); renderDay();
-    };
-    document.getElementById("resetWeekBtn").onclick = () => {
-      if (!confirm("Uncheck all sets for the new week? Your weights, reps, Rank, Streak, PRs, Denarii, and stickers stay saved.")) return;
-      DAYS.forEach(d => state.days[d].exercises.forEach(ex => ex.sets.forEach(s => { s.done = false; })));
-      state.dayBonusAwarded = {}; saveState(); renderView();
-    };
-    document.getElementById("saveSessionBtn").onclick = () => {
-      saveState();
-      if (currentTab === COLOSSEUM_KEY) { alert("Colosseum progress saved!"); return; }
-      if (currentTab === SHOP_KEY) { alert(`You own ${state.ownedStickers.length} of ${STICKERS.length} stickers!`); return; }
-      const dateStr = new Date().toLocaleDateString();
-      state.history.unshift({ day: currentTab, date: dateStr, snapshot: JSON.parse(JSON.stringify(state.days[currentTab].exercises)) });
-      saveState(); alert(`Saved ${currentTab} session for ${dateStr}! Tap "Share Card" to export your Victory Card.`);
-    };
-
-    checkFriendChallenge();
-    renderTabs();
-    renderView();
-  </script>
-</body>
-</html>
+      [{ key: "all", label: "All" }, { key: "finisher", label: "Finishers" }, { key: "full", label: "Full Replacements" }].forEach
