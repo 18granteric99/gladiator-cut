@@ -780,4 +780,19 @@
         });
       });
       saveState();
+      renderDay();
+    };
+
+    document.getElementById("saveSessionBtn").onclick = () => {
+      const dateStr = new Date().toLocaleDateString();
+      state.history.unshift({ day: currentDay, date: dateStr, snapshot: JSON.parse(JSON.stringify(state.days[currentDay].exercises)) });
+      saveState();
+      alert(`Saved ${currentDay} session for ${dateStr}!`);
+    };
+
+    renderTabs();
+    renderDay();
+  </script>
+</body>
+</html>
           
