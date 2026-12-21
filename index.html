@@ -97,13 +97,37 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
 
-    .day-tabs { position: relative; z-index: 10; display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px 4px; scrollbar-width: none; }
+    /* Subtle swipe hint bar */
+    .swipe-hint-bar {
+      position: relative; z-index: 15;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 14px;
+      background: rgba(18, 9, 11, 0.72);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      font-size: 0.68rem; color: var(--text-muted);
+      font-family: Georgia, serif;
+    }
+    .swipe-hint-btn {
+      background: transparent; border: none; color: var(--gold-light);
+      font-family: Georgia, serif; font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; padding: 2px 6px; border-radius: 6px;
+    }
+    .swipe-hint-btn.active { background: rgba(212, 175, 55, 0.2); border: 1px solid var(--gold-dim); }
+    .swipe-dots { display: flex; gap: 5px; align-items: center; }
+    .swipe-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(212, 175, 55, 0.3); transition: all 0.25s; }
+    .swipe-dot.active { width: 16px; border-radius: 99px; background: var(--gold-light); }
+
+    /* 3-Panel Swipe Stage: 0 = Shop (left), 1 = Home (center), 2 = Stone Wall PRs (right) */
+    .stage-viewport { position: relative; z-index: 10; width: 100%; overflow: hidden; touch-action: pan-y; }
+    .stage-track { display: flex; width: 300%; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+    .stage-panel { width: 33.3333%; flex-shrink: 0; min-height: calc(100vh - 140px); padding: 12px 16px 24px; }
+    .panel-inner { max-width: 760px; margin: 0 auto; }
+
+    .day-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 0 0 10px; scrollbar-width: none; }
     .day-tabs::-webkit-scrollbar { display: none; }
     .day-tab { flex: 0 0 auto; padding: 8px 14px; border-radius: 999px; background: rgba(30, 15, 18, 0.82); border: 1px solid var(--gold-dim); color: var(--text-muted); font-family: Georgia, serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.4px; cursor: pointer; }
     .day-tab.active { background: linear-gradient(135deg, var(--crimson-bright), var(--purple)); border-color: var(--gold-light); color: var(--gold-light); box-shadow: 0 0 12px rgba(212, 175, 55, 0.35); }
     .day-tab.special-tab { border-color: rgba(246, 216, 114, 0.65); color: var(--gold-light); }
-
-    main { position: relative; z-index: 10; padding: 12px 16px; max-width: 760px; margin: 0 auto; }
 
     .day-banner {
       position: relative; overflow: hidden;
@@ -114,7 +138,96 @@
     }
     .day-banner h2 { font-family: Georgia, serif; font-size: 1.06rem; color: var(--gold-light); letter-spacing: 0.4px; }
     .day-banner p { font-size: 0.8rem; color: #e8dccb; margin-top: 4px; }
-    .banner-laurel { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 58px; height: 58px; opacity: 0.28; pointer-events: none; }
+
+    /* === STONE WALL / TABLET PR SCREEN === */
+    .stone-wall-panel {
+      background-color: #2f2c28;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,0.06), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(0,0,0,0.45), transparent 50%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 2px, transparent 2px, transparent 78px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 2px, transparent 2px, transparent 140px),
+        linear-gradient(160deg, #433f39 0%, #312e29 45%, #23201c 100%);
+      border-left: 2px solid #161412;
+      box-shadow: inset 12px 0 28px rgba(0,0,0,0.65);
+    }
+    .stone-monument {
+      background: linear-gradient(165deg, #524d45 0%, #3b3731 55%, #2a2722 100%);
+      border: 4px solid #635d53;
+      border-bottom-color: #1e1c18;
+      border-right-color: #24211d;
+      border-radius: 16px;
+      padding: 18px 14px;
+      box-shadow:
+        inset 0 2px 14px rgba(255,255,255,0.1),
+        inset 0 -8px 20px rgba(0,0,0,0.55),
+        0 14px 32px rgba(0,0,0,0.7);
+      position: relative;
+    }
+    .stone-monument-title {
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #221f1c;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.28), 0 -1px 2px rgba(0,0,0,0.85);
+      margin-bottom: 4px;
+    }
+    .stone-monument-sub {
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 0.72rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #1f1c19;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.22);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(20,18,15,0.45);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.12);
+    }
+    .stone-actions { display: flex; gap: 8px; margin-bottom: 14px; }
+    .stone-btn {
+      flex: 1; padding: 8px 6px; border-radius: 8px;
+      background: linear-gradient(180deg, #47423b, #2c2924);
+      border: 1px solid #6b6458; color: #e2d8c5;
+      font-family: Georgia, serif; font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .stone-inscription {
+      padding: 13px 12px;
+      border-bottom: 1px solid rgba(15,13,11,0.55);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.09);
+    }
+    .stone-inscription:last-child { border-bottom: none; box-shadow: none; }
+    .carved-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .carved-lift {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #1c1916;
+      text-shadow: 0 1px 1px rgba(255,255,255,0.26), 0 -1px 2px rgba(0,0,0,0.85);
+    }
+    .carved-weight {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #181613;
+      text-shadow: 0 1px 1px rgba(255,255,255,0.32), 0 -1px 2px rgba(0,0,0,0.95);
+      white-space: nowrap;
+    }
+    .carved-weight.empty { opacity: 0.45; font-size: 0.95rem; }
+    .carved-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 5px;
+      font-family: Georgia, serif; font-size: 0.7rem; color: #24201c;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.18);
+    }
+    .rival-diff-up { color: #a7f3a0; text-shadow: 0 1px 2px #000; font-weight: 700; }
+    .rival-diff-down { color: #ffb3b3; text-shadow: 0 1px 2px #000; font-weight: 700; }
 
     /* Boss & Daily Bounties & Rest Bar */
     .bounty-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
@@ -122,50 +235,16 @@
     .bounty-card.done { border-color: #4caf50; background: rgba(46, 125, 50, 0.2); }
     .bounty-title { color: var(--gold-light); font-weight: 700; margin-bottom: 2px; font-family: Georgia, serif; }
 
-    .boss-card {
-      background: linear-gradient(135deg, rgba(60, 14, 22, 0.92), rgba(24, 10, 14, 0.95));
-      border: 1px solid #d95a63; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
-    }
+    .boss-card { background: linear-gradient(135deg, rgba(60, 14, 22, 0.92), rgba(24, 10, 14, 0.95)); border: 1px solid #d95a63; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
     .boss-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #ffd0d3; margin-bottom: 5px; }
     .boss-bar { height: 9px; background: rgba(0,0,0,0.5); border-radius: 999px; overflow: hidden; border: 1px solid rgba(217,90,99,0.5); }
     .boss-fill { height: 100%; background: linear-gradient(90deg, #b8252f, #ff8f5c); transition: width 0.3s ease; }
 
-    .rest-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(24, 12, 16, 0.92); border: 1px solid var(--gold-dim);
-      border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; flex-wrap: wrap;
-    }
+    .rest-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(24, 12, 16, 0.92); border: 1px solid var(--gold-dim); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; flex-wrap: wrap; }
     .rest-time { font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--gold-light); }
     .rest-pills { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 
-    /* Swipeable Shop / PRs Container */
-    .swipe-toggle-bar { display: flex; gap: 6px; margin-bottom: 10px; background: rgba(18, 9, 11, 0.75); padding: 4px; border-radius: 999px; border: 1px solid var(--gold-dim); }
-    .swipe-tab-btn { flex: 1; padding: 8px 10px; border-radius: 999px; border: none; background: transparent; color: var(--text-muted); font-family: Georgia, serif; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-    .swipe-tab-btn.active { background: linear-gradient(135deg, var(--gold), #a6821c); color: #160a0d; }
-    .swipe-viewport { overflow: hidden; width: 100%; touch-action: pan-y; }
-    .swipe-track { display: flex; width: 200%; transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-    .swipe-panel { width: 50%; flex-shrink: 0; padding: 0 2px; }
-
-    .stone-tablet {
-      background: linear-gradient(145deg, #2b2725, #1b1817);
-      border: 2px solid #8c8273;
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-      box-shadow: inset 0 2px 10px rgba(0,0,0,0.65), 0 4px 14px rgba(0,0,0,0.45);
-    }
-    .stone-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .stone-lift { font-family: Georgia, serif; font-size: 0.96rem; font-weight: 700; color: #f1e9dc; }
-    .stone-weight { font-family: Georgia, serif; font-size: 1.1rem; font-weight: 700; color: var(--gold-light); }
-    .stone-sub { font-size: 0.72rem; color: #b7ad9f; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .rival-diff-up { color: #7ae582; font-weight: 700; }
-    .rival-diff-down { color: #ff8e8e; font-weight: 700; }
-
-    .exercise-card {
-      background: var(--bg-card); border: 1px solid var(--gold-dim);
-      border-radius: 14px; padding: 13px; margin-bottom: 12px;
-      backdrop-filter: blur(6px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    }
+    .exercise-card { background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: 14px; padding: 13px; margin-bottom: 12px; backdrop-filter: blur(6px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
     .ex-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(212, 175, 55, 0.18); }
     .ex-title { font-family: Georgia, serif; font-size: 1rem; font-weight: 700; color: var(--text-main); }
     .ex-meta { font-size: 0.74rem; color: var(--gold-light); margin-top: 2px; }
@@ -276,7 +355,7 @@
     <div id="friendBannerSlot"></div>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-emblem" id="headerEmblem" title="Tap to open Shop & PRs">⚔️</div>
+        <div class="brand-emblem" id="headerEmblem" title="Tap to open Shop">⚔️</div>
         <div>
           <h1>Gladiator Cut</h1>
           <div class="rank-line">
@@ -294,8 +373,34 @@
     <div class="xp-bar-wrap"><div class="xp-track"><div class="xp-fill" id="xpFill"></div></div></div>
   </header>
 
-  <nav class="day-tabs" id="dayTabs"></nav>
-  <main id="appMain"></main>
+  <!-- Subtle Swipe Direction Bar -->
+  <div class="swipe-hint-bar">
+    <button class="swipe-hint-btn" id="navShopBtn">← 🏛 Shop</button>
+    <div class="swipe-dots">
+      <span class="swipe-dot" id="dot0"></span>
+      <span class="swipe-dot active" id="dot1"></span>
+      <span class="swipe-dot" id="dot2"></span>
+    </div>
+    <button class="swipe-hint-btn" id="navPRBtn">🪨 PRs →</button>
+  </div>
+
+  <!-- 3-Panel Swipe Stage: Left=Shop (0), Center=Home (1), Right=Stone Wall PRs (2) -->
+  <div class="stage-viewport" id="stageViewport">
+    <div class="stage-track" id="stageTrack" style="transform: translateX(-33.3333%);">
+      <section class="stage-panel" id="panelShop">
+        <div class="panel-inner" id="shopMount"></div>
+      </section>
+      <section class="stage-panel" id="panelHome">
+        <div class="panel-inner">
+          <nav class="day-tabs" id="dayTabs"></nav>
+          <main id="appMain"></main>
+        </div>
+      </section>
+      <section class="stage-panel stone-wall-panel" id="panelPRs">
+        <div class="panel-inner" id="prMount"></div>
+      </section>
+    </div>
+  </div>
 
   <div class="footer-bar">
     <button class="btn-primary" id="saveSessionBtn">Save &amp; Log Session</button>
@@ -348,7 +453,6 @@
     const STORAGE_KEY = "gladiator_cut_v2";
     const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
     const COLOSSEUM_KEY = "Colosseum";
-    const SHOP_KEY = "Shop";
 
     const MAJOR_LIFTS = [
       "Flat Barbell Bench Press",
@@ -519,9 +623,9 @@
     ];
 
     let currentTab = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
+    let currentStage = 1; // 0 = Shop (left), 1 = Home (center), 2 = Stone Wall PRs (right)
     let challengeFilter = "all";
     let shopFilter = "all";
-    let shopSlide = 0; // 0 = Shop (left), 1 = PRs Set in Stone (right)
     let timerSeconds = 0, timerInterval = null;
     let restDefault = 90, restLeft = 0, restInterval = null;
     let audioCtx = null;
@@ -548,12 +652,7 @@
       return rn === 1 ? Math.round(wn) : Math.round(wn * (1 + rn / 30));
     }
 
-    function getStreakIcon(s) {
-      if (s >= 30) return "🏛️";
-      if (s >= 14) return "👑";
-      if (s >= 7) return "⚡";
-      return "🔥";
-    }
+    function getStreakIcon(s) { return s >= 30 ? "🏛️" : s >= 14 ? "👑" : s >= 7 ? "⚡" : "🔥"; }
 
     function getRankInfo(xp) {
       let cur = RANKS[0], next = RANKS[1];
@@ -637,20 +736,65 @@
       emb.innerHTML = eq ? `<img src="stickers/${eq.id}.png" alt="${eq.name}" onerror="this.outerHTML='${eq.icon}'" />` : "⚔️";
       document.getElementById("soundToggleBtn").textContent = state.soundOn ? "🔊" : "🔇";
     }
-    document.getElementById("headerEmblem").onclick = () => { currentTab = SHOP_KEY; shopSlide = 0; renderTabs(); renderView(); };
+
+    // === 3-PANEL STAGE NAVIGATION (Swipe right = Shop, Center = Home, Swipe left = Stone Wall PRs) ===
+    function goToStage(idx) {
+      currentStage = Math.max(0, Math.min(2, idx));
+      const track = document.getElementById("stageTrack");
+      track.style.transform = `translateX(-${currentStage * 33.3333}%)`;
+      [0, 1, 2].forEach(i => document.getElementById(`dot${i}`).classList.toggle("active", i === currentStage));
+
+      const leftBtn = document.getElementById("navShopBtn");
+      const rightBtn = document.getElementById("navPRBtn");
+      if (currentStage === 0) {
+        leftBtn.textContent = "🏛 Shop"; leftBtn.classList.add("active");
+        rightBtn.textContent = "Home →"; rightBtn.classList.remove("active");
+        document.getElementById("saveSessionBtn").textContent = `Owned: ${state.ownedStickers.length} / ${STICKERS.length}`;
+      } else if (currentStage === 2) {
+        leftBtn.textContent = "← Home"; leftBtn.classList.remove("active");
+        rightBtn.textContent = "🪨 PRs"; rightBtn.classList.add("active");
+        document.getElementById("saveSessionBtn").textContent = "Stone Wall PRs";
+      } else {
+        leftBtn.textContent = "← 🏛 Shop"; leftBtn.classList.remove("active");
+        rightBtn.textContent = "🪨 PRs →"; rightBtn.classList.remove("active");
+        document.getElementById("saveSessionBtn").textContent = currentTab === COLOSSEUM_KEY ? "Save Colosseum Progress" : "Save & Log Session";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("headerEmblem").onclick = () => goToStage(currentStage === 0 ? 1 : 0);
+    document.getElementById("navShopBtn").onclick = () => goToStage(currentStage === 0 ? 0 : currentStage === 2 ? 1 : 0);
+    document.getElementById("navPRBtn").onclick = () => goToStage(currentStage === 2 ? 2 : currentStage === 0 ? 1 : 2);
+
+    // Touch swipe listener (ignores horizontal scroll inside .day-tabs)
+    (function setupSwipe() {
+      const vp = document.getElementById("stageViewport");
+      let startX = 0, startY = 0, ignore = false;
+      vp.addEventListener("touchstart", e => {
+        if (e.target.closest(".day-tabs")) { ignore = true; return; }
+        ignore = false;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      vp.addEventListener("touchend", e => {
+        if (ignore) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx > 0) goToStage(currentStage - 1); // Swipe RIGHT -> go left panel (Home -> Shop, PRs -> Home)
+          else goToStage(currentStage + 1);        // Swipe LEFT  -> go right panel (Home -> PRs, Shop -> Home)
+        }
+      }, { passive: true });
+    })();
 
     // Auto-Rest Timer
     function startRestTimer(sec) {
       if (restInterval) clearInterval(restInterval);
       restLeft = sec;
-      const update = () => {
-        const el = document.getElementById("restTimerVal");
-        if (el) el.textContent = restLeft > 0 ? formatTimer(restLeft) : "GO!";
-      };
+      const update = () => { const el = document.getElementById("restTimerVal"); if (el) el.textContent = restLeft > 0 ? formatTimer(restLeft) : "GO!"; };
       update();
       restInterval = setInterval(() => {
-        restLeft--;
-        update();
+        restLeft--; update();
         if (restLeft <= 0) {
           clearInterval(restInterval); restInterval = null;
           playTone(784, 0.14, "triangle", 0.12);
@@ -697,7 +841,7 @@
 
     function exportRivalCode() {
       const code = btoa(JSON.stringify({ name: getRankInfo(state.xp).cur.name, xp: state.xp, prs: state.prs }));
-      if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => alert("Your Ghost Rival stats code is copied! Send it to a friend to paste in their PRs tab."));
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => alert("Your Ghost Rival stats code is copied! Send it to a friend."));
       else prompt("Copy your stats code:", code);
     }
 
@@ -719,19 +863,24 @@
 
     function renderTabs() {
       const tabs = document.getElementById("dayTabs"); tabs.innerHTML = "";
-      [...DAYS, COLOSSEUM_KEY, SHOP_KEY].forEach(tab => {
+      [...DAYS, COLOSSEUM_KEY].forEach(tab => {
         const btn = document.createElement("button");
-        btn.className = "day-tab" + (tab === COLOSSEUM_KEY || tab === SHOP_KEY ? " special-tab" : "") + (tab === currentTab ? " active" : "");
-        btn.textContent = tab === COLOSSEUM_KEY ? "⚔ Colosseum" : tab === SHOP_KEY ? "🏛 Shop / PRs" : tab;
-        btn.onclick = () => { currentTab = tab; renderTabs(); renderView(); };
+        btn.className = "day-tab" + (tab === COLOSSEUM_KEY ? " special-tab" : "") + (tab === currentTab ? " active" : "");
+        btn.textContent = tab === COLOSSEUM_KEY ? "⚔ Colosseum" : tab;
+        btn.onclick = () => { currentTab = tab; renderTabs(); renderHome(); };
         tabs.appendChild(btn);
       });
     }
 
-    function renderView() {
+    function renderAll() {
       updateHeaderUI();
+      renderHome();
+      renderShopPanel();
+      renderStoneWallPRs();
+    }
+
+    function renderHome() {
       if (currentTab === COLOSSEUM_KEY) renderColosseum();
-      else if (currentTab === SHOP_KEY) renderShopAndPRs();
       else renderDay();
     }
 
@@ -777,6 +926,7 @@
       if (w > prev) {
         state.prs[exName] = w;
         const bonus = addXPAndDenarii(25);
+        renderStoneWallPRs();
         if (state.activeDuel && state.activeDuel.type === "pr" && state.activeDuel.name === exName && w > parseFloat(state.activeDuel.score)) {
           state.lastDuelWon = { name: exName, yours: w, theirs: state.activeDuel.score };
           state.activeDuel = null;
@@ -795,20 +945,18 @@
     function renderDay() {
       const main = document.getElementById("appMain");
       const dayData = state.days[currentTab];
-      document.getElementById("saveSessionBtn").textContent = "Save & Log Session";
+      if (currentStage === 1) document.getElementById("saveSessionBtn").textContent = "Save & Log Session";
       main.innerHTML = "";
 
       const banner = document.createElement("div"); banner.className = "day-banner";
       banner.innerHTML = `<h2>${dayData.title}</h2><p>${dayData.finisher} • +5 🪙/set • +25 🪙/PR • +50 🪙 full day</p>`;
       main.appendChild(banner);
 
-      // Weekly Boss HP Bar
       const bossHP = 12000, vol = getWeeklyVolume(), rem = Math.max(0, bossHP - vol), pct = Math.round((rem / bossHP) * 100);
       const boss = document.createElement("div"); boss.className = "boss-card";
       boss.innerHTML = `<div class="boss-top"><span>🐉 Weekly Boss: Minotaur</span><span>${rem > 0 ? `${rem.toLocaleString()} lb HP left` : "DEFEATED!"}</span></div><div class="boss-bar"><div class="boss-fill" style="width:${pct}%"></div></div>`;
       main.appendChild(boss);
 
-      // Daily Bounties
       const todayKey = new Date().toDateString();
       let setsToday = 0; dayData.exercises.forEach(ex => ex.sets.forEach(s => { if (s.done) setsToday++; }));
       const b1 = !!state.bountiesClaimed[todayKey + "_10sets"];
@@ -819,7 +967,6 @@
         <div class="bounty-card ${b2 ? "done" : ""}"><div class="bounty-title">${b2 ? "✓" : "⚔️"} Colosseum Quest</div><div>${b2 ? "Complete!" : "Beat 1 finisher • +100 🪙"}</div></div>`;
       main.appendChild(br);
 
-      // Auto-Rest Countdown Bar
       const restBar = document.createElement("div"); restBar.className = "rest-bar";
       restBar.innerHTML = `
         <div><span style="font-size:0.68rem;color:#c2b09c;display:block;text-transform:uppercase;">Auto Rest</span><span class="rest-time" id="restTimerVal">${restLeft > 0 ? formatTimer(restLeft) : formatTimer(restDefault)}</span></div>
@@ -858,11 +1005,8 @@
             set.done = e.target.checked; row.classList.toggle("completed", set.done);
             if (set.done) {
               updateStreak(); addXPAndDenarii(5); playCoinSound(); saveState();
-              startRestTimer(restDefault);
-              checkPR(ex.name, set.weight);
-              checkDailyBounties();
-              checkDayCompletion(currentTab);
-              renderDay();
+              startRestTimer(restDefault); checkPR(ex.name, set.weight);
+              checkDailyBounties(); checkDayCompletion(currentTab); renderDay();
             } else { state.points = Math.max(0, state.points - 5); saveState(); renderDay(); }
           };
           row.append(num, wInput, rInput, check); card.appendChild(row);
@@ -892,7 +1036,7 @@
 
     function renderColosseum() {
       const main = document.getElementById("appMain");
-      document.getElementById("saveSessionBtn").textContent = "Save Colosseum Progress";
+      if (currentStage === 1) document.getElementById("saveSessionBtn").textContent = "Save Colosseum Progress";
       main.innerHTML = "";
       const banner = document.createElement("div"); banner.className = "day-banner";
       banner.innerHTML = `<h2>The Colosseum — Arena Challenges</h2><p>Complete any challenge for +100 Denarii 🪙 and duel friends!</p>`;
@@ -940,42 +1084,16 @@
       });
     }
 
-    // === SWIPEABLE SHOP (LEFT) & PRs SET IN STONE (RIGHT) ===
-    function setShopSlide(idx) {
-      shopSlide = idx;
-      const track = document.getElementById("swipeTrack");
-      if (track) track.style.transform = `translateX(${idx === 0 ? "0%" : "-50%"})`;
-      const b0 = document.getElementById("slideBtnShop"), b1 = document.getElementById("slideBtnPRs");
-      if (b0) b0.classList.toggle("active", idx === 0);
-      if (b1) b1.classList.toggle("active", idx === 1);
-    }
-
-    function renderShopAndPRs() {
-      const main = document.getElementById("appMain");
-      document.getElementById("saveSessionBtn").textContent = `Owned: ${state.ownedStickers.length} / ${STICKERS.length}`;
-      main.innerHTML = "";
-
-      const toggleBar = document.createElement("div"); toggleBar.className = "swipe-toggle-bar";
-      toggleBar.innerHTML = `
-        <button class="swipe-tab-btn ${shopSlide === 0 ? "active" : ""}" id="slideBtnShop">🏛 Sticker Shop</button>
-        <button class="swipe-tab-btn ${shopSlide === 1 ? "active" : ""}" id="slideBtnPRs">🪨 PRs Set in Stone</button>`;
-      main.appendChild(toggleBar);
-      document.getElementById("slideBtnShop").onclick = () => setShopSlide(0);
-      document.getElementById("slideBtnPRs").onclick = () => setShopSlide(1);
-
-      const viewport = document.createElement("div"); viewport.className = "swipe-viewport";
-      const track = document.createElement("div"); track.className = "swipe-track"; track.id = "swipeTrack";
-      track.style.transform = `translateX(${shopSlide === 0 ? "0%" : "-50%"})`;
-
-      // Panel 1: Sticker Shop
-      const shopPanel = document.createElement("div"); shopPanel.className = "swipe-panel";
-      shopPanel.innerHTML = `<div class="day-banner"><h2>The Pantheon Sticker Shop</h2><p>Swipe left/right to switch between Shop & PR Tablets.</p></div>`;
+    // === LEFT PANEL: STICKER SHOP ===
+    function renderShopPanel() {
+      const mount = document.getElementById("shopMount");
+      mount.innerHTML = `<div class="day-banner"><h2>🏛 The Pantheon Sticker Shop</h2><p>Swipe left to return to your workout. Buy stickers with Denarii or set your avatar.</p></div>`;
       const pills = document.createElement("div"); pills.className = "filter-pills";
       [{ key: "all", label: `All (${STICKERS.length})` }, { key: "Meme", label: "Meme" }, { key: "Chibi", label: "Chibi" }, { key: "Heroic", label: "Heroic" }, { key: "Mythic", label: "Mythic" }, { key: "owned", label: `Owned (${state.ownedStickers.length})` }].forEach(f => {
         const p = document.createElement("button"); p.className = "filter-pill" + (shopFilter === f.key ? " active" : ""); p.textContent = f.label;
-        p.onclick = () => { shopFilter = f.key; renderShopAndPRs(); }; pills.appendChild(p);
+        p.onclick = () => { shopFilter = f.key; renderShopPanel(); }; pills.appendChild(p);
       });
-      shopPanel.appendChild(pills);
+      mount.appendChild(pills);
 
       const grid = document.createElement("div"); grid.className = "sticker-grid";
       STICKERS.filter(s => shopFilter === "all" || (shopFilter === "owned" ? state.ownedStickers.includes(s.id) : s.style === shopFilter)).forEach(s => {
@@ -986,7 +1104,7 @@
         if (owned) {
           const btnRow = document.createElement("div"); btnRow.className = "sticker-btn-row";
           const eqBtn = document.createElement("button"); eqBtn.className = "btn-equip" + (equipped ? " active" : ""); eqBtn.textContent = equipped ? "✓ Icon" : "Use Icon";
-          eqBtn.onclick = () => { state.equippedSticker = equipped ? "" : s.id; saveState(); playCoinSound(); renderShopAndPRs(); };
+          eqBtn.onclick = () => { state.equippedSticker = equipped ? "" : s.id; saveState(); playCoinSound(); renderShopPanel(); };
           const shBtn = document.createElement("button"); shBtn.className = "btn-share"; shBtn.textContent = "📤"; shBtn.onclick = () => shareSticker(s);
           btnRow.append(eqBtn, shBtn); card.appendChild(btnRow);
         } else {
@@ -994,63 +1112,56 @@
           buyBtn.onclick = () => {
             if (state.points < s.cost) return;
             state.points -= s.cost; state.ownedStickers.push(s.id); state.equippedSticker = s.id;
-            saveState(); playFanfare(); triggerFX(`🎉 Unlocked ${s.icon}`, `${s.name} set as avatar!`, [s.icon, "✨", "🪙"]); renderShopAndPRs();
+            saveState(); playFanfare(); triggerFX(`🎉 Unlocked ${s.icon}`, `${s.name} set as avatar!`, [s.icon, "✨", "🪙"]); renderShopPanel();
           };
           card.appendChild(buyBtn);
         }
         grid.appendChild(card);
       });
-      shopPanel.appendChild(grid);
+      mount.appendChild(grid);
+    }
 
-      // Panel 2: PRs Set in Stone + Ghost Rival
-      const prPanel = document.createElement("div"); prPanel.className = "swipe-panel";
+    // === RIGHT PANEL: STONE WALL / TABLET PRs ===
+    function renderStoneWallPRs() {
+      const mount = document.getElementById("prMount");
       const rivalName = state.rival ? state.rival.name : null;
-      prPanel.innerHTML = `
-        <div class="day-banner">
-          <h2>🪨 PRs Set in Stone</h2>
-          <p>${rivalName ? `Comparing against Ghost Rival: <strong>${rivalName}</strong>` : "Major lifts carved forever. Share a PR link or import a friend's stats."}</p>
-        </div>
-        <div style="display:flex;gap:8px;margin-bottom:12px;">
-          <button class="btn-small" style="flex:1;padding:8px;" onclick="exportRivalCode()">📤 Share My Stats Code</button>
-          <button class="btn-small" style="flex:1;padding:8px;" onclick="document.getElementById('rivalModal').classList.add('open')">👻 Import Rival</button>
-        </div>`;
-
       const allLifts = Array.from(new Set([...MAJOR_LIFTS, ...Object.keys(state.prs)]));
-      allLifts.forEach(lift => {
+
+      const inscriptionsHtml = allLifts.map(lift => {
         const myPR = state.prs[lift] || 0;
         const rPR = state.rival && state.rival.prs ? (state.rival.prs[lift] || 0) : 0;
         let diffHtml = "";
         if (state.rival && rPR > 0) {
           const diff = myPR - rPR;
           diffHtml = diff >= 0
-            ? `<span class="rival-diff-up">▲ +${diff} lb vs Rival (${rPR} lb)</span>`
-            : `<span class="rival-diff-down">▼ ${diff} lb vs Rival (${rPR} lb)</span>`;
+            ? `<span class="rival-diff-up">▲ +${diff} lb vs ${rivalName} (${rPR} lb)</span>`
+            : `<span class="rival-diff-down">▼ ${diff} lb vs ${rivalName} (${rPR} lb)</span>`;
         }
-        const tab = document.createElement("div"); tab.className = "stone-tablet";
-        tab.innerHTML = `
-          <div class="stone-top">
-            <span class="stone-lift">${lift}</span>
-            <span class="stone-weight">${myPR > 0 ? `${myPR} lb` : "—"}</span>
-          </div>
-          <div class="stone-sub">
-            <span>${diffHtml || (myPR > 0 ? "Carved in granite" : "Not logged yet")}</span>
-            ${myPR > 0 ? `<button class="btn-small" onclick="sharePRLink('${lift.replace(/'/g, "\\'")}', ${myPR}, ${!!(state.lastDuelWon && state.lastDuelWon.name === lift)})">⚔️ ${state.lastDuelWon && state.lastDuelWon.name === lift ? "Revenge" : "Challenge"}</button>` : ""}
+        const safeLift = lift.replace(/'/g, "\\'");
+        const isRev = !!(state.lastDuelWon && state.lastDuelWon.name === lift);
+        return `
+          <div class="stone-inscription">
+            <div class="carved-row">
+              <span class="carved-lift">${lift}</span>
+              <span class="carved-weight ${myPR > 0 ? "" : "empty"}">${myPR > 0 ? `${myPR} LBS` : "UNCARVED"}</span>
+            </div>
+            <div class="carved-meta">
+              <span>${diffHtml || (myPR > 0 ? "Carved into the Arena Wall" : "Log a lift to engrave")}</span>
+              ${myPR > 0 ? `<button class="stone-btn" style="flex:0 0 auto;padding:4px 8px;" onclick="sharePRLink('${safeLift}', ${myPR}, ${isRev})">⚔️ ${isRev ? "Revenge" : "Duel"}</button>` : ""}
+            </div>
           </div>`;
-        prPanel.appendChild(tab);
-      });
+      }).join("");
 
-      track.append(shopPanel, prPanel);
-      viewport.appendChild(track);
-      main.appendChild(viewport);
-
-      // Touch swipe gesture handler
-      let startX = 0;
-      viewport.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
-      viewport.addEventListener("touchend", e => {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (dx < -60) setShopSlide(1);
-        else if (dx > 60) setShopSlide(0);
-      }, { passive: true });
+      mount.innerHTML = `
+        <div class="stone-monument">
+          <div class="stone-monument-title">Hall of Iron</div>
+          <div class="stone-monument-sub">${rivalName ? `Etched in Stone • Rival: ${rivalName}` : "Personal Records Etched in Stone"}</div>
+          <div class="stone-actions">
+            <button class="stone-btn" onclick="exportRivalCode()">📤 Share Stats</button>
+            <button class="stone-btn" onclick="document.getElementById('rivalModal').classList.add('open')">👻 Import Rival</button>
+          </div>
+          ${inscriptionsHtml}
+        </div>`;
     }
 
     async function shareCanvasAsImage(canvas, filename, title) {
@@ -1161,7 +1272,7 @@
         if (parsed && parsed.prs) {
           state.rival = parsed; saveState();
           document.getElementById("rivalModal").classList.remove("open");
-          renderShopAndPRs();
+          renderStoneWallPRs();
           triggerFX("👻 Rival Added!", `Comparing PRs against ${parsed.name || "Friend"}`, ["👻", "⚔️", "🪨"]);
         }
       } catch { alert("Invalid stats code. Ask your friend to re-copy it."); }
@@ -1180,12 +1291,13 @@
     document.getElementById("resetWeekBtn").onclick = () => {
       if (!confirm("Uncheck all sets for the new week? Your weights, reps, Rank, Streak, PRs, Denarii, and stickers stay saved.")) return;
       DAYS.forEach(d => state.days[d].exercises.forEach(ex => ex.sets.forEach(s => { s.done = false; })));
-      state.dayBonusAwarded = {}; state.bossClearedWeek = false; saveState(); renderView();
+      state.dayBonusAwarded = {}; state.bossClearedWeek = false; saveState(); renderAll();
     };
     document.getElementById("saveSessionBtn").onclick = () => {
       saveState();
+      if (currentStage === 0) { alert(`You own ${state.ownedStickers.length} of ${STICKERS.length} stickers!`); return; }
+      if (currentStage === 2) { alert("All PRs are etched in stone!"); return; }
       if (currentTab === COLOSSEUM_KEY) { alert("Colosseum progress saved!"); return; }
-      if (currentTab === SHOP_KEY) { alert(`You own ${state.ownedStickers.length} of ${STICKERS.length} stickers!`); return; }
       const dateStr = new Date().toLocaleDateString();
       state.history.unshift({ day: currentTab, date: dateStr, snapshot: JSON.parse(JSON.stringify(state.days[currentTab].exercises)) });
       saveState(); alert(`Saved ${currentTab} session for ${dateStr}!`);
@@ -1193,7 +1305,8 @@
 
     checkFriendChallenge();
     renderTabs();
-    renderView();
+    renderAll();
+    goToStage(1);
   </script>
 </body>
 </html>
