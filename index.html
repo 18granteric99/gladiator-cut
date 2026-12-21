@@ -141,93 +141,131 @@
 
     /* === STONE WALL / TABLET PR SCREEN === */
     .stone-wall-panel {
-      background-color: #2f2c28;
+      background-color: #3a3631;
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(255,255,255,0.06), transparent 40%),
-        radial-gradient(circle at 80% 80%, rgba(0,0,0,0.45), transparent 50%),
-        repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 2px, transparent 2px, transparent 78px),
-        repeating-linear-gradient(90deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 2px, transparent 2px, transparent 140px),
-        linear-gradient(160deg, #433f39 0%, #312e29 45%, #23201c 100%);
+        radial-gradient(circle at 18% 12%, rgba(255, 248, 232, 0.08), transparent 36%),
+        radial-gradient(circle at 82% 76%, rgba(0, 0, 0, 0.55), transparent 48%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(12, 10, 8, 0.55) 0px,
+          rgba(12, 10, 8, 0.55) 2px,
+          rgba(255, 248, 230, 0.05) 2px,
+          rgba(255, 248, 230, 0.05) 3px,
+          transparent 3px,
+          transparent 72px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(12, 10, 8, 0.4) 0px,
+          rgba(12, 10, 8, 0.4) 2px,
+          rgba(255, 248, 230, 0.04) 2px,
+          rgba(255, 248, 230, 0.04) 3px,
+          transparent 3px,
+          transparent 130px
+        ),
+        linear-gradient(160deg, #524c44 0%, #3d3832 48%, #2b2722 100%);
       border-left: 2px solid #161412;
-      box-shadow: inset 12px 0 28px rgba(0,0,0,0.65);
+      box-shadow: inset 14px 0 30px rgba(0, 0, 0, 0.72);
     }
+
     .stone-monument {
-      background: linear-gradient(165deg, #524d45 0%, #3b3731 55%, #2a2722 100%);
-      border: 4px solid #635d53;
-      border-bottom-color: #1e1c18;
-      border-right-color: #24211d;
+      background:
+        radial-gradient(circle at 30% 0%, rgba(255, 246, 224, 0.08), transparent 42%),
+        repeating-radial-gradient(circle at 70% 40%, rgba(255, 255, 255, 0.015) 0px, rgba(0, 0, 0, 0.03) 2px, transparent 5px),
+        linear-gradient(170deg, #625b51 0%, #48433b 45%, #34302a 100%);
+      border: 4px solid #7d7568;
+      border-bottom-color: #1f1c18;
+      border-right-color: #292520;
       border-radius: 16px;
-      padding: 18px 14px;
+      padding: 20px 14px;
       box-shadow:
-        inset 0 2px 14px rgba(255,255,255,0.1),
-        inset 0 -8px 20px rgba(0,0,0,0.55),
-        0 14px 32px rgba(0,0,0,0.7);
+        inset 0 2px 12px rgba(255, 250, 235, 0.16),
+        inset 0 -10px 22px rgba(0, 0, 0, 0.6),
+        0 14px 34px rgba(0, 0, 0, 0.75);
       position: relative;
     }
+
     .stone-monument-title {
       text-align: center;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.35rem;
+      font-size: 1.42rem;
       font-weight: 900;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #221f1c;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.28), 0 -1px 2px rgba(0,0,0,0.85);
+      color: #f6e7c1;
+      text-shadow:
+        0 2px 0 #1c1916,
+        0 3px 6px rgba(0, 0, 0, 0.9),
+        0 0 12px rgba(246, 216, 114, 0.22);
       margin-bottom: 4px;
     }
+
     .stone-monument-sub {
       text-align: center;
       font-family: Georgia, serif;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: #1f1c19;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.22);
+      color: #dcd2c0;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 2px solid rgba(20,18,15,0.45);
-      box-shadow: 0 1px 0 rgba(255,255,255,0.12);
+      border-bottom: 2px solid rgba(18, 16, 13, 0.6);
+      box-shadow: 0 1px 0 rgba(255, 248, 230, 0.14);
     }
+
     .stone-actions { display: flex; gap: 8px; margin-bottom: 14px; }
     .stone-btn {
       flex: 1; padding: 8px 6px; border-radius: 8px;
-      background: linear-gradient(180deg, #47423b, #2c2924);
-      border: 1px solid #6b6458; color: #e2d8c5;
+      background: linear-gradient(180deg, #575046, #322e28);
+      border: 1px solid #8a8070; color: #f4ead8;
       font-family: Georgia, serif; font-size: 0.74rem; font-weight: 700;
-      cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 6px rgba(0,0,0,0.5);
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0, 0, 0, 0.55);
     }
+
     .stone-inscription {
       padding: 13px 12px;
-      border-bottom: 1px solid rgba(15,13,11,0.55);
-      box-shadow: 0 1px 0 rgba(255,255,255,0.09);
+      margin-bottom: 8px;
+      border-radius: 8px;
+      background: rgba(20, 18, 15, 0.26);
+      border: 1px solid rgba(12, 10, 8, 0.55);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.5),
+        0 1px 0 rgba(255, 248, 230, 0.12);
     }
-    .stone-inscription:last-child { border-bottom: none; box-shadow: none; }
+
     .carved-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .carved-lift {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: #1c1916;
-      text-shadow: 0 1px 1px rgba(255,255,255,0.26), 0 -1px 2px rgba(0,0,0,0.85);
+      color: #f3ece0;
+      text-shadow: 0 2px 2px rgba(0, 0, 0, 0.95);
     }
     .carved-weight {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       font-weight: 900;
-      color: #181613;
-      text-shadow: 0 1px 1px rgba(255,255,255,0.32), 0 -1px 2px rgba(0,0,0,0.95);
+      color: #ffe082;
+      text-shadow: 0 2px 2px rgba(0, 0, 0, 0.95), 0 0 10px rgba(246, 216, 114, 0.28);
       white-space: nowrap;
     }
-    .carved-weight.empty { opacity: 0.45; font-size: 0.95rem; }
-    .carved-meta {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 5px;
-      font-family: Georgia, serif; font-size: 0.7rem; color: #24201c;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.18);
+    .carved-weight.empty {
+      color: #c5baa8;
+      opacity: 0.72;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
     }
-    .rival-diff-up { color: #a7f3a0; text-shadow: 0 1px 2px #000; font-weight: 700; }
-    .rival-diff-down { color: #ffb3b3; text-shadow: 0 1px 2px #000; font-weight: 700; }
+    .carved-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px;
+      font-family: Georgia, serif; font-size: 0.72rem; color: #d6ccba;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    }
+    .rival-diff-up { color: #9cf59a; text-shadow: 0 1px 2px #000; font-weight: 700; }
+    .rival-diff-down { color: #ffadad; text-shadow: 0 1px 2px #000; font-weight: 700; }
 
     /* Boss & Daily Bounties & Rest Bar */
     .bounty-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
@@ -781,8 +819,8 @@
         const dx = e.changedTouches[0].clientX - startX;
         const dy = e.changedTouches[0].clientY - startY;
         if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          if (dx > 0) goToStage(currentStage - 1); // Swipe RIGHT -> go left panel (Home -> Shop, PRs -> Home)
-          else goToStage(currentStage + 1);        // Swipe LEFT  -> go right panel (Home -> PRs, Shop -> Home)
+          if (dx > 0) goToStage(currentStage - 1);
+          else goToStage(currentStage + 1);
         }
       }, { passive: true });
     })();
