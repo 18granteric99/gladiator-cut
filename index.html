@@ -65,7 +65,7 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 130px;
       position: relative;
       overflow-x: hidden;
       background-image:
@@ -79,7 +79,7 @@
     .pillar-left { left: 0; }
     .pillar-right { right: 0; transform: scaleX(-1); }
 
-    .colosseum-art { position: fixed; bottom: 54px; left: 50%; transform: translateX(-50%); width: min(680px, 115vw); opacity: 0.18; z-index: 0; pointer-events: none; }
+    .colosseum-art { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%); width: min(680px, 115vw); opacity: 0.18; z-index: 0; pointer-events: none; }
 
     .meander-strip {
       height: 10px; width: 100%;
@@ -141,6 +141,11 @@
       padding: 8px 14px; font-size: 0.78rem;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
+    .taunt-pill {
+      display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+      background: rgba(246, 216, 114, 0.2); border: 1px solid var(--gold-light);
+      color: var(--gold-light); font-style: italic; font-size: 0.72rem;
+    }
 
     .swipe-hint-bar {
       position: relative; z-index: 15;
@@ -175,6 +180,29 @@
     }
     .day-banner h2 { font-family: Georgia, serif; font-size: 1.06rem; color: var(--gold-light); letter-spacing: 0.4px; }
     .day-banner p { font-size: 0.8rem; color: #e8dccb; margin-top: 4px; }
+
+    /* === STACKED CARD DECKS (COLOSSEUM) === */
+    .deck-section { margin-bottom: 22px; }
+    .deck-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 2px; }
+    .deck-header h3 { font-family: Georgia, serif; font-size: 0.96rem; color: var(--gold-light); letter-spacing: 0.5px; text-transform: uppercase; }
+    .deck-controls { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--text-muted); font-family: Georgia, serif; }
+    .deck-stage { position: relative; padding: 0 6px 14px 0; touch-action: pan-y; }
+    .deck-bg-card {
+      position: absolute; inset: 0; border-radius: 14px;
+      background: rgba(24, 12, 16, 0.85); border: 1px solid var(--gold-dim);
+      pointer-events: none;
+    }
+    .deck-bg-2 { transform: translate(8px, 8px); opacity: 0.45; }
+    .deck-bg-1 { transform: translate(4px, 4px); opacity: 0.75; }
+    .deck-top-card {
+      position: relative; z-index: 2;
+      background: linear-gradient(155deg, rgba(44, 18, 24, 0.96), rgba(22, 10, 14, 0.96));
+      border: 1.5px solid var(--gold); border-radius: 14px; padding: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58);
+    }
+    .deck-top-card.active-plan { border-color: #66bb6a; box-shadow: 0 0 18px rgba(76, 175, 80, 0.35); }
+    .deck-top-card.challenge-completed { border-color: #4caf50; background: linear-gradient(135deg, rgba(46, 125, 50, 0.22), rgba(24, 12, 16, 0.96)); }
+    .deck-swipe-note { text-align: center; font-size: 0.66rem; color: var(--text-muted); margin-top: 8px; opacity: 0.8; font-style: italic; }
 
     /* === STONE WALL / TABLET PR SCREEN === */
     .stone-wall-panel {
@@ -228,11 +256,9 @@
     .rival-diff-up { color: #9cf59a; text-shadow: 0 1px 2px #000; font-weight: 700; }
     .rival-diff-down { color: #ffadad; text-shadow: 0 1px 2px #000; font-weight: 700; }
 
-    /* Status / Buff Pills */
     .buff-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .buff-pill { font-size: 0.7rem; padding: 4px 8px; border-radius: 999px; background: rgba(46, 125, 50, 0.28); border: 1px solid #66bb6a; color: #d7ffd9; font-weight: 700; }
 
-    /* Boss & Daily Bounties & Rest Bar */
     .bounty-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .bounty-card { background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: 12px; padding: 9px 10px; font-size: 0.74rem; }
     .bounty-card.done { border-color: #4caf50; background: rgba(46, 125, 50, 0.2); }
@@ -242,10 +268,6 @@
     .boss-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #ffd0d3; margin-bottom: 5px; }
     .boss-bar { height: 9px; background: rgba(0,0,0,0.5); border-radius: 999px; overflow: hidden; border: 1px solid rgba(217,90,99,0.5); }
     .boss-fill { height: 100%; background: linear-gradient(90deg, #b8252f, #ff8f5c); transition: width 0.3s ease; }
-
-    .rest-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(24, 12, 16, 0.92); border: 1px solid var(--gold-dim); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; flex-wrap: wrap; }
-    .rest-time { font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--gold-light); }
-    .rest-pills { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 
     .exercise-card { background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: 14px; padding: 13px; margin-bottom: 12px; backdrop-filter: blur(6px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
     .ex-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(212, 175, 55, 0.18); }
@@ -281,10 +303,10 @@
     .challenge-badge { display: inline-block; font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.6px; padding: 2px 8px; border-radius: 999px; font-weight: 700; margin-bottom: 5px; }
     .badge-finisher { background: rgba(184, 37, 47, 0.35); border: 1px solid #d95a63; color: #ffd0d3; }
     .badge-full { background: rgba(212, 175, 55, 0.2); border: 1px solid var(--gold); color: var(--gold-light); }
-    .challenge-list { margin: 0 0 10px 18px; font-size: 0.82rem; color: #e8dccb; line-height: 1.45; }
+    .badge-plan { background: rgba(76, 175, 80, 0.22); border: 1px solid #66bb6a; color: #c8f7c5; }
+    .challenge-list { margin: 6px 0 10px 18px; font-size: 0.82rem; color: #e8dccb; line-height: 1.45; }
     .challenge-score-row { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(212, 175, 55, 0.18); }
     .challenge-done-wrap { display: flex; align-items: center; gap: 5px; font-size: 0.76rem; color: var(--gold-light); font-weight: 700; }
-    .exercise-card.challenge-completed { border-color: #4caf50; background: linear-gradient(135deg, rgba(46, 125, 50, 0.18), rgba(30, 15, 18, 0.92)); }
 
     .sticker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (min-width: 520px) { .sticker-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -335,12 +357,28 @@
     .modal label { display: block; font-size: 0.8rem; color: var(--text-muted); margin: 10px 0 4px; }
     .modal input, .modal textarea { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--gold-dim); background: #12090b; color: var(--text-main); font-size: 0.9rem; }
     .modal-buttons { display: flex; gap: 10px; margin-top: 14px; }
-    .btn-primary { flex: 1; padding: 11px 10px; border: 1px solid var(--gold); border-radius: 10px; background: linear-gradient(135deg, var(--crimson-bright), var(--crimson)); color: var(--gold-light); font-family: Georgia, serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
-    .btn-cancel { flex: 1; padding: 11px 10px; border: 1px solid var(--gold-dim); border-radius: 10px; background: transparent; color: var(--text-muted); font-weight: 600; cursor: pointer; }
+    .btn-primary { flex: 1; padding: 10px; border: 1px solid var(--gold); border-radius: 10px; background: linear-gradient(135deg, var(--crimson-bright), var(--crimson)); color: var(--gold-light); font-family: Georgia, serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .btn-cancel { flex: 1; padding: 10px; border: 1px solid var(--gold-dim); border-radius: 10px; background: transparent; color: var(--text-muted); font-weight: 600; cursor: pointer; }
 
-    .footer-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: linear-gradient(180deg, rgba(18, 9, 11, 0.92), rgba(14, 7, 9, 0.98)); border-top: 2px solid var(--gold); padding: 10px 14px; display: flex; gap: 8px; justify-content: center; backdrop-filter: blur(8px); }
-    .footer-bar .btn-primary { max-width: 260px; }
-    .footer-bar .btn-card { max-width: 130px; padding: 11px 10px; border: 1px solid var(--gold-light); border-radius: 10px; background: linear-gradient(135deg, var(--gold), #a6821c); color: #160a0d; font-family: Georgia, serif; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    /* === STICKY FOOTER WITH ALWAYS-VISIBLE AUTO-REST TIMER === */
+    .footer-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: linear-gradient(180deg, rgba(18, 9, 11, 0.95), rgba(14, 7, 9, 0.99));
+      border-top: 2px solid var(--gold); padding: 7px 12px 9px;
+      display: flex; flex-direction: column; gap: 6px;
+      backdrop-filter: blur(10px);
+    }
+    .footer-rest-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      max-width: 520px; width: 100%; margin: 0 auto;
+    }
+    .footer-rest-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .footer-rest-time { font-family: Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--gold-light); margin-left: 6px; }
+    .footer-rest-pills { display: flex; gap: 4px; }
+    .footer-rest-pills .btn-small { padding: 3px 7px; font-size: 0.68rem; }
+    .footer-action-row { display: flex; gap: 8px; justify-content: center; width: 100%; max-width: 520px; margin: 0 auto; }
+    .footer-action-row .btn-primary { max-width: 300px; }
+    .footer-action-row .btn-card { max-width: 135px; padding: 10px; border: 1px solid var(--gold-light); border-radius: 10px; background: linear-gradient(135deg, var(--gold), #a6821c); color: #160a0d; font-family: Georgia, serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -402,9 +440,25 @@
     </div>
   </div>
 
+  <!-- Sticky Footer: Always-visible Auto-Rest Timer + Save & Share -->
   <div class="footer-bar">
-    <button class="btn-primary" id="saveSessionBtn">Save &amp; Log Session</button>
-    <button class="btn-card" id="victoryCardBtn">🏅 Share Card</button>
+    <div class="footer-rest-row">
+      <div>
+        <span class="footer-rest-label">Rest</span>
+        <span class="footer-rest-time" id="restTimerVal">01:30</span>
+      </div>
+      <div class="footer-rest-pills">
+        <button class="btn-small" onclick="restDefault=60;startRestTimer(60)">60s</button>
+        <button class="btn-small" onclick="restDefault=90;startRestTimer(90)">90s</button>
+        <button class="btn-small" onclick="restDefault=120;startRestTimer(120)">2m</button>
+        <button class="btn-small" onclick="restDefault=180;startRestTimer(180)">3m</button>
+        <button class="btn-small" onclick="stopRestTimer()" title="Stop timer">✕</button>
+      </div>
+    </div>
+    <div class="footer-action-row">
+      <button class="btn-primary" id="saveSessionBtn">Save &amp; Log Session</button>
+      <button class="btn-card" id="victoryCardBtn">🏅 Share Card</button>
+    </div>
   </div>
 
   <div class="modal-backdrop" id="addModal">
@@ -517,6 +571,187 @@
       Sun: { title: "Full Rest & Recovery", finisher: "Optional 20-30 min easy outdoor walk (Streak Shield active)", exercises: [{ name: "Optional Easy Walk", target: "20-30 min recovery", sets: 1 }] }
     };
 
+    // === 5 MONDAY–SUNDAY WORKOUT ROUTINES ===
+    const ROUTINES = [
+      {
+        id: "gladiator_cut",
+        name: "Gladiator Cut (Default)",
+        focus: "Balanced Cut • Push / Pull / Legs / Conditioning",
+        desc: "Your signature 6-day strength, hypertrophy, heavy bag, bike & treadmill split.",
+        days: DEFAULT_PLAN
+      },
+      {
+        id: "powerbuilding",
+        name: "Powerbuilding & Iron",
+        focus: "Heavy 5×5 Compounds + Hypertrophy Accessories",
+        desc: "Built around pushing PRs on Bench, Squat, Deadlift, Row & Overhead Press.",
+        days: {
+          Mon: { title: "Heavy Bench & Upper Power", finisher: "15 min T70 incline walk", exercises: [
+            { name: "Flat Barbell Bench Press", target: "5×5 heavy • Mikolo Rack", sets: 5 },
+            { name: "Incline Barbell Bench Press", target: "8-10 reps • Bench", sets: 3 },
+            { name: "Bent-Over Barbell Rows", target: "6-8 reps • Heavy", sets: 4 },
+            { name: "Cable Lateral Raises", target: "12-15 reps • Cables", sets: 3 },
+            { name: "V-Bar Cable Tricep Pushdowns", target: "12 reps • High Pulley", sets: 3 }
+          ]},
+          Tue: { title: "Heavy Squat & Lower Power", finisher: "Hanging Leg Raises: 3×15", exercises: [
+            { name: "Barbell Back Squats", target: "5×5 heavy • Mikolo Rack", sets: 5 },
+            { name: "Romanian Deadlifts (RDLs)", target: "8 reps • Barbell", sets: 3 },
+            { name: "Bulgarian Split Squats", target: "10 reps/leg • 25 lb DBs", sets: 3 },
+            { name: "Kneeling Cable Crunches", target: "15 reps • High Pulley", sets: 3 }
+          ]},
+          Wed: { title: "Active Recovery & Bag Work", finisher: "Mobility & dead hangs", exercises: [
+            { name: "Dead Hangs", target: "45 sec • Pull-Up Bar", sets: 3 },
+            { name: "Heavy Bag Technical Rounds", target: "3 min rounds", sets: 4 },
+            { name: "Yesoul Bike Flush", target: "20 min easy cadence", sets: 1 }
+          ]},
+          Thu: { title: "OHP & Back Thickness", finisher: "Face Pulls: 4×15", exercises: [
+            { name: "Standing Overhead Press", target: "5×5 heavy • Barbell", sets: 5 },
+            { name: "Rack Pulls (Below Knees)", target: "6-8 reps • Spotter Arms", sets: 4 },
+            { name: "Pull-Ups / Wide Lat Pulldowns", target: "8-10 reps • High Pulley", sets: 4 },
+            { name: "Barbell Curls", target: "10-12 reps • Barbell", sets: 3 }
+          ]},
+          Fri: { title: "Deadlift Peak & Posterior", finisher: "T70 Sprints: 6×30s", exercises: [
+            { name: "Conventional Deadlifts", target: "5×3 heavy • Barbell", sets: 5 },
+            { name: "Barbell Hip Thrusts", target: "10 reps • Bench", sets: 3 },
+            { name: "Barbell Shrugs", target: "12 reps • Heavy", sets: 4 },
+            { name: "Cable Pull-Throughs", target: "12-15 reps • Low Pulley", sets: 3 }
+          ]},
+          Sat: { title: "Upper Pump & Conditioning", finisher: "Bag HIIT: 5 rounds", exercises: [
+            { name: "Mid-Pulley Cable Chest Flyes", target: "15 reps • Dual Cables", sets: 3 },
+            { name: "Seated Close-Grip Cable Rows", target: "12 reps • Low Pulley", sets: 3 },
+            { name: "Overhead Tricep Ext. / Hammer Curls", target: "12 reps • Superset", sets: 4 },
+            { name: "Heavy Bag HIIT Rounds", target: "2 min on / 1 min rest", sets: 5 }
+          ]},
+          Sun: { title: "Full Rest & Recovery", finisher: "Optional easy walk", exercises: [{ name: "Optional Easy Walk", target: "20-30 min recovery", sets: 1 }] }
+        }
+      },
+      {
+        id: "fight_engine",
+        name: "Spartan Fight Engine",
+        focus: "Conditioning • Boxing Bag • Sprints • Explosive Strength",
+        desc: "High-output conditioning paired with full-body barbell & cable work.",
+        days: {
+          Mon: { title: "Striker Upper & Bag Blitz", finisher: "5×2 min max-output bag", exercises: [
+            { name: "Flat Barbell Bench Press", target: "8 reps explosive", sets: 4 },
+            { name: "Pull-Ups / Lat Pulldowns", target: "10 reps • Bar / Pulley", sets: 4 },
+            { name: "Standing Overhead Press", target: "8-10 reps • Barbell", sets: 3 },
+            { name: "Heavy Bag HIIT Rounds", target: "2 min work / 1 min rest", sets: 6 }
+          ]},
+          Tue: { title: "Roadwork & Core Armor", finisher: "Dead hangs", exercises: [
+            { name: "T70 Sprint Intervals", target: "30s sprint / 60s walk", sets: 10 },
+            { name: "Hanging Leg Raises", target: "15 reps • Pull-Up Bar", sets: 4 },
+            { name: "Cable Woodchoppers", target: "12 reps/side • Pulley", sets: 3 },
+            { name: "Pallof Presses", target: "12 reps/side • Mid Pulley", sets: 3 }
+          ]},
+          Wed: { title: "Leg Power & Bike Engine", finisher: "Yesoul Tabata", exercises: [
+            { name: "Barbell Back Squats", target: "8 reps • Controlled", sets: 4 },
+            { name: "Barbell Reverse Lunges", target: "10 reps/leg • Barbell", sets: 3 },
+            { name: "Yesoul Bike Intervals", target: "30s sprint / 60s easy", sets: 10 }
+          ]},
+          Thu: { title: "Technical Boxing & Recovery", finisher: "Mobility flow", exercises: [
+            { name: "Heavy Bag Technical Rounds", target: "3 min rounds", sets: 6 },
+            { name: "Face Pulls (Rear Delts)", target: "15 reps • High Pulley", sets: 4 },
+            { name: "Dead Hangs", target: "30-45 sec • Bar", sets: 3 }
+          ]},
+          Fri: { title: "Full-Body Fighter Strength", finisher: "T70 Incline Walk 15 min", exercises: [
+            { name: "Conventional Deadlifts", target: "5 reps • Crisp form", sets: 4 },
+            { name: "Incline Barbell Bench Press", target: "8-10 reps • Bench", sets: 3 },
+            { name: "Bent-Over Barbell Rows", target: "8-10 reps • Barbell", sets: 3 },
+            { name: "25 lb DB Shadowbox / Shoulders", target: "45 sec rounds", sets: 4 }
+          ]},
+          Sat: { title: "Colosseum War Circuit", finisher: "Bag + Bike + Sprints", exercises: [
+            { name: "Bag + Yesoul Bike Circuit", target: "90s bag / 90s bike / 60s rest", sets: 5 },
+            { name: "Kneeling Cable Crunches", target: "15 reps • High Pulley", sets: 4 },
+            { name: "T70 Incline Walk", target: "20 min • 10% incline", sets: 1 }
+          ]},
+          Sun: { title: "Full Rest & Recovery", finisher: "Stretch & recover", exercises: [{ name: "Optional Easy Walk", target: "20-30 min recovery", sets: 1 }] }
+        }
+      },
+      {
+        id: "hypertrophy",
+        name: "Hypertrophy & Aesthetics",
+        focus: "High Volume • Cable Tension • V-Taper & Arms",
+        desc: "Focused on strict reps, mind-muscle connection, and cable isolation.",
+        days: {
+          Mon: { title: "Chest & Side Delts", finisher: "15 min T70 walk", exercises: [
+            { name: "Incline Barbell Bench Press", target: "10-12 reps • Bench", sets: 4 },
+            { name: "Flat Barbell Bench Press", target: "10 reps • Controlled", sets: 3 },
+            { name: "Mid-Pulley Cable Chest Flyes", target: "15 reps • Dual Cables", sets: 4 },
+            { name: "Cable Lateral Raises", target: "15-20 reps • Dual Cables", sets: 5 }
+          ]},
+          Tue: { title: "Back Width & Rear Delts", finisher: "Dead hangs", exercises: [
+            { name: "Pull-Ups / Wide Lat Pulldowns", target: "10-12 reps • High Pulley", sets: 4 },
+            { name: "Seated Close-Grip Cable Rows", target: "12 reps • Low Pulley", sets: 4 },
+            { name: "Straight-Arm Cable Pushdowns", target: "15 reps • High Pulley", sets: 4 },
+            { name: "Face Pulls (Rear Delts)", target: "15-20 reps • High Pulley", sets: 4 }
+          ]},
+          Wed: { title: "Legs & Abs Sculpt", finisher: "Yesoul bike flush 15 min", exercises: [
+            { name: "Barbell Back Squats", target: "10-12 reps • Mikolo Rack", sets: 4 },
+            { name: "Romanian Deadlifts (RDLs)", target: "10-12 reps • Barbell", sets: 4 },
+            { name: "Bulgarian Split Squats", target: "12 reps/leg • Bench", sets: 3 },
+            { name: "Hanging Leg Raises", target: "15 reps • Bar", sets: 4 }
+          ]},
+          Thu: { title: "Arms & Delts Specialist", finisher: "15 min incline walk", exercises: [
+            { name: "Barbell Curls / High Cable Curls", target: "12 reps • Superset", sets: 4 },
+            { name: "V-Bar Cable Tricep Pushdowns", target: "12-15 reps • High Pulley", sets: 4 },
+            { name: "Overhead Tricep Ext. / Hammer Curls", target: "12-15 reps • Superset", sets: 4 },
+            { name: "Cable Upright Rows / Rear Delt Flyes", target: "15 reps • Superset", sets: 4 }
+          ]},
+          Fri: { title: "Upper Body V-Taper", finisher: "Bag work 4 rounds", exercises: [
+            { name: "Single-Arm Cable Rows", target: "12 reps/arm • Cable", sets: 4 },
+            { name: "Incline Bench Cable Flyes", target: "15 reps • Dual Cables", sets: 4 },
+            { name: "Standing Overhead Press", target: "10 reps • Barbell", sets: 3 },
+            { name: "Barbell Shrugs", target: "15 reps • Pause top", sets: 4 }
+          ]},
+          Sat: { title: "Posterior & Conditioning", finisher: "Yesoul + Bag", exercises: [
+            { name: "Barbell Hip Thrusts", target: "12-15 reps • Bench", sets: 4 },
+            { name: "Cable Pull-Throughs", target: "15 reps • Low Pulley", sets: 4 },
+            { name: "Kneeling Cable Crunches", target: "15-20 reps • High Pulley", sets: 4 },
+            { name: "Yesoul Bike Flush", target: "20 min steady", sets: 1 }
+          ]},
+          Sun: { title: "Full Rest & Recovery", finisher: "Recover & grow", exercises: [{ name: "Optional Easy Walk", target: "20-30 min recovery", sets: 1 }] }
+        }
+      },
+      {
+        id: "athletic_minimal",
+        name: "Athletic Minimalist (4-Day)",
+        focus: "Time-Efficient • Upper / Lower + 2 Conditioning Days",
+        desc: "Great for busy weeks—4 focused sessions keep strength and cardio sharp.",
+        days: {
+          Mon: { title: "Upper Body Strength A", finisher: "T70 Incline Walk 15 min", exercises: [
+            { name: "Flat Barbell Bench Press", target: "6-8 reps • Mikolo Rack", sets: 4 },
+            { name: "Bent-Over Barbell Rows", target: "8-10 reps • Barbell", sets: 4 },
+            { name: "Standing Overhead Press", target: "8-10 reps • Barbell", sets: 3 },
+            { name: "V-Bar Cable Tricep Pushdowns", target: "12 reps • High Pulley", sets: 3 }
+          ]},
+          Tue: { title: "Lower Body Strength A", finisher: "Hanging Leg Raises 3×12", exercises: [
+            { name: "Barbell Back Squats", target: "6-8 reps • Mikolo Rack", sets: 4 },
+            { name: "Romanian Deadlifts (RDLs)", target: "8-10 reps • Barbell", sets: 3 },
+            { name: "Bulgarian Split Squats", target: "10 reps/leg • Bench", sets: 3 },
+            { name: "Kneeling Cable Crunches", target: "15 reps • High Pulley", sets: 3 }
+          ]},
+          Wed: { title: "Active Recovery", finisher: "Easy cardio", exercises: [{ name: "T70 Incline Walk", target: "25 min • 8% incline", sets: 1 }] },
+          Thu: { title: "Upper Body Strength B", finisher: "Face Pulls 3×15", exercises: [
+            { name: "Incline Barbell Bench Press", target: "8-10 reps • Bench", sets: 4 },
+            { name: "Pull-Ups / Wide Lat Pulldowns", target: "8-10 reps • High Pulley", sets: 4 },
+            { name: "Cable Lateral Raises", target: "15 reps • Dual Cables", sets: 4 },
+            { name: "Barbell Curls", target: "10-12 reps • Barbell", sets: 3 }
+          ]},
+          Fri: { title: "Lower Body Strength B", finisher: "Yesoul Bike 15 min", exercises: [
+            { name: "Conventional Deadlifts", target: "5-6 reps • Heavy", sets: 3 },
+            { name: "Barbell Hip Thrusts", target: "10-12 reps • Bench", sets: 3 },
+            { name: "Barbell Reverse Lunges", target: "10 reps/leg • Barbell", sets: 3 },
+            { name: "Cable Pull-Throughs", target: "12-15 reps • Low Pulley", sets: 3 }
+          ]},
+          Sat: { title: "Conditioning Flush", finisher: "Bag + Bike", exercises: [
+            { name: "Heavy Bag HIIT Rounds", target: "2 min work / 1 min rest", sets: 5 },
+            { name: "Yesoul Bike Flush", target: "15 min steady", sets: 1 }
+          ]},
+          Sun: { title: "Full Rest & Recovery", finisher: "Stretch & hydrate", exercises: [{ name: "Optional Easy Walk", target: "20-30 min recovery", sets: 1 }] }
+        }
+      }
+    ];
+
     const CHALLENGES = [
       { id: "fin_spartan_100", type: "finisher", name: "The Spartan 100 (Pull & Push Burnout)", equip: "Pull-Up Bar / High Pulley + V-Bar", time: "5–10 min", steps: ["50 Lat Pulldowns or Pull-Ups", "50 V-Bar Tricep Pushdowns", "Break up reps however needed"], placeholder: "Best time (e.g., 6:45)" },
       { id: "fin_death_bag", type: "finisher", name: "Death by Heavy Bag (EMOM)", equip: "Heavy Bag", time: "10 min", steps: ["Every min for 10 min:", "10 non-stop punches", "5 burpees or 20s plank; rest remainder"], placeholder: "Rounds (e.g., 10/10)" },
@@ -605,18 +840,27 @@
       { id: "title_bench", category: "title", name: "Bench Press Centurion", icon: "🏋️", cost: 150, desc: "Show under your rank in header", label: "Bench Press Centurion" },
       { id: "title_reaper", category: "title", name: "Heavy Bag Reaper", icon: "🥊", cost: 150, desc: "Show under your rank in header", label: "Heavy Bag Reaper" },
       { id: "title_minotaur", category: "title", name: "Minotaur Slayer", icon: "🐂", cost: 180, desc: "Show under your rank in header", label: "Minotaur Slayer" },
+      // Taunt Stamps for Duel Links
+      { id: "taunt_light", category: "taunt", name: "Light Weight Baby", icon: "💬", cost: 120, desc: "Attaches to Challenge PR links & banner", label: "Light Weight Baby" },
+      { id: "taunt_nextwk", category: "taunt", name: "See You Next Week", icon: "😏", cost: 120, desc: "Attaches to Challenge PR links & banner", label: "See You Next Week" },
+      { id: "taunt_add45", category: "taunt", name: "Try Adding a 45", icon: "🔥", cost: 140, desc: "Attaches to Challenge PR links & banner", label: "Try Adding a 45" },
+      // Consumables
       { id: "cons_shield", category: "consumable", name: "Streak Shield", icon: "🛡️", cost: 250, desc: "Auto-saves your streak if you miss a day" },
       { id: "cons_scroll", category: "consumable", name: "2x Denarii Scroll", icon: "📜", cost: 150, desc: "Doubles coins & XP on your next session" }
     ];
 
     let currentTab = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
     let currentStage = 1;
-    let challengeFilter = "all";
     let shopSection = "stickers";
     let shopFilter = "all";
     let timerSeconds = 0, timerInterval = null;
     let restDefault = 90, restLeft = 0, restInterval = null;
     let audioCtx = null;
+
+    // Stacked deck indices for Colosseum
+    let planDeckIdx = 0;
+    let challengeDeckIdx = 0;
+    let finisherDeckIdx = 0;
 
     function playTone(freq, dur, type = "sine", vol = 0.09) {
       if (!state.soundOn) return;
@@ -632,6 +876,13 @@
     }
     function playCoinSound() { playTone(880, 0.08, "triangle", 0.08); setTimeout(() => playTone(1320, 0.14, "triangle", 0.07), 65); }
     function playFanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, "triangle", 0.09), i * 95)); }
+    function playRestAlarm() {
+      // Sound off 5 times in a row
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => playTone(880, 0.18, "triangle", 0.15), i * 320);
+        setTimeout(() => playTone(1046, 0.12, "triangle", 0.12), i * 320 + 120);
+      }
+    }
 
     function formatTimer(sec) { return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`; }
     function calc1RM(w, r) {
@@ -639,16 +890,13 @@
       if (isNaN(wn) || isNaN(rn) || wn <= 0 || rn <= 0) return 0;
       return rn === 1 ? Math.round(wn) : Math.round(wn * (1 + rn / 30));
     }
-
     function getStreakIcon(s) { return s >= 30 ? "🏛️" : s >= 14 ? "👑" : s >= 7 ? "⚡" : "🔥"; }
-
     function getRankInfo(xp) {
       let cur = RANKS[0], next = RANKS[1];
       for (let i = 0; i < RANKS.length; i++) { if (xp >= RANKS[i].xp) { cur = RANKS[i]; next = RANKS[i + 1] || null; } }
       const pct = next ? Math.min(100, Math.round(((xp - cur.xp) / (next.xp - cur.xp)) * 100)) : 100;
       return { cur, next, pct };
     }
-
     function getStreakMultiplier(streak) { return streak >= 14 ? 2.0 : streak >= 7 ? 1.5 : streak >= 3 ? 1.2 : 1.0; }
 
     function updateStreak() {
@@ -658,16 +906,12 @@
         const last = new Date(state.lastActiveDate);
         const diffDays = Math.round((today.setHours(0,0,0,0) - last.setHours(0,0,0,0)) / 86400000);
         const isSundayYesterday = new Date(Date.now() - 86400000).getDay() === 0;
-        if (diffDays === 1 || (diffDays === 2 && isSundayYesterday)) {
-          state.streak = (state.streak || 0) + 1;
-        } else if (diffDays > 1) {
+        if (diffDays === 1 || (diffDays === 2 && isSundayYesterday)) state.streak = (state.streak || 0) + 1;
+        else if (diffDays > 1) {
           if (state.streakShields > 0) {
-            state.streakShields--;
-            state.streak = (state.streak || 0) + 1;
+            state.streakShields--; state.streak = (state.streak || 0) + 1;
             triggerFX("🛡️ Shield Used!", "Your Streak Shield protected your streak!", ["🛡️", "🔥", "✨"]);
-          } else {
-            state.streak = 1;
-          }
+          } else state.streak = 1;
         }
       } else state.streak = 1;
       state.lastActiveDate = todayStr;
@@ -681,30 +925,37 @@
       state.xp = Math.max(0, state.xp + Math.max(0, earned));
       const newRank = getRankInfo(state.xp).cur.name;
       if (newRank !== prevRank && earned > 0) {
-        playFanfare();
-        triggerFX(`👑 Rank Up: ${newRank}!`, `Promoted in the Arena!`, ["👑", "🌿", "⚡", "🏆", "✨"]);
+        playFanfare(); triggerFX(`👑 Rank Up: ${newRank}!`, `Promoted in the Arena!`, ["👑", "🌿", "⚡", "🏆", "✨"]);
       }
       return earned;
     }
 
-    function buildInitialState() {
-      const data = {
-        days: {}, history: [], challenges: {}, points: 0, xp: 0, streak: 0, lastActiveDate: "",
-        ownedStickers: [], equippedSticker: "", dayBonusAwarded: {}, prs: {}, soundOn: true,
-        bossClearedWeek: false, activeDuel: null, lastDuelWon: null, rival: null, bountiesClaimed: {},
-        ownedGear: [], equippedTheme: "", equippedFrame: "", equippedChisel: "", equippedStamp: "", equippedTitle: "",
-        streakShields: 0, doubleScrollActive: false
-      };
+    function buildDaysFromPlan(planDays) {
+      const out = {};
       DAYS.forEach(d => {
-        data.days[d] = {
-          title: DEFAULT_PLAN[d].title, finisher: DEFAULT_PLAN[d].finisher,
-          exercises: DEFAULT_PLAN[d].exercises.map((ex, i) => ({
-            id: `${d}_${i}_${Date.now()}`, name: ex.name, target: ex.target,
+        const src = planDays[d] || DEFAULT_PLAN[d];
+        out[d] = {
+          title: src.title, finisher: src.finisher,
+          exercises: src.exercises.map((ex, i) => ({
+            id: `${d}_${i}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            name: ex.name, target: ex.target,
             sets: Array.from({ length: ex.sets }, () => ({ weight: "", reps: "", done: false }))
           }))
         };
       });
-      return data;
+      return out;
+    }
+
+    function buildInitialState() {
+      return {
+        days: buildDaysFromPlan(DEFAULT_PLAN),
+        activeRoutineId: "gladiator_cut",
+        history: [], challenges: {}, points: 0, xp: 0, streak: 0, lastActiveDate: "",
+        ownedStickers: [], equippedSticker: "", dayBonusAwarded: {}, prs: {}, soundOn: true,
+        bossClearedWeek: false, activeDuel: null, lastDuelWon: null, rival: null, bountiesClaimed: {},
+        ownedGear: [], equippedTheme: "", equippedFrame: "", equippedChisel: "", equippedStamp: "",
+        equippedTitle: "", equippedTaunt: "", streakShields: 0, doubleScrollActive: false
+      };
     }
 
     function loadState() {
@@ -720,6 +971,8 @@
         parsed.soundOn = typeof parsed.soundOn === "boolean" ? parsed.soundOn : true;
         parsed.streakShields = typeof parsed.streakShields === "number" ? parsed.streakShields : 0;
         parsed.doubleScrollActive = !!parsed.doubleScrollActive;
+        parsed.activeRoutineId = parsed.activeRoutineId || "gladiator_cut";
+        parsed.equippedTaunt = parsed.equippedTaunt || "";
         return parsed;
       } catch { return buildInitialState(); }
     }
@@ -791,7 +1044,7 @@
       const vp = document.getElementById("stageViewport");
       let startX = 0, startY = 0, ignore = false;
       vp.addEventListener("touchstart", e => {
-        if (e.target.closest(".day-tabs")) { ignore = true; return; }
+        if (e.target.closest(".day-tabs") || e.target.closest(".deck-stage")) { ignore = true; return; }
         ignore = false; startX = e.touches[0].clientX; startY = e.touches[0].clientY;
       }, { passive: true });
       vp.addEventListener("touchend", e => {
@@ -812,16 +1065,24 @@
         restLeft--; update();
         if (restLeft <= 0) {
           clearInterval(restInterval); restInterval = null;
-          playTone(784, 0.14, "triangle", 0.12); setTimeout(() => playTone(1046, 0.25, "triangle", 0.12), 140);
+          playRestAlarm();
         }
       }, 1000);
+    }
+
+    function stopRestTimer() {
+      if (restInterval) { clearInterval(restInterval); restInterval = null; }
+      restLeft = 0;
+      const el = document.getElementById("restTimerVal");
+      if (el) el.textContent = formatTimer(restDefault);
     }
 
     function renderFriendBanner() {
       const slot = document.getElementById("friendBannerSlot");
       if (!state.activeDuel) { slot.innerHTML = ""; return; }
       const d = state.activeDuel;
-      slot.innerHTML = `<div class="friend-banner"><span>⚔️ ${d.type === "pr" ? `BEAT ${d.from || "FRIEND"}'S <strong>${d.score} LB ${d.name.toUpperCase()}</strong> (+75 🪙)` : `Duel: Beat <strong>${d.score}</strong> on <strong>${d.name}</strong> (+75 🪙)`}</span><button class="btn-small" id="dismissChallengeBtn">Clear</button></div>`;
+      const tauntHtml = d.taunt ? `<span class="taunt-pill">"${d.taunt}"</span>` : "";
+      slot.innerHTML = `<div class="friend-banner"><span>⚔️ ${d.type === "pr" ? `BEAT ${d.from || "FRIEND"}'S <strong>${d.score} LB ${d.name.toUpperCase()}</strong> (+75 🪙)` : `Duel: Beat <strong>${d.score}</strong> on <strong>${d.name}</strong> (+75 🪙)`}${tauntHtml}</span><button class="btn-small" id="dismissChallengeBtn">Clear</button></div>`;
       document.getElementById("dismissChallengeBtn").onclick = () => { state.activeDuel = null; saveState(); renderFriendBanner(); };
     }
 
@@ -835,9 +1096,14 @@
     }
 
     function sharePRLink(lift, weight, isRevenge = false) {
-      const code = btoa(JSON.stringify({ type: "pr", name: lift, score: weight, from: isRevenge ? "RIVAL" : "GLADIATOR" }));
+      const tObj = GEAR_ITEMS.find(g => g.id === state.equippedTaunt);
+      const taunt = tObj ? tObj.label : "";
+      const code = btoa(JSON.stringify({ type: "pr", name: lift, score: weight, from: isRevenge ? "RIVAL" : "GLADIATOR", taunt }));
       const url = `${location.origin}${location.pathname}#c=${code}`;
-      const text = isRevenge ? `🔥 REVENGE! Beat my new ${weight} lb ${lift} PR: ${url}` : `⚔️ WANTED: Beat my ${weight} lb ${lift} PR (+75 Denarii): ${url}`;
+      const tauntMsg = taunt ? ` — "${taunt}"` : "";
+      const text = isRevenge
+        ? `🔥 REVENGE! Beat my new ${weight} lb ${lift} PR${tauntMsg}: ${url}`
+        : `⚔️ WANTED: Beat my ${weight} lb ${lift} PR (+75 Denarii)${tauntMsg}: ${url}`;
       if (navigator.share) navigator.share({ title: `${lift} PR Challenge`, text }).catch(() => {});
       else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => alert("PR Challenge link copied!"));
       else prompt("Copy link:", text);
@@ -864,9 +1130,10 @@
       document.body.appendChild(toast); setTimeout(() => toast.remove(), 2250);
     }
 
+    // Colosseum moved to the LEFT side of Monday
     function renderTabs() {
       const tabs = document.getElementById("dayTabs"); tabs.innerHTML = "";
-      [...DAYS, COLOSSEUM_KEY].forEach(tab => {
+      [COLOSSEUM_KEY, ...DAYS].forEach(tab => {
         const btn = document.createElement("button");
         btn.className = "day-tab" + (tab === COLOSSEUM_KEY ? " special-tab" : "") + (tab === currentTab ? " active" : "");
         btn.textContent = tab === COLOSSEUM_KEY ? "⚔ Colosseum" : tab;
@@ -906,7 +1173,7 @@
       if (exercises.every(ex => ex.sets.length > 0 && ex.sets.every(s => s.done)) && !state.dayBonusAwarded[dayKey]) {
         state.dayBonusAwarded[dayKey] = true; updateStreak();
         const bonus = addXPAndDenarii(50);
-        if (state.doubleScrollActive) { state.doubleScrollActive = false; }
+        if (state.doubleScrollActive) state.doubleScrollActive = false;
         saveState(); playFanfare();
         triggerFX("⚔️ Day Conquered!", `+${bonus} Bonus Denarii for ${dayKey}!`, ["🪙", "🌿", "⚡", "🏆"]);
       }
@@ -955,10 +1222,6 @@
       const br = document.createElement("div"); br.className = "bounty-row";
       br.innerHTML = `<div class="bounty-card ${b1 ? "done" : ""}"><div class="bounty-title">${b1 ? "✓" : "🎯"} 10 Sets Today</div><div>${Math.min(setsToday, 10)}/10 • +35 🪙</div></div><div class="bounty-card ${b2 ? "done" : ""}"><div class="bounty-title">${b2 ? "✓" : "⚔️"} Colosseum Quest</div><div>${b2 ? "Complete!" : "Beat 1 finisher • +100 🪙"}</div></div>`;
       main.appendChild(br);
-
-      const restBar = document.createElement("div"); restBar.className = "rest-bar";
-      restBar.innerHTML = `<div><span style="font-size:0.68rem;color:#c2b09c;display:block;text-transform:uppercase;">Auto Rest</span><span class="rest-time" id="restTimerVal">${restLeft > 0 ? formatTimer(restLeft) : formatTimer(restDefault)}</span></div><div class="rest-pills">${[60, 90, 120, 180].map(s => `<button class="btn-small" onclick="restDefault=${s};startRestTimer(${s})">${s === 60 ? "60s" : s === 90 ? "90s" : s / 60 + "m"}</button>`).join("")}</div>`;
-      main.appendChild(restBar);
 
       dayData.exercises.forEach((ex, exIdx) => {
         const card = document.createElement("div"); card.className = "exercise-card";
@@ -1011,28 +1274,43 @@
         clearDayBtn.textContent = "🗑️ Clear All Workouts for " + currentTab;
         clearDayBtn.onclick = () => {
           if (!confirm(`Clear every workout on ${currentTab}? Your PRs, Denarii, Streak, gear, and stickers stay saved.`)) return;
-          dayData.exercises = [];
-          delete state.dayBonusAwarded[currentTab];
-          saveState();
-          renderDay();
+          dayData.exercises = []; delete state.dayBonusAwarded[currentTab]; saveState(); renderDay();
         };
         main.appendChild(clearDayBtn);
       }
     }
 
     function shareChallenge(c, score) {
-      const code = btoa(JSON.stringify({ type: "challenge", name: c.name, score: score || "Completed" }));
+      const tObj = GEAR_ITEMS.find(g => g.id === state.equippedTaunt);
+      const taunt = tObj ? tObj.label : "";
+      const code = btoa(JSON.stringify({ type: "challenge", name: c.name, score: score || "Completed", taunt }));
       const url = `${location.origin}${location.pathname}#c=${code}`;
-      const text = `⚔️ I conquered "${c.name}" (${score || "Done"}) in Gladiator Cut! Beat it: ${url}`;
+      const text = `⚔️ I conquered "${c.name}" (${score || "Done"}) in Gladiator Cut${taunt ? ` — "${taunt}"` : ""}! Beat it: ${url}`;
       if (navigator.share) navigator.share({ title: `Challenge: ${c.name}`, text }).catch(() => {});
       else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => alert("Challenge link copied!"));
       else prompt("Copy link:", text);
     }
 
+    function bindDeckSwipe(el, onPrev, onNext) {
+      let sx = 0, sy = 0;
+      el.addEventListener("touchstart", e => {
+        if (e.target.closest("input") || e.target.closest("button")) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      el.addEventListener("touchend", e => {
+        if (e.target.closest("input") || e.target.closest("button")) return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          if (dx < 0) onNext(); else onPrev();
+        }
+      }, { passive: true });
+    }
+
     function renderColosseum() {
       const main = document.getElementById("appMain");
       if (currentStage === 1) document.getElementById("saveSessionBtn").textContent = "Save Colosseum Progress";
-      main.innerHTML = `<div class="day-banner"><h2>The Colosseum — Arena Challenges</h2><p>Complete any challenge for +100 Denarii 🪙 and duel friends!</p></div>`;
+      main.innerHTML = `<div class="day-banner"><h2>⚔ The Colosseum</h2><p>Swipe through the 3 stacked decks: <strong>Training Plans</strong>, <strong>Challenges</strong>, and <strong>Finishers</strong>.</p></div>`;
+
       const timerCard = document.createElement("div"); timerCard.className = "timer-card";
       timerCard.innerHTML = `<div><div class="timer-label">Arena Stopwatch</div><div class="timer-display" id="arenaTimerDisplay">${formatTimer(timerSeconds)}</div></div><div class="timer-actions"><button class="btn-small" id="timerToggleBtn">${timerInterval ? "Pause" : "Start"}</button><button class="btn-small" id="timerResetBtn">Reset</button></div>`;
       main.appendChild(timerCard);
@@ -1047,31 +1325,143 @@
         document.getElementById("timerToggleBtn").textContent = "Start";
       };
 
-      const pills = document.createElement("div"); pills.className = "filter-pills";
-      [{ key: "all", label: "All" }, { key: "finisher", label: "Finishers" }, { key: "full", label: "Full Replacements" }].forEach(f => {
-        const p = document.createElement("button"); p.className = "filter-pill" + (challengeFilter === f.key ? " active" : ""); p.textContent = f.label;
-        p.onclick = () => { challengeFilter = f.key; renderColosseum(); }; pills.appendChild(p);
-      });
-      main.appendChild(pills);
+      // === 1. STACKED DECK: 5 MONDAY–SUNDAY WORKOUT ROUTINES (ABOVE CHALLENGES) ===
+      const planSec = document.createElement("div"); planSec.className = "deck-section";
+      const plan = ROUTINES[planDeckIdx];
+      const isActivePlan = state.activeRoutineId === plan.id;
+      planSec.innerHTML = `
+        <div class="deck-header">
+          <h3>📜 Training Plans</h3>
+          <div class="deck-controls">
+            <button class="btn-small" id="planPrevBtn">◀</button>
+            <span>${planDeckIdx + 1} / ${ROUTINES.length}</span>
+            <button class="btn-small" id="planNextBtn">▶</button>
+          </div>
+        </div>
+        <div class="deck-stage" id="planDeckStage">
+          <div class="deck-bg-card deck-bg-2"></div>
+          <div class="deck-bg-card deck-bg-1"></div>
+          <div class="deck-top-card ${isActivePlan ? "active-plan" : ""}">
+            <span class="challenge-badge badge-plan">${isActivePlan ? "✓ ACTIVE PLAN" : "MON–SUN ROUTINE"}</span>
+            <div class="ex-title">${plan.name}</div>
+            <div class="ex-meta">${plan.focus}</div>
+            <p style="font-size:0.8rem;color:#e8dccb;margin:8px 0 10px;">${plan.desc}</p>
+            <button class="btn-primary" style="width:100%;" id="selectPlanBtn">${isActivePlan ? "✓ Currently Active" : "Activate This Plan for Week"}</button>
+            <div class="deck-swipe-note">Swipe left/right on card to browse plans</div>
+          </div>
+        </div>`;
+      main.appendChild(planSec);
+      const nextPlan = () => { planDeckIdx = (planDeckIdx + 1) % ROUTINES.length; renderColosseum(); };
+      const prevPlan = () => { planDeckIdx = (planDeckIdx - 1 + ROUTINES.length) % ROUTINES.length; renderColosseum(); };
+      document.getElementById("planNextBtn").onclick = nextPlan;
+      document.getElementById("planPrevBtn").onclick = prevPlan;
+      bindDeckSwipe(document.getElementById("planDeckStage"), prevPlan, nextPlan);
+      document.getElementById("selectPlanBtn").onclick = () => {
+        if (isActivePlan) return;
+        if (!confirm(`Switch your current week's Mon–Sun workouts to "${plan.name}"? Your PRs, Denarii, Streak, gear & stickers stay saved.`)) return;
+        state.activeRoutineId = plan.id;
+        state.days = buildDaysFromPlan(plan.days);
+        state.dayBonusAwarded = {};
+        saveState(); playFanfare();
+        triggerFX("📜 Plan Activated!", `${plan.name} loaded for Mon–Sun!`, ["📜", "⚔️", "🔥"]);
+        renderColosseum();
+      };
 
-      CHALLENGES.filter(c => challengeFilter === "all" || c.type === challengeFilter).forEach(c => {
-        if (!state.challenges[c.id]) state.challenges[c.id] = { score: "", done: false };
-        const entry = state.challenges[c.id];
-        const card = document.createElement("div"); card.className = "exercise-card" + (entry.done ? " challenge-completed" : "");
-        card.innerHTML = `<div class="ex-header"><div><span class="challenge-badge ${c.type === "finisher" ? "badge-finisher" : "badge-full"}">${c.type === "finisher" ? "Finisher" : "Full Replacement"} • ${c.time}</span><div class="ex-title">${c.name}</div><div class="ex-meta">${c.equip}</div></div></div><ul class="challenge-list">${c.steps.map(s => `<li>${s}</li>`).join("")}</ul>`;
-        const scoreRow = document.createElement("div"); scoreRow.className = "challenge-score-row";
-        const scoreInput = document.createElement("input"); scoreInput.className = "set-input"; scoreInput.style.textAlign = "left"; scoreInput.placeholder = c.placeholder; scoreInput.value = entry.score; scoreInput.oninput = e => { entry.score = e.target.value; saveState(); };
-        const chalBtn = document.createElement("button"); chalBtn.className = "btn-small"; chalBtn.textContent = "⚔️ Duel"; chalBtn.onclick = () => shareChallenge(c, entry.score);
-        const doneLabel = document.createElement("label"); doneLabel.className = "challenge-done-wrap";
-        const doneCheck = document.createElement("input"); doneCheck.type = "checkbox"; doneCheck.className = "set-check"; doneCheck.checked = entry.done;
-        doneCheck.onchange = e => {
-          entry.done = e.target.checked; card.classList.toggle("challenge-completed", entry.done);
-          if (entry.done) { updateStreak(); const earned = addXPAndDenarii(100); saveState(); playFanfare(); triggerFX("🔥 Challenge Won!", `+${earned} Denarii!`, ["🔥", "⚔️", "🪙", "🏆"]); }
-          else { state.points = Math.max(0, state.points - 100); saveState(); }
-        };
-        doneLabel.append(doneCheck, document.createTextNode("Done"));
-        scoreRow.append(scoreInput, chalBtn, doneLabel); card.appendChild(scoreRow); main.appendChild(card);
-      });
+      // === 2. STACKED DECK: FULL ARENA CHALLENGES (MIDDLE) ===
+      const fullList = CHALLENGES.filter(c => c.type === "full");
+      if (challengeDeckIdx >= fullList.length) challengeDeckIdx = 0;
+      const fc = fullList[challengeDeckIdx];
+      if (!state.challenges[fc.id]) state.challenges[fc.id] = { score: "", done: false };
+      const fEntry = state.challenges[fc.id];
+
+      const chalSec = document.createElement("div"); chalSec.className = "deck-section";
+      chalSec.innerHTML = `
+        <div class="deck-header">
+          <h3>⚔️ Full Challenges</h3>
+          <div class="deck-controls">
+            <button class="btn-small" id="chalPrevBtn">◀</button>
+            <span>${challengeDeckIdx + 1} / ${fullList.length}</span>
+            <button class="btn-small" id="chalNextBtn">▶</button>
+          </div>
+        </div>
+        <div class="deck-stage" id="chalDeckStage">
+          <div class="deck-bg-card deck-bg-2"></div>
+          <div class="deck-bg-card deck-bg-1"></div>
+          <div class="deck-top-card ${fEntry.done ? "challenge-completed" : ""}">
+            <span class="challenge-badge badge-full">Full Replacement • ${fc.time}</span>
+            <div class="ex-title">${fc.name}</div>
+            <div class="ex-meta">${fc.equip}</div>
+            <ul class="challenge-list">${fc.steps.map(s => `<li>${s}</li>`).join("")}</ul>
+            <div class="challenge-score-row">
+              <input class="set-input" style="text-align:left;" id="chalScoreInput" placeholder="${fc.placeholder}" value="${fEntry.score}" />
+              <button class="btn-small" id="chalDuelBtn">⚔️ Duel</button>
+              <label class="challenge-done-wrap"><input type="checkbox" class="set-check" id="chalDoneCheck" ${fEntry.done ? "checked" : ""} />Done</label>
+            </div>
+            <div class="deck-swipe-note">Swipe left/right on card for next challenge</div>
+          </div>
+        </div>`;
+      main.appendChild(chalSec);
+      const nextChal = () => { challengeDeckIdx = (challengeDeckIdx + 1) % fullList.length; renderColosseum(); };
+      const prevChal = () => { challengeDeckIdx = (challengeDeckIdx - 1 + fullList.length) % fullList.length; renderColosseum(); };
+      document.getElementById("chalNextBtn").onclick = nextChal;
+      document.getElementById("chalPrevBtn").onclick = prevChal;
+      bindDeckSwipe(document.getElementById("chalDeckStage"), prevChal, nextChal);
+      document.getElementById("chalScoreInput").oninput = e => { fEntry.score = e.target.value; saveState(); };
+      document.getElementById("chalDuelBtn").onclick = () => shareChallenge(fc, fEntry.score);
+      document.getElementById("chalDoneCheck").onchange = e => {
+        fEntry.done = e.target.checked;
+        if (fEntry.done) { updateStreak(); const earned = addXPAndDenarii(100); saveState(); playFanfare(); triggerFX("🔥 Challenge Won!", `+${earned} Denarii!`, ["🔥", "⚔️", "🪙", "🏆"]); }
+        else { state.points = Math.max(0, state.points - 100); saveState(); }
+        renderColosseum();
+      };
+
+      // === 3. STACKED DECK: FINISHERS (BELOW CHALLENGES) ===
+      const finList = CHALLENGES.filter(c => c.type === "finisher");
+      if (finisherDeckIdx >= finList.length) finisherDeckIdx = 0;
+      const fn = finList[finisherDeckIdx];
+      if (!state.challenges[fn.id]) state.challenges[fn.id] = { score: "", done: false };
+      const fnEntry = state.challenges[fn.id];
+
+      const finSec = document.createElement("div"); finSec.className = "deck-section";
+      finSec.innerHTML = `
+        <div class="deck-header">
+          <h3>🔥 Finishers</h3>
+          <div class="deck-controls">
+            <button class="btn-small" id="finPrevBtn">◀</button>
+            <span>${finisherDeckIdx + 1} / ${finList.length}</span>
+            <button class="btn-small" id="finNextBtn">▶</button>
+          </div>
+        </div>
+        <div class="deck-stage" id="finDeckStage">
+          <div class="deck-bg-card deck-bg-2"></div>
+          <div class="deck-bg-card deck-bg-1"></div>
+          <div class="deck-top-card ${fnEntry.done ? "challenge-completed" : ""}">
+            <span class="challenge-badge badge-finisher">Finisher • ${fn.time}</span>
+            <div class="ex-title">${fn.name}</div>
+            <div class="ex-meta">${fn.equip}</div>
+            <ul class="challenge-list">${fn.steps.map(s => `<li>${s}</li>`).join("")}</ul>
+            <div class="challenge-score-row">
+              <input class="set-input" style="text-align:left;" id="finScoreInput" placeholder="${fn.placeholder}" value="${fnEntry.score}" />
+              <button class="btn-small" id="finDuelBtn">⚔️ Duel</button>
+              <label class="challenge-done-wrap"><input type="checkbox" class="set-check" id="finDoneCheck" ${fnEntry.done ? "checked" : ""} />Done</label>
+            </div>
+            <div class="deck-swipe-note">Swipe left/right on card for next finisher</div>
+          </div>
+        </div>`;
+      main.appendChild(finSec);
+      const nextFin = () => { finisherDeckIdx = (finisherDeckIdx + 1) % finList.length; renderColosseum(); };
+      const prevFin = () => { finisherDeckIdx = (finisherDeckIdx - 1 + finList.length) % finList.length; renderColosseum(); };
+      document.getElementById("finNextBtn").onclick = nextFin;
+      document.getElementById("finPrevBtn").onclick = prevFin;
+      bindDeckSwipe(document.getElementById("finDeckStage"), prevFin, nextFin);
+      document.getElementById("finScoreInput").oninput = e => { fnEntry.score = e.target.value; saveState(); };
+      document.getElementById("finDuelBtn").onclick = () => shareChallenge(fn, fnEntry.score);
+      document.getElementById("finDoneCheck").onchange = e => {
+        fnEntry.done = e.target.checked;
+        if (fnEntry.done) { updateStreak(); const earned = addXPAndDenarii(100); saveState(); playFanfare(); triggerFX("🔥 Finisher Crushed!", `+${earned} Denarii!`, ["🔥", "⚔️", "🪙", "🏆"]); }
+        else { state.points = Math.max(0, state.points - 100); saveState(); }
+        renderColosseum();
+      };
     }
 
     function buyOrEquipGear(id) {
@@ -1106,16 +1496,18 @@
       if (item.category === "chisel") state.equippedChisel = (owned && state.equippedChisel === id) ? "" : id;
       if (item.category === "stamp") state.equippedStamp = (owned && state.equippedStamp === id) ? "" : id;
       if (item.category === "title") state.equippedTitle = (owned && state.equippedTitle === id) ? "" : id;
+      if (item.category === "taunt") state.equippedTaunt = (owned && state.equippedTaunt === id) ? "" : id;
       saveState(); renderShopPanel(); renderStoneWallPRs();
     }
 
     function renderShopPanel() {
       const mount = document.getElementById("shopMount");
-      mount.innerHTML = `<div class="day-banner"><h2>🏛 The Pantheon Shop</h2><p>Swipe left to return to your workout. Unlock stickers, themes, frames, shields & titles!</p></div>`;
+      mount.innerHTML = `<div class="day-banner"><h2>🏛 The Pantheon Shop</h2><p>Swipe left to return. Unlock stickers, themes, frames, shields, titles & duel taunts!</p></div>`;
 
       const secBar = document.createElement("div"); secBar.className = "filter-pills";
       [
         { key: "stickers", label: "🎨 Stickers" },
+        { key: "taunt", label: "💬 Taunts" },
         { key: "theme", label: "🌅 Themes" },
         { key: "frame", label: "🖼️ Frames" },
         { key: "chisel", label: "🪨 Stone" },
@@ -1174,36 +1566,27 @@
           || (g.category === "frame" && state.equippedFrame === g.id)
           || (g.category === "chisel" && state.equippedChisel === g.id)
           || (g.category === "stamp" && state.equippedStamp === g.id)
-          || (g.category === "title" && state.equippedTitle === g.id);
+          || (g.category === "title" && state.equippedTitle === g.id)
+          || (g.category === "taunt" && state.equippedTaunt === g.id);
         const badgeText = isCons
           ? (g.id === "cons_shield" ? `Owned: ${state.streakShields}` : (state.doubleScrollActive ? "ACTIVE" : "CONSUMABLE"))
           : (equipped ? "EQUIPPED" : (owned ? "OWNED" : g.category.toUpperCase()));
 
         const card = document.createElement("div");
         card.className = "sticker-card" + (owned ? " owned" : "") + (equipped ? " equipped" : "");
-        card.innerHTML = `
-          <div>
-            <div class="sticker-tag">${badgeText}</div>
-            <div class="sticker-art style-Heroic" style="font-size:2.4rem;">${g.icon}</div>
-            <div class="sticker-name">${g.name}</div>
-            <div class="sticker-desc">${g.desc}</div>
-          </div>`;
+        card.innerHTML = `<div><div class="sticker-tag">${badgeText}</div><div class="sticker-art style-Heroic" style="font-size:2.4rem;">${g.icon}</div><div class="sticker-name">${g.name}</div><div class="sticker-desc">${g.desc}</div></div>`;
         const btn = document.createElement("button");
         if (isCons) {
-          btn.className = "btn-buy";
-          btn.textContent = `Buy • ${g.cost} 🪙`;
+          btn.className = "btn-buy"; btn.textContent = `Buy • ${g.cost} 🪙`;
           btn.disabled = state.points < g.cost || (g.id === "cons_scroll" && state.doubleScrollActive);
         } else if (owned) {
           btn.className = "btn-equip" + (equipped ? " active" : "");
           btn.textContent = equipped ? "✓ On (Tap Off)" : "Equip";
         } else {
-          btn.className = "btn-buy";
-          btn.textContent = `Buy • ${g.cost} 🪙`;
-          btn.disabled = state.points < g.cost;
+          btn.className = "btn-buy"; btn.textContent = `Buy • ${g.cost} 🪙`; btn.disabled = state.points < g.cost;
         }
         btn.onclick = () => buyOrEquipGear(g.id);
-        card.appendChild(btn);
-        grid.appendChild(card);
+        card.appendChild(btn); grid.appendChild(card);
       });
       mount.appendChild(grid);
     }
