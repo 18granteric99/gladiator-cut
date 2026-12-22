@@ -1,4 +1,4 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -266,6 +266,8 @@ DOCTYPE html>
     .btn-set { flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px dashed var(--gold-dim); background: rgba(212, 175, 55, 0.08); color: var(--gold-light); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .btn-set.remove { color: #f0a1a1; border-color: rgba(240, 161, 161, 0.35); background: rgba(143, 29, 36, 0.16); }
     .add-ex-card { width: 100%; padding: 14px; border-radius: 12px; border: 2px dashed var(--gold); background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(59, 23, 66, 0.22)); color: var(--gold-light); font-family: Georgia, serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .clear-day-btn { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(240, 161, 161, 0.35); background: rgba(143, 29, 36, 0.16); color: #f0a1a1; font-family: Georgia, serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .clear-day-btn:active { background: rgba(143, 29, 36, 0.32); }
 
     .filter-pills { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .filter-pill { padding: 6px 11px; border-radius: 999px; background: rgba(30, 15, 18, 0.85); border: 1px solid var(--gold-dim); color: var(--text-muted); font-family: Georgia, serif; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
@@ -585,30 +587,24 @@ DOCTYPE html>
     ];
 
     const GEAR_ITEMS = [
-      // Themes
       { id: "theme_ivory", category: "theme", name: "Imperial Gold & Ivory", icon: "🏛️", cost: 300, desc: "Marble & white-gold arena theme", cls: "theme-ivory" },
       { id: "theme_obsidian", category: "theme", name: "Underworld Obsidian", icon: "🌋", cost: 300, desc: "Charcoal, ember orange & violet", cls: "theme-obsidian" },
       { id: "theme_bronze", category: "theme", name: "Spartan Bronze", icon: "🛡️", cost: 300, desc: "Aged copper, crimson & dark iron", cls: "theme-bronze" },
-      // Frames
       { id: "frame_laurel", category: "frame", name: "Laurel Wreath Frame", icon: "🌿", cost: 180, desc: "Glowing emerald-gold avatar border", cls: "frame-laurel", color: "#66bb6a" },
       { id: "frame_lightning", category: "frame", name: "Lightning Ring", icon: "⚡", cost: 220, desc: "Electric Zeus aura around avatar", cls: "frame-lightning", color: "#40c4ff" },
       { id: "frame_obsidian", category: "frame", name: "Obsidian Chisel", icon: "💎", cost: 200, desc: "Arcane violet dashed border", cls: "frame-obsidian", color: "#b388ff" },
       { id: "frame_dragonfire", category: "frame", name: "Dragonfire Ring", icon: "🔥", cost: 280, desc: "Blazing molten orange-gold frame", cls: "frame-dragonfire", color: "#ff6d00" },
-      // Stone Chisel Styles
       { id: "chisel_gold", category: "chisel", name: "Gold-Leaf Inlaid", icon: "✨", cost: 220, desc: "Golden borders & PR weights on Stone Wall", cls: "chisel-gold" },
       { id: "chisel_blood", category: "chisel", name: "Blood-Stained Granite", icon: "🩸", cost: 220, desc: "Crimson-washed arena stone wall", cls: "chisel-blood" },
       { id: "chisel_marble", category: "chisel", name: "Ancient Marble", icon: "🗿", cost: 250, desc: "Carved white Roman marble wall", cls: "chisel-marble" },
-      // Victory Card Stamps
       { id: "stamp_pr", category: "stamp", name: "Stamp: PR DAY", icon: "🏆", cost: 120, desc: "Toggle 'PR DAY' stamp on Victory Card", label: "PR DAY" },
       { id: "stamp_boss", category: "stamp", name: "Stamp: BOSS SLAIN", icon: "🐉", cost: 150, desc: "Toggle 'BOSS SLAIN' stamp on Victory Card", label: "BOSS SLAIN" },
       { id: "stamp_leg", category: "stamp", name: "Stamp: LEG DAY SURVIVOR", icon: "🦵", cost: 120, desc: "Toggle 'LEG DAY SURVIVOR' stamp", label: "LEG DAY SURVIVOR" },
       { id: "stamp_noex", category: "stamp", name: "Stamp: NO EXCUSES", icon: "⚔️", cost: 120, desc: "Toggle 'NO EXCUSES' stamp", label: "NO EXCUSES" },
-      // Arena Titles
       { id: "title_unbroken", category: "title", name: "The Unbroken", icon: "👑", cost: 150, desc: "Show under your rank in header", label: "The Unbroken" },
       { id: "title_bench", category: "title", name: "Bench Press Centurion", icon: "🏋️", cost: 150, desc: "Show under your rank in header", label: "Bench Press Centurion" },
       { id: "title_reaper", category: "title", name: "Heavy Bag Reaper", icon: "🥊", cost: 150, desc: "Show under your rank in header", label: "Heavy Bag Reaper" },
       { id: "title_minotaur", category: "title", name: "Minotaur Slayer", icon: "🐂", cost: 180, desc: "Show under your rank in header", label: "Minotaur Slayer" },
-      // Consumables
       { id: "cons_shield", category: "consumable", name: "Streak Shield", icon: "🛡️", cost: 250, desc: "Auto-saves your streak if you miss a day" },
       { id: "cons_scroll", category: "consumable", name: "2x Denarii Scroll", icon: "📜", cost: 150, desc: "Doubles coins & XP on your next session" }
     ];
@@ -616,7 +612,7 @@ DOCTYPE html>
     let currentTab = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
     let currentStage = 1;
     let challengeFilter = "all";
-    let shopSection = "stickers"; // stickers | themes | frames | chisel | gear | titles | stamps
+    let shopSection = "stickers";
     let shopFilter = "all";
     let timerSeconds = 0, timerInterval = null;
     let restDefault = 90, restLeft = 0, restInterval = null;
@@ -1008,6 +1004,20 @@ DOCTYPE html>
       const addExBtn = document.createElement("button"); addExBtn.className = "add-ex-card"; addExBtn.textContent = "+ Add Custom Workout to " + currentTab;
       addExBtn.onclick = () => { document.getElementById("newExName").value = ""; document.getElementById("newExTarget").value = ""; document.getElementById("newExSets").value = "3"; document.getElementById("addModal").classList.add("open"); };
       main.appendChild(addExBtn);
+
+      if (dayData.exercises.length > 0) {
+        const clearDayBtn = document.createElement("button");
+        clearDayBtn.className = "clear-day-btn";
+        clearDayBtn.textContent = "🗑️ Clear All Workouts for " + currentTab;
+        clearDayBtn.onclick = () => {
+          if (!confirm(`Clear every workout on ${currentTab}? Your PRs, Denarii, Streak, gear, and stickers stay saved.`)) return;
+          dayData.exercises = [];
+          delete state.dayBonusAwarded[currentTab];
+          saveState();
+          renderDay();
+        };
+        main.appendChild(clearDayBtn);
+      }
     }
 
     function shareChallenge(c, score) {
@@ -1064,7 +1074,6 @@ DOCTYPE html>
       });
     }
 
-    // === LEFT PANEL: EXPANDED SHOP ===
     function buyOrEquipGear(id) {
       const item = GEAR_ITEMS.find(g => g.id === id);
       if (!item) return;
