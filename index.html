@@ -245,7 +245,6 @@
         inset 0 12px 24px rgba(110, 0, 0, 0.65),
         0 18px 40px rgba(0, 0, 0, 0.9);
     }
-    /* Heavy dripping blood pouring down from top edge across scratched slate */
     .stone-wall-panel.chisel-blood .stone-monument::before {
       content: "";
       position: absolute;
@@ -1033,10 +1032,15 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -10;
+        comp.knee.value = 0;
+        comp.ratio.value = 20;
+        comp.attack.value = 0.002;
+        comp.release.value = 0.08;
         osc.type = type;
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(Math.min(vol, 0.9), audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        gain.gain.setValueAtTime(Math.min(vol, 1.0), audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + dur);
         osc.connect(gain);
         gain.connect(comp);
         comp.connect(audioCtx.destination);
@@ -1048,11 +1052,22 @@
     function playFanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, "triangle", 0.14), i * 95)); }
     function playRestAlarm() {
       if (navigator.vibrate) {
-        try { navigator.vibrate([250, 120, 250, 120, 250, 120, 250, 120, 400]); } catch {}
+        try {
+          navigator.vibrate([
+            250, 100, 250, 100, 250, 100, 250, 100, 250, 100,
+            250, 100, 250, 100, 250, 100, 250, 100, 450
+          ]);
+        } catch {}
       }
-      for (let i = 0; i < 5; i++) {
-        setTimeout(() => playTone(980, 0.22, "square", 0.55), i * 360);
-        setTimeout(() => playTone(1320, 0.16, "sawtooth", 0.45), i * 360 + 140);
+      // 10 loud, stacked double-tone beeps to cut through music
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+          playTone(1046, 0.22, "square", 1.0);
+          playTone(2093, 0.18, "sawtooth", 0.85);
+        }, i * 320);
+        setTimeout(() => {
+          playTone(1397, 0.16, "square", 0.95);
+        }, i * 320 + 130);
       }
     }
 
