@@ -988,7 +988,7 @@
     ];
 
     const GEAR_ITEMS = [
-      { id: "sound_sparta", category: "sound", name: "This Is Sparta! Alarm", icon: "🗣️", cost: 200, desc: "Replaces the rest timer beeps with sounds/sparta.mp3", src: "sounds/sparta.mp3" },
+      { id: "sound_sparta", category: "sound", name: "This Is Sparta! Alarm", icon: "🗣️", cost: 200, desc: "Replaces the rest timer beeps with sounds/thisissparta.mp3", src: "sounds/thisissparta.mp3" },
       { id: "theme_ivory", category: "theme", name: "Imperial Gold & Ivory", icon: "🏛️", cost: 300, desc: "Marble & white-gold arena theme", cls: "theme-ivory" },
       { id: "theme_obsidian", category: "theme", name: "Underworld Obsidian", icon: "🌋", cost: 300, desc: "Charcoal, ember orange & violet", cls: "theme-obsidian" },
       { id: "theme_bronze", category: "theme", name: "Spartan Bronze", icon: "🛡️", cost: 300, desc: "Aged copper, crimson & dark iron", cls: "theme-bronze" },
@@ -1021,8 +1021,9 @@
     let restDefault = 90, restLeft = 0, restInterval = null;
     let audioCtx = null;
 
-    const spartaAudio = new Audio("sounds/sparta.mp3");
+    const spartaAudio = new Audio("sounds/thisissparta.mp3");
     spartaAudio.volume = 1.0;
+    let spartaUnlocked = false;
 
     let planDeckIdx = 0;
     let challengeDeckIdx = 0;
@@ -1066,6 +1067,7 @@
       if (!state.soundOn) return;
 
       if (state.equippedSound === "sound_sparta") {
+        spartaAudio.muted = false;
         spartaAudio.currentTime = 0;
         spartaAudio.play().catch(() => {
           for (let i = 0; i < 10; i++) {
@@ -1274,8 +1276,18 @@
     })();
 
     function startRestTimer(sec) {
-      if (state.equippedSound === "sound_sparta") {
-        try { spartaAudio.load(); } catch {}
+      if (state.equippedSound === "sound_sparta" && !spartaUnlocked) {
+        try {
+          spartaAudio.muted = true;
+          spartaAudio.play().then(() => {
+            spartaAudio.pause();
+            spartaAudio.currentTime = 0;
+            spartaAudio.muted = false;
+            spartaUnlocked = true;
+          }).catch(() => {
+            spartaAudio.muted = false;
+          });
+        } catch {}
       }
       if (restInterval) clearInterval(restInterval);
       restLeft = sec;
@@ -1819,7 +1831,22 @@
           btn.className = "btn-buy"; btn.textContent = `Buy • ${g.cost} 🪙`; btn.disabled = state.points < g.cost;
         }
         btn.onclick = () => buyOrEquipGear(g.id);
-        card.appendChild(btn); grid.appendChild(card);
+        card.appendChild(btn);
+
+        if (g.category === "sound") {
+          const testBtn = document.createElement("button");
+          testBtn.className = "btn-share";
+          testBtn.style.marginTop = "4px";
+          testBtn.textContent = "🔊 Test Sound";
+          testBtn.onclick = () => {
+            spartaAudio.muted = false;
+            spartaAudio.currentTime = 0;
+            spartaAudio.play().catch(err => alert("Could not play sound: " + err.message));
+          };
+          card.appendChild(testBtn);
+        }
+
+        grid.appendChild(card);
       });
       mount.appendChild(grid);
     }
