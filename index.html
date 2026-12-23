@@ -575,6 +575,24 @@
       { name: "Olympian", xp: 40000 }
     ];
 
+    const WEEKLY_BOSSES = [
+      { name: "Minotaur", icon: "🐂", hp: 45000, reward: 150 },
+      { name: "Harpy Queen", icon: "🦅", hp: 50000, reward: 175 },
+      { name: "Medusa", icon: "🐍", hp: 55000, reward: 200 },
+      { name: "Cerberus", icon: "🐕", hp: 60000, reward: 225 },
+      { name: "The Chimera", icon: "🦁", hp: 65000, reward: 250 },
+      { name: "Nemean Lion", icon: "👑", hp: 70000, reward: 275 },
+      { name: "Hydra", icon: "🐉", hp: 78000, reward: 325 },
+      { name: "The Cyclops", icon: "👁️", hp: 86000, reward: 375 },
+      { name: "Titan Atlas", icon: "🌍", hp: 95000, reward: 450 },
+      { name: "Typhon, Father of Monsters", icon: "⚡", hp: 110000, reward: 600 }
+    ];
+
+    function getCurrentBoss() {
+      const idx = Math.min(state.bossIndex || 0, WEEKLY_BOSSES.length - 1);
+      return WEEKLY_BOSSES[idx];
+    }
+
     const DEFAULT_PLAN = {
       Mon: { title: "Mars — Upper Push (Chest, Shoulders, Triceps)", finisher: "Boxing Bag HIIT: 6 rounds × 2 min / 1 min rest", exercises: [
         { name: "Flat Barbell Bench Press", target: "6-8 reps • Mikolo Rack", sets: 4 },
@@ -1236,7 +1254,8 @@
         activeRoutineId: "gladiator_cut",
         history: [], challenges: {}, points: 0, xp: 0, streak: 0, lastActiveDate: "",
         ownedStickers: [], equippedSticker: "", dayBonusAwarded: {}, prs: {}, soundOn: true,
-        bossClearedWeek: false, activeDuel: null, lastDuelWon: null, rival: null, bountiesClaimed: {},
+        bossClearedWeek: false, bossIndex: 0,
+        activeDuel: null, lastDuelWon: null, rival: null, bountiesClaimed: {},
         ownedGear: [], equippedTheme: "", equippedFrame: "", equippedChisel: "", equippedStamp: "",
         equippedTitle: "", equippedTaunt: "", streakShields: 0, doubleScrollActive: false
       };
@@ -1257,6 +1276,7 @@
         parsed.doubleScrollActive = !!parsed.doubleScrollActive;
         parsed.activeRoutineId = parsed.activeRoutineId || "gladiator_cut";
         parsed.equippedTaunt = parsed.equippedTaunt || "";
+        parsed.bossIndex = typeof parsed.bossIndex === "number" ? parsed.bossIndex : 0;
         return parsed;
       } catch { return buildInitialState(); }
     }
@@ -1443,10 +1463,11 @@
         const e = addXPAndDenarii(35); saveState();
         triggerFX("🎯 Bounty Complete!", `10+ sets done (+${e} Denarii)`, ["🎯", "🪙", "🔥"]);
       }
-      if (getWeeklyVolume() >= 45000 && !state.bossClearedWeek) {
+      const boss = getCurrentBoss();
+      if (getWeeklyVolume() >= boss.hp && !state.bossClearedWeek) {
         state.bossClearedWeek = true;
-        const e = addXPAndDenarii(150); saveState(); playFanfare();
-        triggerFX("🐉 BOSS DEFEATED!", `Minotaur slain (+${e} Denarii!)`, ["🐉", "👑", "🏆", "🪙"]);
+        const e = addXPAndDenarii(boss.reward); saveState(); playFanfare();
+        triggerFX(`${boss.icon} BOSS DEFEATED!`, `${boss.name} slain (+${e} Denarii!)`, [boss.icon, "👑", "🏆", "🪙"]);
       }
     }
 
@@ -1494,9 +1515,10 @@
         main.appendChild(buffs);
       }
 
-      const bossHP = 45000, rem = Math.max(0, bossHP - getWeeklyVolume()), pct = Math.round((rem / bossHP) * 100);
+      const curBoss = getCurrentBoss();
+      const rem = Math.max(0, curBoss.hp - getWeeklyVolume()), pct = Math.round((rem / curBoss.hp) * 100);
       const boss = document.createElement("div"); boss.className = "boss-card";
-      boss.innerHTML = `<div class="boss-top"><span>🐉 Weekly Boss: Minotaur</span><span>${rem > 0 ? `${rem.toLocaleString()} lb HP left` : "DEFEATED!"}</span></div><div class="boss-bar"><div class="boss-fill" style="width:${pct}%"></div></div>`;
+      boss.innerHTML = `<div class="boss-top"><span>${curBoss.icon} Boss ${(state.bossIndex || 0) + 1}/${WEEKLY_BOSSES.length}: ${curBoss.name}</span><span>${rem > 0 ? `${rem.toLocaleString()} lb HP left` : "DEFEATED!"}</span></div><div class="boss-bar"><div class="boss-fill" style="width:${pct}%"></div></div>`;
       main.appendChild(boss);
 
       const todayKey = new Date().toDateString();
@@ -2054,6 +2076,9 @@
     };
     document.getElementById("resetWeekBtn").onclick = () => {
       if (!confirm("Uncheck all sets for the new week? Your weights, reps, Rank, Streak, PRs, Denarii, gear, and stickers stay saved.")) return;
+      if (state.bossClearedWeek) {
+        state.bossIndex = Math.min((state.bossIndex || 0) + 1, WEEKLY_BOSSES.length - 1);
+      }
       DAYS.forEach(d => state.days[d].exercises.forEach(ex => ex.sets.forEach(s => { s.done = false; })));
       state.dayBonusAwarded = {}; state.bossClearedWeek = false; saveState(); renderAll();
     };
