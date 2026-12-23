@@ -216,37 +216,34 @@
       border-left: 2px solid #161412;
       box-shadow: inset 14px 0 30px rgba(0, 0, 0, 0.72);
     }
+
+    /* === BLOOD-STAINED GRANITE (Normal stone color, blood red text & random splatters) === */
     .stone-wall-panel.chisel-blood {
-      background-image:
-        radial-gradient(circle at 20% 15%, rgba(185, 22, 28, 0.55), transparent 42%),
-        radial-gradient(circle at 82% 72%, rgba(140, 12, 18, 0.6), transparent 48%),
-        repeating-linear-gradient(0deg, rgba(12, 6, 6, 0.6) 0px, rgba(12, 6, 6, 0.6) 2px, transparent 2px, transparent 72px),
-        linear-gradient(160deg, #421f22 0%, #2b1416 50%, #1a0c0d 100%);
+      border-left: 2px solid #161412;
+      box-shadow: inset 14px 0 30px rgba(0, 0, 0, 0.72);
     }
     .stone-wall-panel.chisel-blood .stone-monument {
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 18% 8%, rgba(190, 20, 28, 0.42), transparent 38%),
-        radial-gradient(circle at 85% 65%, rgba(155, 16, 22, 0.48), transparent 42%),
-        linear-gradient(170deg, #4f2a2d 0%, #3a1f21 48%, #261416 100%);
-      border-color: #a83232;
-      border-bottom-color: #1f0c0d;
-      border-right-color: #2b1113;
+        radial-gradient(circle at 30% 0%, rgba(255, 246, 224, 0.08), transparent 42%),
+        linear-gradient(170deg, #625b51 0%, #48433b 45%, #34302a 100%);
+      border: 4px solid #7d7568;
+      border-bottom-color: #1f1c18;
+      border-right-color: #292520;
       box-shadow:
-        inset 0 2px 14px rgba(220, 60, 60, 0.28),
-        inset 0 -10px 22px rgba(0, 0, 0, 0.65),
-        0 14px 34px rgba(0, 0, 0, 0.8);
+        inset 0 2px 12px rgba(255, 250, 235, 0.16),
+        inset 0 -10px 22px rgba(0, 0, 0, 0.6),
+        0 14px 34px rgba(0, 0, 0, 0.75);
     }
-    /* Blood splatter overlay on the stone tablet */
     .stone-wall-panel.chisel-blood .stone-monument::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.72;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 700'%3E%3Cg fill='%238b0d14'%3E%3Ccircle cx='58' cy='72' r='16'/%3E%3Ccircle cx='78' cy='60' r='6'/%3E%3Ccircle cx='42' cy='96' r='5'/%3E%3Ccircle cx='35' cy='58' r='4'/%3E%3Cpath d='M52 84 C50 110 56 125 53 148 C52 154 57 154 57 148 C59 124 62 108 62 84 Z'/%3E%3Cpath d='M67 80 C66 96 69 106 68 118 C67 122 71 122 71 118 C72 104 73 94 72 80 Z'/%3E%3Ccircle cx='338' cy='210' r='20'/%3E%3Ccircle cx='312' cy='192' r='6'/%3E%3Ccircle cx='362' cy='188' r='4'/%3E%3Ccircle cx='354' cy='240' r='5'/%3E%3Ccircle cx='318' cy='232' r='3'/%3E%3Cpath d='M332 226 C331 258 335 280 333 305 C332 311 338 311 338 305 C340 280 344 258 344 226 Z'/%3E%3Ccircle cx='92' cy='460' r='14'/%3E%3Ccircle cx='112' cy='446' r='4'/%3E%3Ccircle cx='72' cy='478' r='6'/%3E%3Ccircle cx='80' cy='440' r='3'/%3E%3Cpath d='M88 472 C87 498 91 516 89 538 C88 543 93 543 93 538 C95 516 97 496 97 472 Z'/%3E%3Ccircle cx='286' cy='585' r='18'/%3E%3Ccircle cx='262' cy='570' r='5'/%3E%3Ccircle cx='308' cy='564' r='4'/%3E%3Ccircle cx='274' cy='612' r='4'/%3E%3Cpath d='M282 600 C281 626 284 646 283 668 C282 674 288 674 288 668 C290 644 292 626 292 600 Z'/%3E%3C/g%3E%3Cg fill='%23b71c1c' opacity='0.55'%3E%3Ccircle cx='54' cy='68' r='7'/%3E%3Ccircle cx='334' cy='205' r='8'/%3E%3Ccircle cx='89' cy='456' r='5'/%3E%3Ccircle cx='282' cy='580' r='6'/%3E%3Ccircle cx='185' cy='125' r='3'/%3E%3Ccircle cx='196' cy='132' r='2'/%3E%3Ccircle cx='240' cy='340' r='4'/%3E%3Ccircle cx='228' cy='352' r='2'/%3E%3Ccircle cx='145' cy='310' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.78;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 720'%3E%3Cg fill='%238b0000'%3E%3Ccircle cx='52' cy='68' r='14'/%3E%3Ccircle cx='72' cy='54' r='5'/%3E%3Ccircle cx='34' cy='88' r='4'/%3E%3Ccircle cx='66' cy='84' r='3'/%3E%3Cpath d='M48 78 C46 105 51 124 49 148 C48 154 53 154 53 148 C55 122 57 104 57 78 Z'/%3E%3Ccircle cx='342' cy='188' r='18'/%3E%3Ccircle cx='316' cy='170' r='6'/%3E%3Ccircle cx='366' cy='172' r='4'/%3E%3Ccircle cx='358' cy='218' r='5'/%3E%3Cpath d='M337 202 C335 234 340 258 338 282 C337 288 342 288 343 282 C345 258 348 234 348 202 Z'/%3E%3Ccircle cx='168' cy='286' r='11'/%3E%3Ccircle cx='186' cy='276' r='3.5'/%3E%3Ccircle cx='152' cy='298' r='4'/%3E%3Ccircle cx='82' cy='432' r='16'/%3E%3Ccircle cx='104' cy='418' r='5'/%3E%3Ccircle cx='62' cy='448' r='6'/%3E%3Cpath d='M78 444 C76 472 80 492 79 514 C78 520 83 520 83 514 C85 490 87 470 87 444 Z'/%3E%3Ccircle cx='294' cy='548' r='15'/%3E%3Ccircle cx='270' cy='536' r='5'/%3E%3Ccircle cx='316' cy='530' r='4'/%3E%3Ccircle cx='282' cy='574' r='4'/%3E%3Cpath d='M290 560 C289 588 292 608 291 632 C290 638 295 638 296 632 C298 608 300 588 300 560 Z'/%3E%3Ccircle cx='218' cy='652' r='12'/%3E%3Ccircle cx='236' cy='644' r='3'/%3E%3C/g%3E%3Cg fill='%23b71c1c' opacity='0.65'%3E%3Ccircle cx='49' cy='65' r='6'/%3E%3Ccircle cx='338' cy='183' r='7'/%3E%3Ccircle cx='165' cy='283' r='4'/%3E%3Ccircle cx='79' cy='428' r='6'/%3E%3Ccircle cx='291' cy='544' r='5'/%3E%3Ccircle cx='215' cy='649' r='4'/%3E%3Ccircle cx='128' cy='112' r='3'/%3E%3Ccircle cx='138' cy='122' r='2'/%3E%3Ccircle cx='252' cy='144' r='3.5'/%3E%3Ccircle cx='262' cy='156' r='2'/%3E%3Ccircle cx='242' cy='368' r='4'/%3E%3Ccircle cx='232' cy='380' r='2.5'/%3E%3Ccircle cx='144' cy='342' r='3'/%3E%3Ccircle cx='320' cy='396' r='3.5'/%3E%3Ccircle cx='192' cy='492' r='3'/%3E%3Ccircle cx='36' cy='584' r='4'/%3E%3Ccircle cx='116' cy='618' r='3'/%3E%3Ccircle cx='358' cy='646' r='3'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 100% 100%;
       background-repeat: no-repeat;
     }
@@ -255,13 +252,28 @@
       z-index: 2;
     }
     .stone-wall-panel.chisel-blood .stone-inscription {
-      background: rgba(45, 10, 12, 0.38);
-      border-color: rgba(168, 50, 50, 0.45);
+      background: rgba(20, 18, 15, 0.28);
+      border-color: rgba(12, 10, 8, 0.55);
+    }
+    .stone-wall-panel.chisel-blood .stone-monument-title,
+    .stone-wall-panel.chisel-blood .carved-lift {
+      color: #d32f2f;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.95), 0 0 8px rgba(183, 28, 28, 0.45);
+    }
+    .stone-wall-panel.chisel-blood .stone-monument-sub,
+    .stone-wall-panel.chisel-blood .carved-meta {
+      color: #ef5350;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
     }
     .stone-wall-panel.chisel-blood .carved-weight {
-      color: #ff8a80;
-      text-shadow: 0 2px 3px #000, 0 0 12px rgba(220, 40, 40, 0.55);
+      color: #ff1744;
+      text-shadow: 0 2px 3px #000, 0 0 12px rgba(255, 23, 68, 0.55);
     }
+    .stone-wall-panel.chisel-blood .carved-weight.empty {
+      color: #c62828;
+      opacity: 0.78;
+    }
+
     .stone-wall-panel.chisel-marble {
       background-image:
         radial-gradient(circle at 30% 10%, rgba(255, 255, 255, 0.25), transparent 45%),
@@ -870,7 +882,7 @@
       { id: "frame_obsidian", category: "frame", name: "Obsidian Chisel", icon: "💎", cost: 200, desc: "Arcane violet dashed border", cls: "frame-obsidian", color: "#b388ff" },
       { id: "frame_dragonfire", category: "frame", name: "Dragonfire Ring", icon: "🔥", cost: 280, desc: "Blazing molten orange-gold frame", cls: "frame-dragonfire", color: "#ff6d00" },
       { id: "chisel_gold", category: "chisel", name: "Gold-Leaf Inlaid", icon: "✨", cost: 220, desc: "Golden borders & PR weights on Stone Wall", cls: "chisel-gold" },
-      { id: "chisel_blood", category: "chisel", name: "Blood-Stained Granite", icon: "🩸", cost: 220, desc: "Crimson-washed arena stone wall", cls: "chisel-blood" },
+      { id: "chisel_blood", category: "chisel", name: "Blood-Stained Granite", icon: "🩸", cost: 220, desc: "Normal stone with blood-red text & splatters", cls: "chisel-blood" },
       { id: "chisel_marble", category: "chisel", name: "Ancient Marble", icon: "🗿", cost: 250, desc: "Carved white Roman marble wall", cls: "chisel-marble" },
       { id: "stamp_pr", category: "stamp", name: "Stamp: PR DAY", icon: "🏆", cost: 120, desc: "Toggle 'PR DAY' stamp on Victory Card", label: "PR DAY" },
       { id: "stamp_boss", category: "stamp", name: "Stamp: BOSS SLAIN", icon: "🐉", cost: 150, desc: "Toggle 'BOSS SLAIN' stamp on Victory Card", label: "BOSS SLAIN" },
@@ -897,7 +909,6 @@
     let restDefault = 90, restLeft = 0, restInterval = null;
     let audioCtx = null;
 
-    // Stacked deck indices for Colosseum
     let planDeckIdx = 0;
     let challengeDeckIdx = 0;
     let finisherDeckIdx = 0;
@@ -917,7 +928,6 @@
     function playCoinSound() { playTone(880, 0.08, "triangle", 0.08); setTimeout(() => playTone(1320, 0.14, "triangle", 0.07), 65); }
     function playFanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, "triangle", 0.09), i * 95)); }
     function playRestAlarm() {
-      // Sound off 5 times in a row
       for (let i = 0; i < 5; i++) {
         setTimeout(() => playTone(880, 0.18, "triangle", 0.15), i * 320);
         setTimeout(() => playTone(1046, 0.12, "triangle", 0.12), i * 320 + 120);
@@ -1170,7 +1180,6 @@
       document.body.appendChild(toast); setTimeout(() => toast.remove(), 2250);
     }
 
-    // Colosseum moved to the LEFT side of Monday
     function renderTabs() {
       const tabs = document.getElementById("dayTabs"); tabs.innerHTML = "";
       [COLOSSEUM_KEY, ...DAYS].forEach(tab => {
