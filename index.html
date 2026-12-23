@@ -217,7 +217,7 @@
       box-shadow: inset 14px 0 30px rgba(0, 0, 0, 0.72);
     }
 
-    /* === BLOOD-STAINED GRANITE (Scratched dark slate + heavy top-down dripping blood like reference) === */
+    /* === BLOOD-STAINED GRANITE (Scratched dark slate + heavy top-down dripping blood) === */
     .stone-wall-panel.chisel-blood {
       background-color: #14171a;
       background-image:
@@ -988,7 +988,19 @@
     ];
 
     const GEAR_ITEMS = [
-      { id: "sound_sparta", category: "sound", name: "This Is Sparta! Alarm", icon: "🗣️", cost: 200, desc: "Replaces the rest timer beeps with sounds/thisissparta.mp3", src: "sounds/thisissparta.mp3" },
+      // === MP3 ALARM SOUNDS ===
+      { id: "sound_sparta", category: "sound", name: "This Is Sparta! Alarm", icon: "🗣️", cost: 200, desc: "Plays sounds/thisissparta.mp3", src: "sounds/thisissparta.mp3" },
+      { id: "sound_theydie", category: "sound", name: "This Is Where They Die!", icon: "⚔️", cost: 200, desc: "Plays sounds/thisiswheretheydie.mp3", src: "sounds/thisiswheretheydie.mp3" },
+      { id: "sound_nooneelse", category: "sound", name: "Is There No One Else?!", icon: "🛡️", cost: 200, desc: "Plays sounds/istherenooneelse.mp3", src: "sounds/istherenooneelse.mp3" },
+      { id: "sound_profession", category: "sound", name: "What Is Your Profession?", icon: "🔥", cost: 200, desc: "Plays sounds/whatisyourprofession.mp3", src: "sounds/whatisyourprofession.mp3" },
+      { id: "sound_dineinhell", category: "sound", name: "Tonight We Dine in Hell!", icon: "💀", cost: 200, desc: "Plays sounds/tonightwedineinhell.mp3", src: "sounds/tonightwedineinhell.mp3" },
+      { id: "sound_entertained", category: "sound", name: "Are You Not Entertained?!", icon: "🏟️", cost: 200, desc: "Plays sounds/areyounotentertained.mp3", src: "sounds/areyounotentertained.mp3" },
+      // === BUILT-IN ARENA SFX (NO MP3 NEEDED) ===
+      { id: "sound_warhorn", category: "sound", name: "Roman War Horn", icon: "📯", cost: 180, desc: "Deep booming cornu brass horn blast", sfx: "warhorn" },
+      { id: "sound_bell", category: "sound", name: "Heavy Arena Bell", icon: "🔔", cost: 180, desc: "Sharp triple boxing/arena ring bell", sfx: "bell" },
+      { id: "sound_crowd", category: "sound", name: "Colosseum Crowd Roar", icon: "📣", cost: 180, desc: "Roaring arena crowd swell", sfx: "crowd" },
+      { id: "sound_drums", category: "sound", name: "War Drums", icon: "🥁", cost: 180, desc: "4 booming taiko/battle drum hits", sfx: "drums" },
+      // === COSMETICS & CONSUMABLES ===
       { id: "theme_ivory", category: "theme", name: "Imperial Gold & Ivory", icon: "🏛️", cost: 300, desc: "Marble & white-gold arena theme", cls: "theme-ivory" },
       { id: "theme_obsidian", category: "theme", name: "Underworld Obsidian", icon: "🌋", cost: 300, desc: "Charcoal, ember orange & violet", cls: "theme-obsidian" },
       { id: "theme_bronze", category: "theme", name: "Spartan Bronze", icon: "🛡️", cost: 300, desc: "Aged copper, crimson & dark iron", cls: "theme-bronze" },
@@ -1021,22 +1033,32 @@
     let restDefault = 90, restLeft = 0, restInterval = null;
     let audioCtx = null;
 
-    const spartaAudio = new Audio("sounds/thisissparta.mp3");
-    spartaAudio.volume = 1.0;
-    let spartaUnlocked = false;
+    // Preload all MP3 sound items
+    const soundCache = {};
+    const soundUnlocked = {};
+    GEAR_ITEMS.filter(g => g.category === "sound" && g.src).forEach(g => {
+      const a = new Audio(g.src);
+      a.volume = 1.0;
+      soundCache[g.id] = a;
+    });
 
     let planDeckIdx = 0;
     let challengeDeckIdx = 0;
     let finisherDeckIdx = 0;
 
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
     function playTone(freq, dur, type = "sine", vol = 0.09) {
       if (!state.soundOn) return;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const comp = audioCtx.createDynamicsCompressor();
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const comp = ctx.createDynamicsCompressor();
         comp.threshold.value = -10;
         comp.knee.value = 0;
         comp.ratio.value = 20;
@@ -1044,17 +1066,139 @@
         comp.release.value = 0.08;
         osc.type = type;
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(Math.min(vol, 1.0), audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + dur);
+        gain.gain.setValueAtTime(Math.min(vol, 1.0), ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + dur);
         osc.connect(gain);
         gain.connect(comp);
-        comp.connect(audioCtx.destination);
+        comp.connect(ctx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + dur);
+        osc.stop(ctx.currentTime + dur);
       } catch {}
     }
+
+    // === BUILT-IN ARENA SFX SYNTHESIZERS ===
+    function playWarHorn() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -12; comp.ratio.value = 18;
+        comp.connect(ctx.destination);
+        [110, 165, 220].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq * 0.94, now);
+          osc.frequency.exponentialRampToValueAtTime(freq, now + 0.25);
+          osc.frequency.setValueAtTime(freq, now + 1.8);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.96, now + 2.4);
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(380, now);
+          filter.frequency.exponentialRampToValueAtTime(920, now + 0.5);
+          filter.frequency.exponentialRampToValueAtTime(300, now + 2.4);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.exponentialRampToValueAtTime(idx === 0 ? 0.9 : 0.45, now + 0.25);
+          g.gain.setValueAtTime(idx === 0 ? 0.85 : 0.4, now + 1.75);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
+          osc.connect(filter); filter.connect(g); g.connect(comp);
+          osc.start(now); osc.stop(now + 2.55);
+        });
+      } catch {}
+    }
+
+    function playArenaBell() {
+      try {
+        const ctx = getAudioCtx();
+        [0, 0.42, 0.84].forEach(offset => {
+          const t = ctx.currentTime + offset;
+          [880, 1760, 2489, 3136].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = i % 2 === 0 ? "triangle" : "sine";
+            osc.frequency.setValueAtTime(freq, t);
+            const peak = i === 0 ? 0.95 : i === 1 ? 0.65 : 0.35;
+            g.gain.setValueAtTime(peak, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 1.35);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(t); osc.stop(t + 1.4);
+          });
+        });
+      } catch {}
+    }
+
+    function playCrowdRoar() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const dur = 2.6;
+        const bufferSize = Math.floor(ctx.sampleRate * dur);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+
+        const band = ctx.createBiquadFilter();
+        band.type = "bandpass";
+        band.frequency.setValueAtTime(420, now);
+        band.frequency.exponentialRampToValueAtTime(980, now + 0.85);
+        band.frequency.exponentialRampToValueAtTime(520, now + dur);
+        band.Q.value = 0.7;
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.01, now);
+        g.gain.exponentialRampToValueAtTime(0.95, now + 0.45);
+        g.gain.setValueAtTime(0.85, now + 1.4);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        src.connect(band); band.connect(g); g.connect(ctx.destination);
+        src.start(now); src.stop(now + dur + 0.05);
+      } catch {}
+    }
+
+    function playWarDrums() {
+      try {
+        const ctx = getAudioCtx();
+        [0, 0.38, 0.76, 1.14].forEach((offset, idx) => {
+          const t = ctx.currentTime + offset;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          const startF = idx === 3 ? 135 : 115;
+          osc.frequency.setValueAtTime(startF, t);
+          osc.frequency.exponentialRampToValueAtTime(38, t + 0.28);
+          g.gain.setValueAtTime(1.0, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.5);
+        });
+      } catch {}
+    }
+
+    function playSfxByName(sfx) {
+      if (sfx === "warhorn") playWarHorn();
+      else if (sfx === "bell") playArenaBell();
+      else if (sfx === "crowd") playCrowdRoar();
+      else if (sfx === "drums") playWarDrums();
+    }
+
+    function playDefaultBeeps() {
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+          playTone(1046, 0.22, "square", 1.0);
+          playTone(2093, 0.18, "sawtooth", 0.85);
+        }, i * 320);
+        setTimeout(() => {
+          playTone(1397, 0.16, "square", 0.95);
+        }, i * 320 + 130);
+      }
+    }
+
     function playCoinSound() { playTone(880, 0.08, "triangle", 0.12); setTimeout(() => playTone(1320, 0.14, "triangle", 0.11), 65); }
     function playFanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, "triangle", 0.14), i * 95)); }
+
     function playRestAlarm() {
       if (navigator.vibrate) {
         try {
@@ -1066,33 +1210,21 @@
       }
       if (!state.soundOn) return;
 
-      if (state.equippedSound === "sound_sparta") {
-        spartaAudio.muted = false;
-        spartaAudio.currentTime = 0;
-        spartaAudio.play().catch(() => {
-          for (let i = 0; i < 10; i++) {
-            setTimeout(() => {
-              playTone(1046, 0.22, "square", 1.0);
-              playTone(2093, 0.18, "sawtooth", 0.85);
-            }, i * 320);
-            setTimeout(() => {
-              playTone(1397, 0.16, "square", 0.95);
-            }, i * 320 + 130);
-          }
-        });
-        return;
+      const eqItem = GEAR_ITEMS.find(g => g.id === state.equippedSound && g.category === "sound");
+      if (eqItem) {
+        if (eqItem.sfx) {
+          playSfxByName(eqItem.sfx);
+          return;
+        }
+        const a = soundCache[eqItem.id];
+        if (a) {
+          a.muted = false;
+          a.currentTime = 0;
+          a.play().catch(() => playDefaultBeeps());
+          return;
+        }
       }
-
-      // Default: 10 loud, stacked double-tone beeps to cut through music
-      for (let i = 0; i < 10; i++) {
-        setTimeout(() => {
-          playTone(1046, 0.22, "square", 1.0);
-          playTone(2093, 0.18, "sawtooth", 0.85);
-        }, i * 320);
-        setTimeout(() => {
-          playTone(1397, 0.16, "square", 0.95);
-        }, i * 320 + 130);
-      }
+      playDefaultBeeps();
     }
 
     function formatTimer(sec) { return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`; }
@@ -1276,17 +1408,16 @@
     })();
 
     function startRestTimer(sec) {
-      if (state.equippedSound === "sound_sparta" && !spartaUnlocked) {
+      const a = soundCache[state.equippedSound];
+      if (a && !soundUnlocked[state.equippedSound]) {
         try {
-          spartaAudio.muted = true;
-          spartaAudio.play().then(() => {
-            spartaAudio.pause();
-            spartaAudio.currentTime = 0;
-            spartaAudio.muted = false;
-            spartaUnlocked = true;
-          }).catch(() => {
-            spartaAudio.muted = false;
-          });
+          a.muted = true;
+          a.play().then(() => {
+            a.pause();
+            a.currentTime = 0;
+            a.muted = false;
+            soundUnlocked[state.equippedSound] = true;
+          }).catch(() => { a.muted = false; });
         } catch {}
       }
       if (restInterval) clearInterval(restInterval);
@@ -1839,9 +1970,16 @@
           testBtn.style.marginTop = "4px";
           testBtn.textContent = "🔊 Test Sound";
           testBtn.onclick = () => {
-            spartaAudio.muted = false;
-            spartaAudio.currentTime = 0;
-            spartaAudio.play().catch(err => alert("Could not play sound: " + err.message));
+            if (g.sfx) {
+              playSfxByName(g.sfx);
+            } else {
+              const a = soundCache[g.id];
+              if (a) {
+                a.muted = false;
+                a.currentTime = 0;
+                a.play().catch(err => alert("Could not play sound: " + err.message));
+              }
+            }
           };
           card.appendChild(testBtn);
         }
