@@ -161,9 +161,10 @@
     .swipe-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(212, 175, 55, 0.3); transition: all 0.25s; }
     .swipe-dot.active { width: 16px; border-radius: 99px; background: var(--gold-light); }
 
+    /* === 4-PANEL SWIPE STAGE === */
     .stage-viewport { position: relative; z-index: 10; width: 100%; overflow: hidden; touch-action: pan-y; }
-    .stage-track { display: flex; width: 300%; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
-    .stage-panel { width: 33.3333%; flex-shrink: 0; min-height: calc(100vh - 140px); padding: 12px 16px 24px; }
+    .stage-track { display: flex; width: 400%; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+    .stage-panel { width: 25%; flex-shrink: 0; min-height: calc(100vh - 140px); padding: 12px 16px 24px; }
     .panel-inner { max-width: 760px; margin: 0 auto; }
 
     .day-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 0 0 10px; scrollbar-width: none; }
@@ -298,22 +299,129 @@
     .rival-diff-up { color: #9cf59a; text-shadow: 0 1px 2px #000; font-weight: 700; }
     .rival-diff-down { color: #ffadad; text-shadow: 0 1px 2px #000; font-weight: 700; }
 
-    /* === TROPHY CASE === */
-    .trophy-section-title { font-family: Georgia, serif; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase; color: #f6e7c1; text-align: center; margin: 16px 0 8px; text-shadow: 0 1px 3px #000; }
-    .trophy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
-    .trophy-card {
-      background: rgba(18, 16, 14, 0.42); border: 1px solid rgba(140, 130, 115, 0.4);
-      border-radius: 10px; padding: 9px 10px; text-align: center; opacity: 0.55;
-      transition: all 0.25s;
+    /* === DEDICATED TROPHY ROOM PANEL === */
+    .trophy-room-panel {
+      background-color: #1c100b;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(246, 216, 114, 0.16), transparent 50%),
+        radial-gradient(circle at 12% 40%, rgba(184, 37, 47, 0.24), transparent 45%),
+        radial-gradient(circle at 88% 40%, rgba(184, 37, 47, 0.24), transparent 45%),
+        repeating-linear-gradient(90deg, rgba(212, 175, 55, 0.04) 0px, rgba(212, 175, 55, 0.04) 2px, transparent 2px, transparent 60px),
+        linear-gradient(180deg, #2a1810 0%, #170d08 60%, #0d0704 100%);
+      border-left: 3px solid var(--gold-dim);
+      box-shadow: inset 18px 0 36px rgba(0, 0, 0, 0.8);
     }
-    .trophy-card.unlocked {
-      opacity: 1; border-color: #f6d872;
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.24), rgba(28, 18, 12, 0.75));
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+    .trophy-vault-frame {
+      background: linear-gradient(180deg, #3b2314 0%, #24140b 100%);
+      border: 4px solid #c99a2e;
+      border-bottom-width: 8px;
+      border-radius: 16px;
+      padding: 18px 14px 20px;
+      box-shadow:
+        inset 0 0 35px rgba(0, 0, 0, 0.85),
+        inset 0 2px 10px rgba(246, 216, 114, 0.25),
+        0 14px 36px rgba(0, 0, 0, 0.8);
     }
-    .trophy-icon { font-size: 1.5rem; margin-bottom: 3px; }
-    .trophy-name { font-family: Georgia, serif; font-size: 0.76rem; font-weight: 700; color: #f6d872; }
-    .trophy-desc { font-size: 0.64rem; color: #dfd2bc; margin-top: 2px; }
+    .trophy-room-header {
+      text-align: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+    }
+    .trophy-room-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 18px rgba(246, 216, 114, 0.35);
+    }
+    .trophy-room-sub {
+      font-family: Georgia, serif;
+      font-size: 0.75rem;
+      color: #dfd2bc;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+    .trophy-progress-bar {
+      height: 8px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--gold-dim);
+      margin-top: 10px;
+    }
+    .trophy-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson-bright), var(--gold), var(--gold-light));
+      transition: width 0.4s ease;
+    }
+    .trophy-shelf {
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 10px solid #4a2c17;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.75);
+      border-radius: 0 0 6px 6px;
+    }
+    .trophy-shelf:last-child { margin-bottom: 4px; }
+    .trophy-shelf-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .trophy-pedestal {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.08), rgba(14, 8, 5, 0.92));
+      border: 1.5px solid rgba(160, 140, 100, 0.32);
+      border-radius: 12px 12px 4px 4px;
+      padding: 14px 10px 10px;
+      text-align: center;
+      min-height: 138px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0.52;
+      filter: grayscale(0.65);
+    }
+    .trophy-pedestal::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,0.09) 0%, transparent 40%, rgba(255,255,255,0.04) 60%, transparent 100%);
+    }
+    .trophy-pedestal.unlocked {
+      opacity: 1;
+      filter: none;
+      border-color: var(--gold-light);
+      background: radial-gradient(circle at 50% 18%, rgba(246, 216, 114, 0.28), rgba(36, 18, 10, 0.95));
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.32), inset 0 0 16px rgba(246, 216, 114, 0.14);
+    }
+    .trophy-emblem {
+      font-size: 2.35rem;
+      line-height: 1;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8));
+    }
+    .trophy-pedestal.unlocked .trophy-emblem {
+      filter: drop-shadow(0 0 10px rgba(246, 216, 114, 0.65)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8));
+    }
+    .trophy-plaque {
+      width: 100%;
+      background: linear-gradient(180deg, #543d18, #2b1d09);
+      border: 1px solid var(--gold-dim);
+      border-radius: 6px;
+      padding: 5px 6px;
+    }
+    .trophy-pedestal.unlocked .trophy-plaque {
+      border-color: var(--gold-light);
+      background: linear-gradient(180deg, #7d5b1f, #3d2a0c);
+    }
+    .trophy-name { font-family: Georgia, serif; font-size: 0.74rem; font-weight: 700; color: #f6e7c1; }
+    .trophy-desc { font-size: 0.62rem; color: #d8c6a8; margin-top: 2px; line-height: 1.25; }
 
     .buff-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .buff-pill { font-size: 0.7rem; padding: 4px 8px; border-radius: 999px; background: rgba(46, 125, 50, 0.28); border: 1px solid #66bb6a; color: #d7ffd9; font-weight: 700; }
@@ -329,7 +437,6 @@
     .boss-fill { height: 100%; background: linear-gradient(90deg, #b8252f, #ff8f5c); transition: width 0.3s ease; }
 
     .exercise-card { background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: 14px; padding: 13px; margin-bottom: 12px; backdrop-filter: blur(6px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); position: relative; }
-    /* === SUPERSET PAIRING === */
     .exercise-card.superset-top { border-left: 4px solid var(--gold-light); border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; margin-bottom: 4px; }
     .exercise-card.superset-bottom { border-left: 4px solid var(--gold-light); border-top-left-radius: 4px; border-top-right-radius: 4px; }
     .superset-badge { display: inline-block; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.8px; padding: 1px 6px; border-radius: 999px; background: var(--gold); color: #160a0d; font-weight: 900; margin-right: 6px; vertical-align: middle; }
@@ -493,17 +600,18 @@
   </header>
 
   <div class="swipe-hint-bar">
-    <button class="swipe-hint-btn" id="navShopBtn">← 🏛 Shop</button>
+    <button class="swipe-hint-btn" id="navLeftBtn">← 🏛 Shop</button>
     <div class="swipe-dots">
       <span class="swipe-dot" id="dot0"></span>
       <span class="swipe-dot active" id="dot1"></span>
       <span class="swipe-dot" id="dot2"></span>
+      <span class="swipe-dot" id="dot3"></span>
     </div>
-    <button class="swipe-hint-btn" id="navPRBtn">🪨 PRs →</button>
+    <button class="swipe-hint-btn" id="navRightBtn">🪨 PRs →</button>
   </div>
 
   <div class="stage-viewport" id="stageViewport">
-    <div class="stage-track" id="stageTrack" style="transform: translateX(-33.3333%);">
+    <div class="stage-track" id="stageTrack" style="transform: translateX(-25%);">
       <section class="stage-panel" id="panelShop">
         <div class="panel-inner" id="shopMount"></div>
       </section>
@@ -515,6 +623,9 @@
       </section>
       <section class="stage-panel stone-wall-panel" id="panelPRs">
         <div class="panel-inner" id="prMount"></div>
+      </section>
+      <section class="stage-panel trophy-room-panel" id="panelTrophies">
+        <div class="panel-inner" id="trophyMount"></div>
       </section>
     </div>
   </div>
@@ -644,7 +755,6 @@
       { name: "Typhon, Father of Monsters", icon: "⚡", hp: 110000, reward: 600 }
     ];
 
-    // === EXERCISE SWAP BANK (GLADIATOR SCROLL) ===
     const SWAP_BANK = {
       push: ["Flat Barbell Bench Press", "Incline Barbell Bench Press", "Incline DB Press", "Mid-Pulley Cable Chest Flyes", "Dips (Weighted if needed)", "Push-Ups (Weighted)"],
       shoulder: ["Standing Overhead Press", "Seated Dumbbell OHP", "Arnold Press", "Cable Lateral Raises", "Face Pulls (Rear Delts)", "Cable Upright Rows"],
@@ -1092,29 +1202,37 @@
     }
 
     function goToStage(idx) {
-      currentStage = Math.max(0, Math.min(2, idx));
-      document.getElementById("stageTrack").style.transform = `translateX(-${currentStage * 33.3333}%)`;
-      [0, 1, 2].forEach(i => document.getElementById(`dot${i}`).classList.toggle("active", i === currentStage));
-      const leftBtn = document.getElementById("navShopBtn"), rightBtn = document.getElementById("navPRBtn");
+      currentStage = Math.max(0, Math.min(3, idx));
+      document.getElementById("stageTrack").style.transform = `translateX(-${currentStage * 25}%)`;
+      [0, 1, 2, 3].forEach(i => document.getElementById(`dot${i}`).classList.toggle("active", i === currentStage));
+
+      const leftBtn = document.getElementById("navLeftBtn");
+      const rightBtn = document.getElementById("navRightBtn");
+      const saveBtn = document.getElementById("saveSessionBtn");
+
       if (currentStage === 0) {
         leftBtn.textContent = "🏛 Shop"; leftBtn.classList.add("active");
         rightBtn.textContent = "Home →"; rightBtn.classList.remove("active");
-        document.getElementById("saveSessionBtn").textContent = `Owned: ${state.ownedStickers.length} / ${STICKERS.length}`;
-      } else if (currentStage === 2) {
-        leftBtn.textContent = "← Home"; leftBtn.classList.remove("active");
-        rightBtn.textContent = "🪨 PRs"; rightBtn.classList.add("active");
-        document.getElementById("saveSessionBtn").textContent = "Stone Wall PRs";
-      } else {
+        saveBtn.textContent = `Owned: ${state.ownedStickers.length} / ${STICKERS.length}`;
+      } else if (currentStage === 1) {
         leftBtn.textContent = "← 🏛 Shop"; leftBtn.classList.remove("active");
         rightBtn.textContent = "🪨 PRs →"; rightBtn.classList.remove("active");
-        document.getElementById("saveSessionBtn").textContent = currentTab === COLOSSEUM_KEY ? "Save Colosseum Progress" : "Save & Log Session";
+        saveBtn.textContent = currentTab === COLOSSEUM_KEY ? "Save Colosseum Progress" : "Save & Log Session";
+      } else if (currentStage === 2) {
+        leftBtn.textContent = "← Home"; leftBtn.classList.remove("active");
+        rightBtn.textContent = "🏆 Trophies →"; rightBtn.classList.remove("active");
+        saveBtn.textContent = "Hall of Iron PRs";
+      } else {
+        leftBtn.textContent = "← 🪨 PRs"; leftBtn.classList.remove("active");
+        rightBtn.textContent = "🏆 Trophy Room"; rightBtn.classList.add("active");
+        saveBtn.textContent = "Gladiator Trophy Room";
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     document.getElementById("headerEmblem").onclick = () => goToStage(currentStage === 0 ? 1 : 0);
-    document.getElementById("navShopBtn").onclick = () => goToStage(currentStage === 0 ? 0 : currentStage === 2 ? 1 : 0);
-    document.getElementById("navPRBtn").onclick = () => goToStage(currentStage === 2 ? 2 : currentStage === 0 ? 1 : 2);
+    document.getElementById("navLeftBtn").onclick = () => goToStage(currentStage > 0 ? currentStage - 1 : 0);
+    document.getElementById("navRightBtn").onclick = () => goToStage(currentStage < 3 ? currentStage + 1 : 3);
 
     (function setupSwipe() {
       const vp = document.getElementById("stageViewport");
@@ -1157,7 +1275,6 @@
       if (el) el.textContent = formatTimer(restDefault);
     }
 
-    // === PLATE CALCULATOR LOGIC ===
     function openPlateCalc(defaultWeight) {
       const w = parseFloat(defaultWeight);
       document.getElementById("plateTargetInput").value = (!isNaN(w) && w >= 45) ? Math.round(w / 5) * 5 : 135;
@@ -1171,26 +1288,21 @@
       const sum = document.getElementById("plateSummary");
       if (target < 45) {
         vis.innerHTML = `<span style="color:var(--text-muted);font-size:0.8rem;">Minimum is 45 lb (empty barbell)</span>`;
-        sum.textContent = "Empty bar only";
-        return;
+        sum.textContent = "Empty bar only"; return;
       }
       let perSide = (target - 45) / 2;
       const plates = [45, 35, 25, 10, 5, 2.5];
       const used = [];
-      plates.forEach(p => {
-        while (perSide >= p - 0.001) { used.push(p); perSide -= p; }
-      });
+      plates.forEach(p => { while (perSide >= p - 0.001) { used.push(p); perSide -= p; } });
       if (!used.length) {
         vis.innerHTML = `<div class="plate-bar-end"></div><div class="plate-bar-shaft"></div><span style="margin-left:8px;color:var(--gold-light);font-size:0.8rem;">Just the 45 lb bar!</span>`;
-        sum.textContent = "0 lbs per side";
-        return;
+        sum.textContent = "0 lbs per side"; return;
       }
       const discsHtml = used.map(p => `<div class="plate-disc plate-${String(p).replace('.', '\\.')}">${p}</div>`).join("");
       vis.innerHTML = `<div class="plate-bar-shaft"></div>${discsHtml}<div class="plate-bar-end"></div>`;
       sum.textContent = `Per side: ${used.join(" + ")} lb (${(target - 45) / 2} lb/side)`;
     }
 
-    // === EXERCISE SWAP LOGIC ===
     function openSwapModal(exIdx) {
       activeSwapIdx = exIdx;
       const ex = state.days[currentTab].exercises[exIdx];
@@ -1200,8 +1312,7 @@
       list.innerHTML = "";
       getSwapSuggestions(ex.name).filter(n => n !== ex.name).forEach(opt => {
         const btn = document.createElement("button");
-        btn.className = "swap-option";
-        btn.textContent = opt;
+        btn.className = "swap-option"; btn.textContent = opt;
         btn.onclick = () => applyExerciseSwap(opt);
         list.appendChild(btn);
       });
@@ -1222,16 +1333,12 @@
       if (val) applyExerciseSwap(val);
     };
 
-    function getLastSessionForDay(dayKey) {
-      return state.history.find(h => h.day === dayKey) || null;
-    }
-
+    function getLastSessionForDay(dayKey) { return state.history.find(h => h.day === dayKey) || null; }
     function getDayVolume(dayKey) {
       let total = 0;
       state.days[dayKey].exercises.forEach(ex => ex.sets.forEach(s => { if (s.done) total += (parseFloat(s.weight) || 0) * (parseFloat(s.reps) || 0); }));
       return Math.round(total);
     }
-
     function getSnapshotVolume(snapshot) {
       if (!Array.isArray(snapshot)) return 0;
       let total = 0;
@@ -1301,7 +1408,7 @@
       });
     }
 
-    function renderAll() { applyCosmetics(); updateHeaderUI(); renderHome(); renderShopPanel(); renderStoneWallPRs(); }
+    function renderAll() { applyCosmetics(); updateHeaderUI(); renderHome(); renderShopPanel(); renderStoneWallPRs(); renderTrophyRoom(); }
     function renderHome() { if (currentTab === COLOSSEUM_KEY) renderColosseum(); else renderDay(); }
 
     function getWeeklyVolume() {
@@ -1327,6 +1434,7 @@
         const e = addXPAndDenarii(boss.reward); saveState(); playFanfare();
         triggerFX(`${boss.icon} BOSS DEFEATED!`, `${boss.name} slain (+${e} Denarii!)`, [boss.icon, "👑", "🏆", "🪙"]);
       }
+      renderTrophyRoom();
     }
 
     function checkDayCompletion(dayKey) {
@@ -1336,7 +1444,7 @@
         state.dayBonusAwarded[dayKey] = true; updateStreak();
         const bonus = addXPAndDenarii(50);
         if (state.doubleScrollActive) state.doubleScrollActive = false;
-        saveState(); playFanfare();
+        saveState(); playFanfare(); renderTrophyRoom();
         triggerFX("⚔️ Day Conquered!", `+${bonus} Bonus Denarii for ${dayKey}!`, ["🪙", "🌿", "⚡", "🏆"]);
       }
     }
@@ -1347,7 +1455,7 @@
       if (w > (state.prs[exName] || 0)) {
         state.prs[exName] = w;
         const bonus = addXPAndDenarii(25);
-        renderStoneWallPRs();
+        renderStoneWallPRs(); renderTrophyRoom();
         if (state.activeDuel && state.activeDuel.type === "pr" && state.activeDuel.name === exName && w > parseFloat(state.activeDuel.score)) {
           state.lastDuelWon = { name: exName, yours: w, theirs: state.activeDuel.score };
           state.activeDuel = null;
@@ -1379,7 +1487,6 @@
       boss.innerHTML = `<div class="boss-top"><span>${curBoss.icon} Boss ${(state.bossIndex || 0) + 1}/${WEEKLY_BOSSES.length}: ${curBoss.name}</span><span>${rem > 0 ? `${rem.toLocaleString()} lb HP left` : "DEFEATED!"}</span></div><div class="boss-bar"><div class="boss-fill" style="width:${pct}%"></div></div>`;
       main.appendChild(boss);
 
-      // === LIVE VOLUME & PACE BANNER ===
       const lastSession = getLastSessionForDay(currentTab);
       const todayVol = getDayVolume(currentTab);
       const lastVol = lastSession ? getSnapshotVolume(lastSession.snapshot) : 0;
@@ -1434,7 +1541,6 @@
         delBtn.onclick = () => { if (confirm(`Remove "${ex.name}"?`)) { dayData.exercises.splice(exIdx, 1); saveState(); renderDay(); } };
         hBtns.appendChild(delBtn); header.appendChild(hBtns); card.appendChild(header);
 
-        // Find ghost numbers from last session for this exercise
         const ghostEx = lastSession && Array.isArray(lastSession.snapshot)
           ? lastSession.snapshot.find(g => g.name === ex.name)
           : null;
@@ -1458,7 +1564,6 @@
               const earned = addXPAndDenarii(5);
               set.lastEarned = earned;
               playCoinSound(); saveState();
-              // Only skip auto-rest timer if paired as the TOP of a superset
               if (!isSupersetTop) startRestTimer(restDefault);
               checkPR(ex.name, set.weight);
               checkDailyBounties(); checkDayCompletion(currentTab); renderDay();
@@ -1466,7 +1571,7 @@
               state.totalSetsLifetime = Math.max(0, (state.totalSetsLifetime || 0) - 1);
               deductXPAndDenarii(set.lastEarned || 5);
               set.lastEarned = 0;
-              saveState(); renderDay();
+              saveState(); renderTrophyRoom(); renderDay();
             }
           };
           row.append(num, wInput, rInput, check); card.appendChild(row);
@@ -1645,7 +1750,7 @@
             buyBtn.onclick = () => {
               if (state.points < s.cost) return;
               state.points -= s.cost; state.ownedStickers.push(s.id); state.equippedSticker = s.id;
-              saveState(); playFanfare(); triggerFX(`🎉 Unlocked ${s.icon}`, `${s.name} set as avatar!`, [s.icon, "✨", "🪙"]); renderShopPanel();
+              saveState(); playFanfare(); triggerFX(`🎉 Unlocked ${s.icon}`, `${s.name} set as avatar!`, [s.icon, "✨", "🪙"]); renderShopPanel(); renderTrophyRoom();
             };
             card.appendChild(buyBtn);
           }
@@ -1678,6 +1783,7 @@
       mount.appendChild(grid);
     }
 
+    // === HALL OF IRON (PRs ONLY) ===
     function renderStoneWallPRs() {
       const mount = document.getElementById("prMount");
       const rivalName = state.rival ? state.rival.name : null;
@@ -1694,17 +1800,59 @@
         return `<div class="stone-inscription"><div class="carved-row"><span class="carved-lift">${lift}</span><span class="carved-weight ${myPR > 0 ? "" : "empty"}">${myPR > 0 ? `${myPR} LBS` : "UNCARVED"}</span></div><div class="carved-meta"><span>${diffHtml || (myPR > 0 ? "Carved into the Arena Wall" : "Log a lift to engrave")}</span>${myPR > 0 ? `<button class="stone-btn" style="flex:0 0 auto;padding:4px 8px;" onclick="sharePRLink('${safeLift}', ${myPR}, ${isRev})">⚔️ ${isRev ? "Revenge" : "Duel"}</button>` : ""}</div></div>`;
       }).join("");
 
-      // === TROPHY CASE / ACHIEVEMENTS ===
-      const badges = [
+      mount.innerHTML = `<div class="stone-monument"><div class="stone-monument-title">Hall of Iron</div><div class="stone-monument-sub">${rivalName ? `Etched in Stone • Rival: ${rivalName}` : "Personal Records Etched in Stone"}</div><div class="stone-actions"><button class="stone-btn" onclick="exportRivalCode()">📤 Share Stats</button><button class="stone-btn" onclick="document.getElementById('rivalModal').classList.add('open')">👻 Import Rival</button></div>${inscriptionsHtml}</div>`;
+    }
+
+    // === DEDICATED TROPHY ROOM (SWIPE LEFT FROM HALL OF IRON) ===
+    function renderTrophyRoom() {
+      const mount = document.getElementById("trophyMount");
+      if (!mount) return;
+
+      const trophies = [
         { icon: "🩸", name: "First Blood", desc: "Log your first PR", unlocked: Object.keys(state.prs).length > 0 },
         { icon: "🏋️", name: "10,000 lb Club", desc: "Lift 10k lbs in one day", unlocked: (state.maxSessionVolume || 0) >= 10000 },
-        { icon: "🛡️", name: "Centurion", desc: "Complete 100 sets", unlocked: (state.totalSetsLifetime || 0) >= 100 },
+        { icon: "🛡️", name: "Centurion", desc: "Complete 100 total sets", unlocked: (state.totalSetsLifetime || 0) >= 100 },
         { icon: "🔥", name: "Iron Will", desc: "Reach a 14-day streak", unlocked: (state.streak || 0) >= 14 },
+        { icon: "⚔️", name: "First Quest", desc: "Beat 1 Colosseum challenge", unlocked: Object.values(state.challenges || {}).some(c => c && c.done) },
+        { icon: "🎨", name: "Collector", desc: "Unlock 10 Arena stickers", unlocked: (state.ownedStickers || []).length >= 10 },
+        { icon: "👑", name: "Champion", desc: "Reach Gladiator rank", unlocked: state.xp >= 15500 },
         { icon: "🐉", name: "Dragon Slayer", desc: "Defeat all 10 weekly bosses", unlocked: (state.bossIndex || 0) >= WEEKLY_BOSSES.length - 1 && state.bossClearedWeek }
       ];
-      const trophyHtml = `<div class="trophy-section-title">🏆 Trophy Case</div><div class="trophy-grid">${badges.map(b => `<div class="trophy-card ${b.unlocked ? "unlocked" : ""}"><div class="trophy-icon">${b.icon}</div><div class="trophy-name">${b.name}</div><div class="trophy-desc">${b.unlocked ? "✓ UNLOCKED" : b.desc}</div></div>`).join("")}</div>`;
 
-      mount.innerHTML = `<div class="stone-monument"><div class="stone-monument-title">Hall of Iron</div><div class="stone-monument-sub">${rivalName ? `Etched in Stone • Rival: ${rivalName}` : "Personal Records Etched in Stone"}</div><div class="stone-actions"><button class="stone-btn" onclick="exportRivalCode()">📤 Share Stats</button><button class="stone-btn" onclick="document.getElementById('rivalModal').classList.add('open')">👻 Import Rival</button></div>${trophyHtml}${inscriptionsHtml}</div>`;
+      const unlockedCount = trophies.filter(t => t.unlocked).length;
+      const pct = Math.round((unlockedCount / trophies.length) * 100);
+
+      // Group trophies 2 per wooden shelf
+      let shelvesHtml = "";
+      for (let i = 0; i < trophies.length; i += 2) {
+        const pair = trophies.slice(i, i + 2);
+        shelvesHtml += `
+          <div class="trophy-shelf">
+            <div class="trophy-shelf-row">
+              ${pair.map(t => `
+                <div class="trophy-pedestal ${t.unlocked ? "unlocked" : ""}">
+                  <div class="trophy-emblem">${t.icon}</div>
+                  <div class="trophy-plaque">
+                    <div class="trophy-name">${t.name}</div>
+                    <div class="trophy-desc">${t.unlocked ? "★ EARNED" : t.desc}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>`;
+      }
+
+      mount.innerHTML = `
+        <div class="trophy-vault-frame">
+          <div class="trophy-room-header">
+            <div class="trophy-room-title">🏆 Trophy Room</div>
+            <div class="trophy-room-sub">Spoils of the Arena • ${unlockedCount} / ${trophies.length} Earned</div>
+            <div class="trophy-progress-bar">
+              <div class="trophy-progress-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+          ${shelvesHtml}
+        </div>`;
     }
 
     async function shareCanvasAsImage(canvas, filename, title) {
@@ -1842,12 +1990,13 @@
       saveState();
       if (currentStage === 0) { alert(`You own ${state.ownedStickers.length} of ${STICKERS.length} stickers!`); return; }
       if (currentStage === 2) { alert("All PRs are etched in stone!"); return; }
+      if (currentStage === 3) { alert("Keep grinding to fill every shelf in your Trophy Room!"); return; }
       if (currentTab === COLOSSEUM_KEY) { alert("Colosseum progress saved!"); return; }
       const dateStr = new Date().toLocaleDateString();
       state.history.unshift({ day: currentTab, date: dateStr, snapshot: JSON.parse(JSON.stringify(state.days[currentTab].exercises)) });
       const dayVol = getDayVolume(currentTab);
       if (dayVol > (state.maxSessionVolume || 0)) state.maxSessionVolume = dayVol;
-      saveState(); renderDay(); renderStoneWallPRs();
+      saveState(); renderDay(); renderStoneWallPRs(); renderTrophyRoom();
       alert(`Saved ${currentTab} session (${dayVol.toLocaleString()} lbs) for ${dateStr}! Ghost numbers updated.`);
     };
 
@@ -1858,4 +2007,3 @@
   </script>
 </body>
 </html>
-
