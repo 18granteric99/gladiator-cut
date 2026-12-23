@@ -988,6 +988,7 @@
     ];
 
     const GEAR_ITEMS = [
+      { id: "sound_sparta", category: "sound", name: "This Is Sparta! Alarm", icon: "🗣️", cost: 200, desc: "Replaces the rest timer beeps with sounds/sparta.mp3", src: "sounds/sparta.mp3" },
       { id: "theme_ivory", category: "theme", name: "Imperial Gold & Ivory", icon: "🏛️", cost: 300, desc: "Marble & white-gold arena theme", cls: "theme-ivory" },
       { id: "theme_obsidian", category: "theme", name: "Underworld Obsidian", icon: "🌋", cost: 300, desc: "Charcoal, ember orange & violet", cls: "theme-obsidian" },
       { id: "theme_bronze", category: "theme", name: "Spartan Bronze", icon: "🛡️", cost: 300, desc: "Aged copper, crimson & dark iron", cls: "theme-bronze" },
@@ -1019,6 +1020,9 @@
     let shopFilter = "all";
     let restDefault = 90, restLeft = 0, restInterval = null;
     let audioCtx = null;
+
+    const spartaAudio = new Audio("sounds/sparta.mp3");
+    spartaAudio.volume = 1.0;
 
     let planDeckIdx = 0;
     let challengeDeckIdx = 0;
@@ -1059,7 +1063,25 @@
           ]);
         } catch {}
       }
-      // 10 loud, stacked double-tone beeps to cut through music
+      if (!state.soundOn) return;
+
+      if (state.equippedSound === "sound_sparta") {
+        spartaAudio.currentTime = 0;
+        spartaAudio.play().catch(() => {
+          for (let i = 0; i < 10; i++) {
+            setTimeout(() => {
+              playTone(1046, 0.22, "square", 1.0);
+              playTone(2093, 0.18, "sawtooth", 0.85);
+            }, i * 320);
+            setTimeout(() => {
+              playTone(1397, 0.16, "square", 0.95);
+            }, i * 320 + 130);
+          }
+        });
+        return;
+      }
+
+      // Default: 10 loud, stacked double-tone beeps to cut through music
       for (let i = 0; i < 10; i++) {
         setTimeout(() => {
           playTone(1046, 0.22, "square", 1.0);
@@ -1147,7 +1169,7 @@
         bossClearedWeek: false, bossIndex: 0,
         activeDuel: null, lastDuelWon: null, rival: null, bountiesClaimed: {},
         ownedGear: [], equippedTheme: "", equippedFrame: "", equippedChisel: "", equippedStamp: "",
-        equippedTitle: "", equippedTaunt: "", streakShields: 0, doubleScrollActive: false
+        equippedTitle: "", equippedTaunt: "", equippedSound: "", streakShields: 0, doubleScrollActive: false
       };
     }
 
@@ -1166,6 +1188,7 @@
         parsed.doubleScrollActive = !!parsed.doubleScrollActive;
         parsed.activeRoutineId = parsed.activeRoutineId || "gladiator_cut";
         parsed.equippedTaunt = parsed.equippedTaunt || "";
+        parsed.equippedSound = parsed.equippedSound || "";
         parsed.bossIndex = typeof parsed.bossIndex === "number" ? parsed.bossIndex : 0;
         return parsed;
       } catch { return buildInitialState(); }
@@ -1251,6 +1274,9 @@
     })();
 
     function startRestTimer(sec) {
+      if (state.equippedSound === "sound_sparta") {
+        try { spartaAudio.load(); } catch {}
+      }
       if (restInterval) clearInterval(restInterval);
       restLeft = sec;
       const update = () => { const el = document.getElementById("restTimerVal"); if (el) el.textContent = restLeft > 0 ? formatTimer(restLeft) : "GO!"; };
@@ -1701,16 +1727,18 @@
       if (item.category === "stamp") state.equippedStamp = (owned && state.equippedStamp === id) ? "" : id;
       if (item.category === "title") state.equippedTitle = (owned && state.equippedTitle === id) ? "" : id;
       if (item.category === "taunt") state.equippedTaunt = (owned && state.equippedTaunt === id) ? "" : id;
+      if (item.category === "sound") state.equippedSound = (owned && state.equippedSound === id) ? "" : id;
       saveState(); renderShopPanel(); renderStoneWallPRs();
     }
 
     function renderShopPanel() {
       const mount = document.getElementById("shopMount");
-      mount.innerHTML = `<div class="day-banner"><h2>🏛 The Pantheon Shop</h2><p>Swipe left to return. Unlock stickers, themes, frames, shields, titles & duel taunts!</p></div>`;
+      mount.innerHTML = `<div class="day-banner"><h2>🏛 The Pantheon Shop</h2><p>Swipe left to return. Unlock stickers, sounds, themes, frames, shields, titles & duel taunts!</p></div>`;
 
       const secBar = document.createElement("div"); secBar.className = "filter-pills";
       [
         { key: "stickers", label: "🎨 Stickers" },
+        { key: "sound", label: "🔊 Sounds" },
         { key: "taunt", label: "💬 Taunts" },
         { key: "theme", label: "🌅 Themes" },
         { key: "frame", label: "🖼️ Frames" },
@@ -1771,7 +1799,8 @@
           || (g.category === "chisel" && state.equippedChisel === g.id)
           || (g.category === "stamp" && state.equippedStamp === g.id)
           || (g.category === "title" && state.equippedTitle === g.id)
-          || (g.category === "taunt" && state.equippedTaunt === g.id);
+          || (g.category === "taunt" && state.equippedTaunt === g.id)
+          || (g.category === "sound" && state.equippedSound === g.id);
         const badgeText = isCons
           ? (g.id === "cons_shield" ? `Owned: ${state.streakShields}` : (state.doubleScrollActive ? "ACTIVE" : "CONSUMABLE"))
           : (equipped ? "EQUIPPED" : (owned ? "OWNED" : g.category.toUpperCase()));
