@@ -134,7 +134,6 @@
 
     .btn-small { background: rgba(212, 175, 55, 0.1); border: 1px solid var(--gold); color: var(--gold-light); padding: 5px 8px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
     .btn-small:active { background: rgba(212, 175, 55, 0.25); }
-    .btn-small.active-link { background: var(--gold); color: #160a0d; }
 
     .friend-banner {
       background: linear-gradient(135deg, rgba(184, 37, 47, 0.94), rgba(59, 23, 66, 0.95));
@@ -317,109 +316,37 @@
       border-bottom-width: 8px;
       border-radius: 16px;
       padding: 18px 14px 20px;
-      box-shadow:
-        inset 0 0 35px rgba(0, 0, 0, 0.85),
-        inset 0 2px 10px rgba(246, 216, 114, 0.25),
-        0 14px 36px rgba(0, 0, 0, 0.8);
+      box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.85), inset 0 2px 10px rgba(246, 216, 114, 0.25), 0 14px 36px rgba(0, 0, 0, 0.8);
     }
-    .trophy-room-header {
-      text-align: center;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      border-bottom: 2px solid rgba(212, 175, 55, 0.4);
-    }
-    .trophy-room-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.38rem;
-      font-weight: 900;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 18px rgba(246, 216, 114, 0.35);
-    }
-    .trophy-room-sub {
-      font-family: Georgia, serif;
-      font-size: 0.75rem;
-      color: #dfd2bc;
-      margin-top: 4px;
-      letter-spacing: 1px;
-    }
-    .trophy-progress-bar {
-      height: 8px;
-      background: rgba(0, 0, 0, 0.6);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--gold-dim);
-      margin-top: 10px;
-    }
-    .trophy-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--crimson-bright), var(--gold), var(--gold-light));
-      transition: width 0.4s ease;
-    }
-    .trophy-shelf {
-      margin-bottom: 18px;
-      padding-bottom: 10px;
-      border-bottom: 10px solid #4a2c17;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.75);
-      border-radius: 0 0 6px 6px;
-    }
+    .trophy-room-header { text-align: center; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 2px solid rgba(212, 175, 55, 0.4); }
+    .trophy-room-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.38rem; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 18px rgba(246, 216, 114, 0.35); }
+    .trophy-room-sub { font-family: Georgia, serif; font-size: 0.75rem; color: #dfd2bc; margin-top: 4px; letter-spacing: 1px; }
+    .trophy-progress-bar { height: 8px; background: rgba(0, 0, 0, 0.6); border-radius: 999px; overflow: hidden; border: 1px solid var(--gold-dim); margin-top: 10px; }
+    .trophy-progress-fill { height: 100%; background: linear-gradient(90deg, var(--crimson-bright), var(--gold), var(--gold-light)); transition: width 0.4s ease; }
+    .trophy-shelf { margin-bottom: 18px; padding-bottom: 10px; border-bottom: 10px solid #4a2c17; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.75); border-radius: 0 0 6px 6px; }
     .trophy-shelf:last-child { margin-bottom: 4px; }
-    .trophy-shelf-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .trophy-shelf-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .trophy-pedestal {
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
       background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.08), rgba(14, 8, 5, 0.92));
-      border: 1.5px solid rgba(160, 140, 100, 0.32);
-      border-radius: 12px 12px 4px 4px;
-      padding: 14px 10px 10px;
-      text-align: center;
-      min-height: 138px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      opacity: 0.52;
-      filter: grayscale(0.65);
+      border: 1.5px solid rgba(160, 140, 100, 0.32); border-radius: 12px 12px 4px 4px;
+      padding: 14px 10px 10px; text-align: center; min-height: 138px;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      opacity: 0.52; filter: grayscale(0.65);
     }
     .trophy-pedestal::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
+      content: ""; position: absolute; inset: 0; pointer-events: none;
       background: linear-gradient(125deg, rgba(255,255,255,0.09) 0%, transparent 40%, rgba(255,255,255,0.04) 60%, transparent 100%);
     }
     .trophy-pedestal.unlocked {
-      opacity: 1;
-      filter: none;
-      border-color: var(--gold-light);
+      opacity: 1; filter: none; border-color: var(--gold-light);
       background: radial-gradient(circle at 50% 18%, rgba(246, 216, 114, 0.28), rgba(36, 18, 10, 0.95));
       box-shadow: 0 0 18px rgba(212, 175, 55, 0.32), inset 0 0 16px rgba(246, 216, 114, 0.14);
     }
-    .trophy-emblem {
-      font-size: 2.35rem;
-      line-height: 1;
-      margin-bottom: 6px;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8));
-    }
-    .trophy-pedestal.unlocked .trophy-emblem {
-      filter: drop-shadow(0 0 10px rgba(246, 216, 114, 0.65)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8));
-    }
-    .trophy-plaque {
-      width: 100%;
-      background: linear-gradient(180deg, #543d18, #2b1d09);
-      border: 1px solid var(--gold-dim);
-      border-radius: 6px;
-      padding: 5px 6px;
-    }
-    .trophy-pedestal.unlocked .trophy-plaque {
-      border-color: var(--gold-light);
-      background: linear-gradient(180deg, #7d5b1f, #3d2a0c);
-    }
+    .trophy-emblem { font-size: 2.35rem; line-height: 1; margin-bottom: 6px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8)); }
+    .trophy-pedestal.unlocked .trophy-emblem { filter: drop-shadow(0 0 10px rgba(246, 216, 114, 0.65)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8)); }
+    .trophy-plaque { width: 100%; background: linear-gradient(180deg, #543d18, #2b1d09); border: 1px solid var(--gold-dim); border-radius: 6px; padding: 5px 6px; }
+    .trophy-pedestal.unlocked .trophy-plaque { border-color: var(--gold-light); background: linear-gradient(180deg, #7d5b1f, #3d2a0c); }
     .trophy-name { font-family: Georgia, serif; font-size: 0.74rem; font-weight: 700; color: #f6e7c1; }
     .trophy-desc { font-size: 0.62rem; color: #d8c6a8; margin-top: 2px; line-height: 1.25; }
 
@@ -437,13 +364,11 @@
     .boss-fill { height: 100%; background: linear-gradient(90deg, #b8252f, #ff8f5c); transition: width 0.3s ease; }
 
     .exercise-card { background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: 14px; padding: 13px; margin-bottom: 12px; backdrop-filter: blur(6px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); position: relative; }
-    .exercise-card.superset-top { border-left: 4px solid var(--gold-light); border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; margin-bottom: 4px; }
-    .exercise-card.superset-bottom { border-left: 4px solid var(--gold-light); border-top-left-radius: 4px; border-top-right-radius: 4px; }
     .superset-badge { display: inline-block; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.8px; padding: 1px 6px; border-radius: 999px; background: var(--gold); color: #160a0d; font-weight: 900; margin-right: 6px; vertical-align: middle; }
 
     .ex-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(212, 175, 55, 0.18); }
     .ex-title { font-family: Georgia, serif; font-size: 1rem; font-weight: 700; color: var(--text-main); }
-    .ex-meta { font-size: 0.74rem; color: var(--gold-light); margin-top: 2px; }
+    .ex-meta { font-size: 0.74rem; color: var(--gold-light); margin-top: 2px; line-height: 1.35; }
     .est-1rm { font-size: 0.7rem; color: #c7b8a3; margin-top: 2px; }
     .pr-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; font-size: 0.65rem; font-weight: 700; background: rgba(246, 216, 114, 0.22); border: 1px solid var(--gold-light); color: var(--gold-light); }
     .ex-actions { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
@@ -457,6 +382,19 @@
     .set-input::placeholder { color: rgba(246, 216, 114, 0.42); font-style: italic; }
     .set-input:focus { outline: none; border-color: var(--gold-light); }
     .set-check { width: 24px; height: 24px; accent-color: #4caf50; margin: 0 auto; cursor: pointer; }
+
+    /* === DUAL-EXERCISE SUPERSET SET BLOCK === */
+    .ss-round {
+      display: grid; grid-template-columns: 34px 1fr 40px; gap: 8px; align-items: center;
+      padding: 8px 6px; border-radius: 10px; margin-bottom: 6px;
+      background: rgba(18, 9, 11, 0.42); border: 1px solid rgba(212, 175, 55, 0.16);
+      transition: background 0.15s;
+    }
+    .ss-round.completed { background: rgba(46, 125, 50, 0.28); border-color: rgba(102, 187, 106, 0.5); }
+    .ss-inputs { display: flex; flex-direction: column; gap: 6px; }
+    .ss-sublabel { font-size: 0.69rem; font-weight: 700; color: var(--gold-light); letter-spacing: 0.3px; margin-bottom: 2px; }
+    .ss-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
     .set-controls { display: flex; gap: 8px; margin-top: 10px; }
     .btn-set { flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px dashed var(--gold-dim); background: rgba(212, 175, 55, 0.08); color: var(--gold-light); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .btn-set.remove { color: #f0a1a1; border-color: rgba(240, 161, 161, 0.35); background: rgba(143, 29, 36, 0.16); }
@@ -760,7 +698,7 @@
       shoulder: ["Standing Overhead Press", "Dumbbell Shoulder Press", "Arnold Press", "Cable Lateral Raises", "Face Pulls", "Cable Upright Rows"],
       pull: ["Pull-Ups", "Bent-Over Barbell Row", "Pendlay Row", "Seated Cable Row", "Single-Arm Cable Rows", "One-Arm DB Row", "Straight-Arm Pulldown"],
       legs: ["Barbell Back Squat", "Front Squat", "Romanian Deadlift (RDL)", "Conventional Deadlift", "Bulgarian Split Squats", "Barbell Reverse Lunges", "Cable Pull-Throughs", "Barbell Hip Thrusts"],
-      arms: ["Barbell Curls / High Cable Curls", "Hammer Curls", "Tricep Pushdown (V-Bar)", "Triceps Pushdown (Rope)", "Overhead Triceps Ext (DB)", "Skullcrusher"],
+      arms: ["Barbell Curls", "High Cable Curls", "Hammer Curls", "Tricep Pushdown (V-Bar)", "Triceps Pushdown (Rope)", "Overhead Triceps Ext (DB)", "Skullcrusher"],
       core: ["Hanging Leg Raises", "Kneeling Cable Crunches", "Ab Wheel Rollout", "Pallof Press", "Cable Woodchoppers", "RKC Plank"]
     };
 
@@ -780,6 +718,7 @@
       return WEEKLY_BOSSES[idx];
     }
 
+    // === UNIFIED TRAINING PLANS (with built-in dual-input supersets: pair: [NameA, NameB]) ===
     const DEFAULT_PLAN = {
       Mon: { title: "Mars — Upper Push (Chest, Shoulders, Triceps)", finisher: "Boxing Bag HIIT: 6 rounds × 2 min / 1 min rest", exercises: [
         { name: "Barbell Bench Press", target: "6-8 reps • Mikolo Rack", sets: 4 },
@@ -796,7 +735,7 @@
         { name: "Seated Cable Row", target: "10-12 reps • Close-Grip Low Pulley", sets: 3 },
         { name: "Straight-Arm Pulldown", target: "12-15 reps • High Pulley", sets: 3 },
         { name: "Face Pulls", target: "15 reps • Rear Delts • Mid/High Pulley", sets: 4 },
-        { name: "Barbell Curls / High Cable Curls", target: "10-12 reps • Superset", sets: 3 },
+        { name: "Barbell Curls / High Cable Curls", pair: ["Barbell Curls", "High Cable Curls"], target: "10-12 reps each • Superset", sets: 3 },
         { name: "T70 Incline Walk", target: "20-25 min • 8-12% incline", sets: 1 }
       ]},
       Wed: { title: "Atlas — Lower Body & Core", finisher: "Yesoul Bike Flush: 15 min @ 75-85 RPM", exercises: [
@@ -819,8 +758,8 @@
         { name: "Neutral-Grip Chin-Ups / Pulldowns", target: "8-12 reps • Bar / Pulley", sets: 3 },
         { name: "Single-Arm Cable Rows", target: "10-12 reps/arm • Cable", sets: 3 },
         { name: "Incline Bench Cable Flyes", target: "12-15 reps • Dual Cables", sets: 3 },
-        { name: "Cable Upright Rows / Rear Delt Flyes", target: "12-15 reps • Superset", sets: 3 },
-        { name: "Overhead Tricep Ext. / Hammer Curls", target: "12-15 reps • Superset", sets: 3 },
+        { name: "Cable Upright Rows / Rear Delt Flyes", pair: ["Cable Upright Rows", "Rear Delt Flyes"], target: "12-15 reps each • Superset", sets: 3 },
+        { name: "Overhead Tricep Ext. / Hammer Curls", pair: ["Overhead Tricep Ext.", "Hammer Curls"], target: "12-15 reps each • Superset", sets: 3 },
         { name: "T70 Sprint Intervals", target: "30s sprint / 60s walk", sets: 10 }
       ]},
       Sat: { title: "Colosseum — Posterior Chain & Conditioning", finisher: "Gladiator Circuit: 90s Bag + 90s Bike + 60s Rest", exercises: [
@@ -829,7 +768,7 @@
         { name: "Barbell Reverse Lunges", target: "10 reps/leg • Barbell", sets: 3 },
         { name: "Barbell Shrugs", target: "10-12 reps • Heavy", sets: 4 },
         { name: "Cable Woodchoppers", target: "12 reps/side • Pulley", sets: 3 },
-        { name: "Bag + Yesoul Bike Circuit", target: "90s bag / 90s bike / 60s rest", sets: 4 }
+        { name: "Bag + Yesoul Bike Circuit", pair: ["Heavy Bag (90s)", "Yesoul Bike (90s)"], target: "90s bag / 90s bike / 60s rest", sets: 4 }
       ]},
       Sun: { title: "Full Rest & Recovery", finisher: "Optional 20-30 min easy outdoor walk (Streak Shield active)", exercises: [{ name: "Active Recovery / Easy Walk", target: "20-30 min recovery", sets: 1 }] }
     };
@@ -867,8 +806,8 @@
         Mon: { title: "Push — Unstoppable Force", finisher: "Explosive Push-Ups + Daily Grip Ritual", exercises: [{ name: "Barbell Bench Press", target: "5 reps • Heavy", sets: 5 }, { name: "Incline DB Press", target: "8–10 reps", sets: 4 }, { name: "Standing Overhead Press", target: "6–8 reps • Barbell", sets: 4 }, { name: "Weighted Dips", target: "Failure", sets: 4 }, { name: "Arnold Press", target: "10–12 reps", sets: 3 }, { name: "Triceps Pushdown (Rope)", target: "12–15 reps", sets: 3 }, { name: "Cable Lateral Raises", target: "12–15 reps", sets: 4 }, { name: "Explosive Push-Ups", target: "Max reps • Finisher", sets: 3 }]},
         Tue: { title: "Legs & Core — Earth-Shaking Stance", finisher: "Farmer's Walk + Daily Grip Ritual", exercises: [{ name: "Barbell Back Squat", target: "5 reps • Heavy", sets: 5 }, { name: "Romanian Deadlift (RDL)", target: "8–10 reps", sets: 4 }, { name: "Standing Calf Raise", target: "10 reps • Heavy", sets: 5 }, { name: "Walking Lunges", target: "10 reps/leg", sets: 3 }, { name: "Leg Press", target: "15–20 reps", sets: 4 }, { name: "Hanging Leg Raises", target: "Failure", sets: 4 }, { name: "Ab Wheel Rollout", target: "10–12 reps", sets: 4 }, { name: "Farmer's Walk", target: "50m • Finisher", sets: 3 }]},
         Wed: { title: "Pull — Forging the Back", finisher: "Farmer's Walk + Dead Hangs + Daily Grip Ritual", exercises: [{ name: "Pull-Ups", target: "Failure • Weighted", sets: 5 }, { name: "Bent-Over Barbell Row", target: "8–10 reps", sets: 4 }, { name: "T-Bar Row", target: "8–10 reps • Heavy", sets: 4 }, { name: "Seated Cable Row", target: "10–12 reps", sets: 3 }, { name: "Heavy Barbell Curls", target: "6–8 reps", sets: 4 }, { name: "Farmer's Walk", target: "50m • Finisher", sets: 3 }, { name: "Dead Hangs", target: "Max time • Grip Work", sets: 3 }]},
-        Thu: { title: "Power & Explosiveness — Triceratops Fist", finisher: "Daily Grip Ritual", exercises: [{ name: "Run (Easy Pace)", target: "20–30 min", sets: 1 }, { name: "Barbell Bench Press", target: "5 reps • Heavy", sets: 5 }, { name: "Wide Grip Lat Pulldown", target: "12 reps", sets: 4 }, { name: "Chest Flys", target: "10 reps", sets: 3 }, { name: "Face Pulls", target: "15 reps", sets: 4 }, { name: "Barbell Curls / Skullcrushers", target: "12 reps each • Superset", sets: 3 }, { name: "Box Jumps", target: "3 reps • Max height", sets: 5 }, { name: "Power Cleans", target: "3 reps • Explosive", sets: 5 }, { name: "Kettlebell Swings (Heavy)", target: "15 reps", sets: 4 }, { name: "Sled Push/Pull", target: "40m • High resistance", sets: 4 }, { name: "Medicine Ball Slams", target: "12 reps • Max force", sets: 3 }]},
-        Fri: { title: "Endurance & Calisthenics — Endless Battle", finisher: "Long-Distance Run + Daily Grip Ritual", exercises: [{ name: "Shadowboxing Warm-up", target: "15 min", sets: 1 }, { name: "Weighted Shadowboxing", target: "3 min • 2–5 lb DBs", sets: 1 }, { name: "AMRAP 20: Arena Circuit", target: "5 Muscle-ups / 20 Push-ups / 25 Squats / 10 Burpees", sets: 1 }, { name: "Bag Work: Controlled Chaos", target: "3 min work / 60s rest", sets: 5 }, { name: "Long-Distance Run", target: "5–10k steady", sets: 1 }]},
+        Thu: { title: "Power & Explosiveness — Triceratops Fist", finisher: "Daily Grip Ritual", exercises: [{ name: "Run (Easy Pace)", target: "20–30 min", sets: 1 }, { name: "Barbell Bench Press", target: "5 reps • Heavy", sets: 5 }, { name: "Wide Grip Lat Pulldown", target: "12 reps", sets: 4 }, { name: "Chest Flys", target: "10 reps", sets: 3 }, { name: "Face Pulls", target: "15 reps", sets: 4 }, { name: "Barbell Curls / Skullcrushers", pair: ["Barbell Curls", "Skullcrushers"], target: "12 reps each • Superset", sets: 3 }, { name: "Box Jumps", target: "3 reps • Max height", sets: 5 }, { name: "Power Cleans", target: "3 reps • Explosive", sets: 5 }, { name: "Kettlebell Swings (Heavy)", target: "15 reps", sets: 4 }, { name: "Sled Push/Pull", target: "40m • High resistance", sets: 4 }, { name: "Medicine Ball Slams", target: "12 reps • Max force", sets: 3 }]},
+        Fri: { title: "Endurance & Calisthenics — Endless Battle", finisher: "Long-Distance Run + Daily Grip Ritual", exercises: [{ name: "Shadowboxing Warm-up", target: "15 min", sets: 1 }, { name: "Weighted Shadowboxing", target: "3 min • 2–5 lb DBs", sets: 1 }, { name: "AMRAP 20: Arena Circuit", target: "5 Muscle-ups / 20 Push-ups / 25 Squats / 10 Burpees", sets: 1 }, { name: "Bag Work: Controlled Chaos", target: "3 min work / 60s rest • Min 1: Power (hard shots) • Min 2: Volume (fast combos) • Min 3: Defense (slips & footwork)", sets: 5 }, { name: "Long-Distance Run", target: "5–10k steady", sets: 1 }]},
         Sat: { title: "Active Recovery & Rest", finisher: "Mobility & light stretching", exercises: [{ name: "Active Recovery / Easy Walk", target: "20–30 min recovery", sets: 1 }]},
         Sun: { title: "Full Rest & Recovery", finisher: "Rest & refuel", exercises: [{ name: "Active Recovery / Easy Walk", target: "Rest day", sets: 1 }]}
       }},
@@ -876,9 +815,9 @@
         Mon: { title: "Upper Power — Titan Strength", finisher: "Daily Grip Ritual", exercises: [{ name: "Barbell Bench Press", target: "3–5 reps • Heavy", sets: 5 }, { name: "Pendlay Row", target: "5 reps • Explosive", sets: 5 }, { name: "Weighted Dips", target: "6–8 reps • Heavy", sets: 4 }, { name: "Dumbbell Shoulder Press", target: "6–8 reps • Seated", sets: 4 }, { name: "Close Grip Bench Press", target: "8 reps", sets: 3 }, { name: "Chin-Ups", target: "Failure", sets: 3 }]},
         Tue: { title: "Lower Power — Earthquake Stomp", finisher: "Daily Grip Ritual", exercises: [{ name: "Barbell Back Squat", target: "3–5 reps • Heavy", sets: 5 }, { name: "Conventional Deadlift", target: "5+ reps • AMRAP top set", sets: 1 }, { name: "Front Squat", target: "6–8 reps", sets: 4 }, { name: "Glute Ham Raise", target: "Failure", sets: 4 }, { name: "Standing Calf Raise", target: "10 reps • 2s pause", sets: 5 }]},
         Wed: { title: "Active Recovery & Mobility", finisher: "Deep hip/glute recovery", exercises: [{ name: "Low-Intensity Cardio", target: "30–40 min • Walk/jog/bike", sets: 1 }, { name: "Psoas & Hip Release", target: "15 min", sets: 1 }, { name: "Full Body Foam Roll", target: "15 min", sets: 1 }]},
-        Thu: { title: "Upper Hypertrophy — Back Forging", finisher: "Daily Grip Ritual", exercises: [{ name: "Pull-Ups", target: "8–10 reps • Weighted", sets: 5 }, { name: "Incline DB Press / Chest-Supported Rows", target: "10–12 reps each • Superset", sets: 4 }, { name: "Seated Cable Flys / Face Pulls", target: "12–15 reps each • Superset", sets: 3 }, { name: "Cable Lateral Raises", target: "12–15 reps • Drop set final", sets: 4 }, { name: "Single-Arm Preacher Curls", target: "10–12 reps", sets: 3 }, { name: "Overhead Triceps Ext (DB)", target: "10–12 reps", sets: 3 }]},
-        Fri: { title: "Lower Hypertrophy & Explosiveness", finisher: "Daily Grip Ritual", exercises: [{ name: "Pause Squats", target: "8 reps • 2s pause", sets: 4 }, { name: "Hack Squat or Leg Press", target: "15–20 reps", sets: 5 }, { name: "Leg Extensions / Lying Leg Curls", target: "15 reps each • Superset", sets: 4 }, { name: "Bulgarian Split Squats", target: "10–12 reps/leg", sets: 3 }, { name: "Broad Jumps", target: "5 reps • Max distance", sets: 4 }]},
-        Sat: { title: "Combat Conditioning — Final Battle", finisher: "Daily Grip Ritual", exercises: [{ name: "Assault Bike Sprints", target: "20s max / 40s easy", sets: 10 }, { name: "Battle Ropes", target: "45s on / 15s off", sets: 5 }, { name: "Sled Push / Farmer's Walk Medley", target: "20m push + 20m carry", sets: 4 }, { name: "Horse Stance Hold", target: "Max time • Willpower Finisher", sets: 3 }]},
+        Thu: { title: "Upper Hypertrophy — Back Forging", finisher: "Daily Grip Ritual", exercises: [{ name: "Pull-Ups", target: "8–10 reps • Weighted", sets: 5 }, { name: "Incline DB Press / Chest-Supported Rows", pair: ["Incline DB Press", "Chest-Supported Rows"], target: "10–12 reps each • Superset", sets: 4 }, { name: "Seated Cable Flys / Face Pulls", pair: ["Seated Cable Flys", "Face Pulls"], target: "12–15 reps each • Superset", sets: 3 }, { name: "Cable Lateral Raises", target: "12–15 reps • Drop set final", sets: 4 }, { name: "Single-Arm Preacher Curls", target: "10–12 reps", sets: 3 }, { name: "Overhead Triceps Ext (DB)", target: "10–12 reps", sets: 3 }]},
+        Fri: { title: "Lower Hypertrophy & Explosiveness", finisher: "Daily Grip Ritual", exercises: [{ name: "Pause Squats", target: "8 reps • 2s pause", sets: 4 }, { name: "Hack Squat or Leg Press", target: "15–20 reps", sets: 5 }, { name: "Leg Extensions / Lying Leg Curls", pair: ["Leg Extensions", "Lying Leg Curls"], target: "15 reps each • Superset", sets: 4 }, { name: "Bulgarian Split Squats", target: "10–12 reps/leg", sets: 3 }, { name: "Broad Jumps", target: "5 reps • Max distance", sets: 4 }]},
+        Sat: { title: "Combat Conditioning — Final Battle", finisher: "Daily Grip Ritual", exercises: [{ name: "Assault Bike Sprints", target: "20s max / 40s easy", sets: 10 }, { name: "Battle Ropes", target: "45s on / 15s off", sets: 5 }, { name: "Sled Push / Farmer's Walk Medley", pair: ["Sled Push (20m)", "Farmer's Walk (20m)"], target: "20m push + 20m carry • Medley", sets: 4 }, { name: "Horse Stance Hold", target: "Max time • Willpower Finisher", sets: 3 }]},
         Sun: { title: "Full Rest & Recovery", finisher: "Rest & refuel", exercises: [{ name: "Active Recovery / Easy Walk", target: "Rest day", sets: 1 }]}
       }}
     ];
@@ -892,8 +831,8 @@
       { id: "fin_yesoul_tabata", type: "finisher", name: "Yesoul Tabata Inferno", equip: "Yesoul Stationary Bike", time: "4 min", steps: ["8 rounds: 20s max sprint", "10s easy pedal recovery"], placeholder: "Resistance / Output" },
       { id: "full_triad_emom", type: "full", name: "The Colosseum Triad (EMOM 30)", equip: "Mikolo Rack + Barbell + Heavy Bag", time: "30 min", steps: ["Min 1: 5–8 Barbell Rows", "Min 2: 8–10 Back Squats (or RDLs)", "Min 3: 45s non-stop bag punches"], placeholder: "Weight / Rounds" },
       { id: "full_iron_lungs", type: "full", name: "Iron & Lungs (AMRAP 25)", equip: "Barbell + Dual Cables + T70 / Yesoul", time: "25 min", steps: ["10 Deadlifts (50–60% max)", "12 Cable Chest Flyes", "15 Hanging Leg Raises", "0.25mi T70 run OR 1 min bike sprint"], placeholder: "Total rounds + reps" },
-      { id: "full_5x5_classic", type: "full", name: "The 5×5 Arena Classic", equip: "Mikolo Rack + Bench + Heavy Bag", time: "35–45 min", steps: ["Back Squat: 5×5 heavy", "Flat Bench Press: 5×5 heavy", "Barbell Row or OHP: 5×5 heavy", "3 rounds × 2 min heavy bag"], placeholder: "Top 5×5 weights" },
-      { id: "full_fight_night", type: "full", name: "Gladiator Fight Night", equip: "Heavy Bag + Yesoul Bike + High Pulley", time: "30–35 min", steps: ["5 rounds (2 min rest):", "2 min Heavy Bag + 2 min Bike sprint", "10 Pull-Ups + 15 Straight-Arm Pushdowns"], placeholder: "Rounds / Notes" },
+      { id: "full_5x5_classic", type: "full", name: "The 5×5 Arena Classic", equip: "Mikolo Rack + Bench + Heavy Bag", time: "35–45 min", steps: ["Back Squat: 5×5 heavy", "Barbell Bench Press: 5×5 heavy", "Barbell Row or OHP: 5×5 heavy", "3 rounds × 2 min heavy bag"], placeholder: "Top 5×5 weights" },
+      { id: "full_fight_night", type: "full", name: "Gladiator Fight Night", equip: "Heavy Bag + Yesoul Bike + High Pulley", time: "30–35 min", steps: ["5 rounds (2 min rest):", "2 min Heavy Bag + 2 min Bike sprint", "10 Pull-Ups + 15 Straight-Arm Pulldowns"], placeholder: "Rounds / Notes" },
       { id: "full_centurion", type: "full", name: "The Centurion (500-Rep Chipper)", equip: "Mikolo Rack + Barbell + Dual Cables", time: "25–40 min", steps: ["100 Squats or Reverse Lunges", "100 Lat Pulldowns", "100 Cable Chest Press / Push-Ups", "100 Lateral Raises or Face Pulls", "100 Kneeling Cable Crunches"], placeholder: "Best time" }
     ];
 
@@ -1136,8 +1075,14 @@
           title: src.title, finisher: src.finisher,
           exercises: src.exercises.map((ex, i) => ({
             id: `${d}_${i}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-            name: ex.name, target: ex.target, supersetNext: false,
-            sets: Array.from({ length: ex.sets }, () => ({ weight: "", reps: "", done: false }))
+            name: ex.name,
+            pair: Array.isArray(ex.pair) ? ex.pair : null,
+            target: ex.target,
+            sets: Array.from({ length: ex.sets }, () => (
+              Array.isArray(ex.pair)
+                ? { w1: "", r1: "", w2: "", r2: "", done: false }
+                : { weight: "", reps: "", done: false }
+            ))
           }))
         };
       });
@@ -1339,7 +1284,9 @@
 
     function applyExerciseSwap(newName) {
       if (activeSwapIdx < 0) return;
-      state.days[currentTab].exercises[activeSwapIdx].name = newName;
+      const ex = state.days[currentTab].exercises[activeSwapIdx];
+      ex.name = newName;
+      ex.pair = null;
       saveState();
       document.getElementById("swapModal").classList.remove("open");
       renderDay();
@@ -1352,15 +1299,20 @@
     };
 
     function getLastSessionForDay(dayKey) { return state.history.find(h => h.day === dayKey) || null; }
+    function getSetVolume(s, isPair) {
+      if (!s || !s.done) return 0;
+      if (isPair) return (parseFloat(s.w1) || 0) * (parseFloat(s.r1) || 0) + (parseFloat(s.w2) || 0) * (parseFloat(s.r2) || 0);
+      return (parseFloat(s.weight) || 0) * (parseFloat(s.reps) || 0);
+    }
     function getDayVolume(dayKey) {
       let total = 0;
-      state.days[dayKey].exercises.forEach(ex => ex.sets.forEach(s => { if (s.done) total += (parseFloat(s.weight) || 0) * (parseFloat(s.reps) || 0); }));
+      state.days[dayKey].exercises.forEach(ex => ex.sets.forEach(s => { total += getSetVolume(s, Array.isArray(ex.pair)); }));
       return Math.round(total);
     }
     function getSnapshotVolume(snapshot) {
       if (!Array.isArray(snapshot)) return 0;
       let total = 0;
-      snapshot.forEach(ex => (ex.sets || []).forEach(s => { if (s.done) total += (parseFloat(s.weight) || 0) * (parseFloat(s.reps) || 0); }));
+      snapshot.forEach(ex => (ex.sets || []).forEach(s => { total += getSetVolume(s, Array.isArray(ex.pair)); }));
       return Math.round(total);
     }
 
@@ -1526,33 +1478,26 @@
       main.appendChild(br);
 
       dayData.exercises.forEach((ex, exIdx) => {
-        const isSupersetTop = !!ex.supersetNext && exIdx < dayData.exercises.length - 1;
-        const isSupersetBottom = exIdx > 0 && !!dayData.exercises[exIdx - 1].supersetNext;
+        const isPair = Array.isArray(ex.pair) && ex.pair.length === 2;
         const card = document.createElement("div");
-        card.className = "exercise-card" + (isSupersetTop ? " superset-top" : "") + (isSupersetBottom ? " superset-bottom" : "");
+        card.className = "exercise-card";
 
-        const bestPR = state.prs[ex.name];
-        let max1RM = 0; ex.sets.forEach(s => { const est = calc1RM(s.weight, s.reps); if (est > max1RM) max1RM = est; });
+        const bestPR = !isPair ? state.prs[ex.name] : null;
+        let max1RM = 0;
+        if (!isPair) ex.sets.forEach(s => { const est = calc1RM(s.weight, s.reps); if (est > max1RM) max1RM = est; });
+
         const header = document.createElement("div"); header.className = "ex-header";
-        const ssBadge = (isSupersetTop || isSupersetBottom) ? `<span class="superset-badge">Superset</span>` : "";
+        const ssBadge = isPair ? `<span class="superset-badge">Superset</span>` : "";
         header.innerHTML = `<div><div class="ex-title">${ssBadge}${ex.name}${bestPR ? `<span class="pr-tag">PR: ${bestPR} lb</span>` : ""}</div><div class="ex-meta">${ex.target}</div>${max1RM > 0 ? `<div class="est-1rm">Est. 1RM: ~${max1RM} lb</div>` : ""}</div>`;
 
         const hBtns = document.createElement("div"); hBtns.className = "ex-actions";
         const plateBtn = document.createElement("button"); plateBtn.className = "btn-small"; plateBtn.textContent = "⚖️"; plateBtn.title = "Plate Calculator";
-        plateBtn.onclick = () => { const w = ex.sets.find(s => s.weight)?.weight || bestPR || 135; openPlateCalc(w); };
+        plateBtn.onclick = () => { const w = ex.sets.find(s => s.weight || s.w1)?.weight || ex.sets.find(s => s.w1)?.w1 || bestPR || 135; openPlateCalc(w); };
         hBtns.appendChild(plateBtn);
 
         const swapBtn = document.createElement("button"); swapBtn.className = "btn-small"; swapBtn.textContent = "🔄"; swapBtn.title = "Swap Exercise";
         swapBtn.onclick = () => openSwapModal(exIdx);
         hBtns.appendChild(swapBtn);
-
-        if (exIdx < dayData.exercises.length - 1) {
-          const linkBtn = document.createElement("button");
-          linkBtn.className = "btn-small" + (ex.supersetNext ? " active-link" : "");
-          linkBtn.textContent = "🔗"; linkBtn.title = "Pair as Superset with next exercise";
-          linkBtn.onclick = () => { ex.supersetNext = !ex.supersetNext; saveState(); renderDay(); };
-          hBtns.appendChild(linkBtn);
-        }
 
         if (bestPR) { const pBtn = document.createElement("button"); pBtn.className = "btn-small"; pBtn.textContent = "⚔️"; pBtn.title = "Share PR Duel"; pBtn.onclick = () => sharePRLink(ex.name, bestPR); hBtns.appendChild(pBtn); }
         const delBtn = document.createElement("button"); delBtn.className = "btn-small"; delBtn.textContent = "×";
@@ -1563,41 +1508,109 @@
           ? lastSession.snapshot.find(g => g.name === ex.name)
           : null;
 
-        const headRow = document.createElement("div"); headRow.className = "set-header-row";
-        headRow.innerHTML = `<span>Set</span><span style="text-align:center">Weight / Info</span><span style="text-align:center">Reps / Time</span><span style="text-align:center">Done</span>`;
-        card.appendChild(headRow);
+        if (isPair) {
+          // === DUAL-EXERCISE SUPERSET LAYOUT (Weight & Reps for each + ONE shared checkmark) ===
+          ex.sets.forEach((set, setIdx) => {
+            const ghostSet = ghostEx && ghostEx.sets && ghostEx.sets[setIdx] ? ghostEx.sets[setIdx] : null;
+            const round = document.createElement("div");
+            round.className = "ss-round" + (set.done ? " completed" : "");
 
-        ex.sets.forEach((set, setIdx) => {
-          const row = document.createElement("div"); row.className = "set-row" + (set.done ? " completed" : "");
-          const num = document.createElement("span"); num.className = "set-num"; num.textContent = setIdx + 1;
-          const ghostSet = ghostEx && ghostEx.sets && ghostEx.sets[setIdx] ? ghostEx.sets[setIdx] : null;
-          const wInput = document.createElement("input"); wInput.className = "set-input"; wInput.placeholder = ghostSet && ghostSet.weight ? `${ghostSet.weight}` : "lbs"; wInput.value = set.weight; wInput.oninput = e => { set.weight = e.target.value; saveState(); };
-          const rInput = document.createElement("input"); rInput.className = "set-input"; rInput.placeholder = ghostSet && ghostSet.reps ? `${ghostSet.reps}` : "reps"; rInput.value = set.reps; rInput.oninput = e => { set.reps = e.target.value; saveState(); };
-          const check = document.createElement("input"); check.type = "checkbox"; check.className = "set-check"; check.checked = set.done;
-          check.onchange = e => {
-            set.done = e.target.checked; row.classList.toggle("completed", set.done);
-            if (set.done) {
-              updateStreak();
-              state.totalSetsLifetime = (state.totalSetsLifetime || 0) + 1;
-              const earned = addXPAndDenarii(5);
-              set.lastEarned = earned;
-              playCoinSound(); saveState();
-              if (!isSupersetTop) startRestTimer(restDefault);
-              checkPR(ex.name, set.weight);
-              checkDailyBounties(); checkDayCompletion(currentTab); renderDay();
-            } else {
-              state.totalSetsLifetime = Math.max(0, (state.totalSetsLifetime || 0) - 1);
-              deductXPAndDenarii(set.lastEarned || 5);
-              set.lastEarned = 0;
-              saveState(); renderTrophyRoom(); renderDay();
-            }
-          };
-          row.append(num, wInput, rInput, check); card.appendChild(row);
-        });
+            const num = document.createElement("span");
+            num.className = "set-num";
+            num.textContent = setIdx + 1;
+
+            const inputsWrap = document.createElement("div");
+            inputsWrap.className = "ss-inputs";
+
+            // Exercise A
+            const blkA = document.createElement("div");
+            const lblA = document.createElement("div"); lblA.className = "ss-sublabel"; lblA.textContent = ex.pair[0];
+            const rowA = document.createElement("div"); rowA.className = "ss-pair-row";
+            const w1 = document.createElement("input"); w1.className = "set-input"; w1.placeholder = ghostSet?.w1 ? `${ghostSet.w1}` : "lbs"; w1.value = set.w1 || ""; w1.oninput = e => { set.w1 = e.target.value; saveState(); };
+            const r1 = document.createElement("input"); r1.className = "set-input"; r1.placeholder = ghostSet?.r1 ? `${ghostSet.r1}` : "reps"; r1.value = set.r1 || ""; r1.oninput = e => { set.r1 = e.target.value; saveState(); };
+            rowA.append(w1, r1); blkA.append(lblA, rowA);
+
+            // Exercise B
+            const blkB = document.createElement("div");
+            const lblB = document.createElement("div"); lblB.className = "ss-sublabel"; lblB.textContent = ex.pair[1];
+            const rowB = document.createElement("div"); rowB.className = "ss-pair-row";
+            const w2 = document.createElement("input"); w2.className = "set-input"; w2.placeholder = ghostSet?.w2 ? `${ghostSet.w2}` : "lbs"; w2.value = set.w2 || ""; w2.oninput = e => { set.w2 = e.target.value; saveState(); };
+            const r2 = document.createElement("input"); r2.className = "set-input"; r2.placeholder = ghostSet?.r2 ? `${ghostSet.r2}` : "reps"; r2.value = set.r2 || ""; r2.oninput = e => { set.r2 = e.target.value; saveState(); };
+            rowB.append(w2, r2); blkB.append(lblB, rowB);
+
+            inputsWrap.append(blkA, blkB);
+
+            const check = document.createElement("input");
+            check.type = "checkbox"; check.className = "set-check"; check.checked = set.done;
+            check.onchange = e => {
+              set.done = e.target.checked;
+              round.classList.toggle("completed", set.done);
+              if (set.done) {
+                updateStreak();
+                state.totalSetsLifetime = (state.totalSetsLifetime || 0) + 1;
+                const earned = addXPAndDenarii(10); // Double set bonus for completing both movements
+                set.lastEarned = earned;
+                playCoinSound(); saveState();
+                startRestTimer(restDefault);
+                checkPR(ex.pair[0], set.w1);
+                checkPR(ex.pair[1], set.w2);
+                checkDailyBounties(); checkDayCompletion(currentTab); renderDay();
+              } else {
+                state.totalSetsLifetime = Math.max(0, (state.totalSetsLifetime || 0) - 1);
+                deductXPAndDenarii(set.lastEarned || 10);
+                set.lastEarned = 0;
+                saveState(); renderTrophyRoom(); renderDay();
+              }
+            };
+
+            round.append(num, inputsWrap, check);
+            card.appendChild(round);
+          });
+        } else {
+          // === STANDARD SINGLE-EXERCISE LAYOUT ===
+          const headRow = document.createElement("div"); headRow.className = "set-header-row";
+          headRow.innerHTML = `<span>Set</span><span style="text-align:center">Weight / Info</span><span style="text-align:center">Reps / Time</span><span style="text-align:center">Done</span>`;
+          card.appendChild(headRow);
+
+          ex.sets.forEach((set, setIdx) => {
+            const row = document.createElement("div"); row.className = "set-row" + (set.done ? " completed" : "");
+            const num = document.createElement("span"); num.className = "set-num"; num.textContent = setIdx + 1;
+            const ghostSet = ghostEx && ghostEx.sets && ghostEx.sets[setIdx] ? ghostEx.sets[setIdx] : null;
+            const wInput = document.createElement("input"); wInput.className = "set-input"; wInput.placeholder = ghostSet && ghostSet.weight ? `${ghostSet.weight}` : "lbs"; wInput.value = set.weight; wInput.oninput = e => { set.weight = e.target.value; saveState(); };
+            const rInput = document.createElement("input"); rInput.className = "set-input"; rInput.placeholder = ghostSet && ghostSet.reps ? `${ghostSet.reps}` : "reps"; rInput.value = set.reps; rInput.oninput = e => { set.reps = e.target.value; saveState(); };
+            const check = document.createElement("input"); check.type = "checkbox"; check.className = "set-check"; check.checked = set.done;
+            check.onchange = e => {
+              set.done = e.target.checked; row.classList.toggle("completed", set.done);
+              if (set.done) {
+                updateStreak();
+                state.totalSetsLifetime = (state.totalSetsLifetime || 0) + 1;
+                const earned = addXPAndDenarii(5);
+                set.lastEarned = earned;
+                playCoinSound(); saveState();
+                startRestTimer(restDefault);
+                checkPR(ex.name, set.weight);
+                checkDailyBounties(); checkDayCompletion(currentTab); renderDay();
+              } else {
+                state.totalSetsLifetime = Math.max(0, (state.totalSetsLifetime || 0) - 1);
+                deductXPAndDenarii(set.lastEarned || 5);
+                set.lastEarned = 0;
+                saveState(); renderTrophyRoom(); renderDay();
+              }
+            };
+            row.append(num, wInput, rInput, check); card.appendChild(row);
+          });
+        }
 
         const controls = document.createElement("div"); controls.className = "set-controls";
         const addSetBtn = document.createElement("button"); addSetBtn.className = "btn-set"; addSetBtn.textContent = "+ Add Set";
-        addSetBtn.onclick = () => { const last = ex.sets[ex.sets.length - 1]; ex.sets.push({ weight: last ? last.weight : "", reps: last ? last.reps : "", done: false }); saveState(); renderDay(); };
+        addSetBtn.onclick = () => {
+          const last = ex.sets[ex.sets.length - 1];
+          ex.sets.push(isPair
+            ? { w1: last?.w1 || "", r1: last?.r1 || "", w2: last?.w2 || "", r2: last?.r2 || "", done: false }
+            : { weight: last?.weight || "", reps: last?.reps || "", done: false }
+          );
+          saveState(); renderDay();
+        };
         const remSetBtn = document.createElement("button"); remSetBtn.className = "btn-set remove"; remSetBtn.textContent = "− Remove Set";
         remSetBtn.onclick = () => { if (ex.sets.length > 1) { ex.sets.pop(); saveState(); renderDay(); } };
         controls.append(addSetBtn, remSetBtn); card.appendChild(controls); main.appendChild(card);
@@ -1648,17 +1661,16 @@
       const planSec = document.createElement("div"); planSec.className = "deck-section";
       const plan = ROUTINES[planDeckIdx];
       const isActivePlan = state.activeRoutineId === plan.id;
-      planSec.innerHTML = `<div class="deck-header"><h3>📜 Training Plans</h3><div class="deck-controls"><button class="btn-small" id="planPrevBtn">◀</button><span>${planDeckIdx + 1} / ${ROUTINES.length}</span><button class="btn-small" id="planNextBtn">▶</button></div></div><div class="deck-stage" id="planDeckStage"><div class="deck-bg-card deck-bg-2"></div><div class="deck-bg-card deck-bg-1"></div><div class="deck-top-card ${isActivePlan ? "active-plan" : ""}"><span class="challenge-badge badge-plan">${isActivePlan ? "✓ ACTIVE PLAN" : "MON–SUN ROUTINE"}</span><div class="ex-title">${plan.name}</div><div class="ex-meta">${plan.focus}</div><p style="font-size:0.8rem;color:#e8dccb;margin:8px 0 10px;">${plan.desc}</p><button class="btn-primary" style="width:100%;" id="selectPlanBtn">${isActivePlan ? "✓ Currently Active" : "Activate This Plan for Week"}</button><div class="deck-swipe-note">Swipe left/right on card to browse plans</div></div></div>`;
+      planSec.innerHTML = `<div class="deck-header"><h3>📜 Training Plans</h3><div class="deck-controls"><button class="btn-small" id="planPrevBtn">◀</button><span>${planDeckIdx + 1} / ${ROUTINES.length}</span><button class="btn-small" id="planNextBtn">▶</button></div></div><div class="deck-stage" id="planDeckStage"><div class="deck-bg-card deck-bg-2"></div><div class="deck-bg-card deck-bg-1"></div><div class="deck-top-card ${isActivePlan ? "active-plan" : ""}"><span class="challenge-badge badge-plan">${isActivePlan ? "✓ ACTIVE PLAN" : "MON–SUN ROUTINE"}</span><div class="ex-title">${plan.name}</div><div class="ex-meta">${plan.focus}</div><p style="font-size:0.8rem;color:#e8dccb;margin:8px 0 10px;">${plan.desc}</p><button class="btn-primary" style="width:100%;" id="selectPlanBtn">${isActivePlan ? "✓ Currently Active (Tap to Reload)" : "Activate This Plan for Week"}</button><div class="deck-swipe-note">Swipe left/right on card to browse plans</div></div></div>`;
       main.appendChild(planSec);
       const nextPlan = () => { planDeckIdx = (planDeckIdx + 1) % ROUTINES.length; renderColosseum(); };
       const prevPlan = () => { planDeckIdx = (planDeckIdx - 1 + ROUTINES.length) % ROUTINES.length; renderColosseum(); };
       document.getElementById("planNextBtn").onclick = nextPlan; document.getElementById("planPrevBtn").onclick = prevPlan;
       bindDeckSwipe(document.getElementById("planDeckStage"), prevPlan, nextPlan);
       document.getElementById("selectPlanBtn").onclick = () => {
-        if (isActivePlan) return;
-        if (!confirm(`Switch your current week's Mon–Sun workouts to "${plan.name}"?`)) return;
+        if (!confirm(`Load "${plan.name}" into your Mon–Sun workouts? Your PRs, Denarii, Streak, gear & stickers stay saved.`)) return;
         state.activeRoutineId = plan.id; state.days = buildDaysFromPlan(plan.days); state.dayBonusAwarded = {};
-        saveState(); playFanfare(); triggerFX("📜 Plan Activated!", `${plan.name} loaded!`, ["📜", "⚔️", "🔥"]); renderColosseum();
+        saveState(); playFanfare(); triggerFX("📜 Plan Loaded!", `${plan.name} ready!`, ["📜", "⚔️", "🔥"]); renderColosseum();
       };
 
       const fullList = CHALLENGES.filter(c => c.type === "full");
@@ -1801,7 +1813,6 @@
       mount.appendChild(grid);
     }
 
-    // === HALL OF IRON (PRs ONLY) ===
     function renderStoneWallPRs() {
       const mount = document.getElementById("prMount");
       const rivalName = state.rival ? state.rival.name : null;
@@ -1821,11 +1832,9 @@
       mount.innerHTML = `<div class="stone-monument"><div class="stone-monument-title">Hall of Iron</div><div class="stone-monument-sub">${rivalName ? `Etched in Stone • Rival: ${rivalName}` : "Personal Records Etched in Stone"}</div><div class="stone-actions"><button class="stone-btn" onclick="exportRivalCode()">📤 Share Stats</button><button class="stone-btn" onclick="document.getElementById('rivalModal').classList.add('open')">👻 Import Rival</button></div>${inscriptionsHtml}</div>`;
     }
 
-    // === DEDICATED TROPHY ROOM (SWIPE LEFT FROM HALL OF IRON) ===
     function renderTrophyRoom() {
       const mount = document.getElementById("trophyMount");
       if (!mount) return;
-
       const trophies = [
         { icon: "🩸", name: "First Blood", desc: "Log your first PR", unlocked: Object.keys(state.prs).length > 0 },
         { icon: "🏋️", name: "10,000 lb Club", desc: "Lift 10k lbs in one day", unlocked: (state.maxSessionVolume || 0) >= 10000 },
@@ -1836,40 +1845,14 @@
         { icon: "👑", name: "Champion", desc: "Reach Gladiator rank", unlocked: state.xp >= 15500 },
         { icon: "🐉", name: "Dragon Slayer", desc: "Defeat all 10 weekly bosses", unlocked: (state.bossIndex || 0) >= WEEKLY_BOSSES.length - 1 && state.bossClearedWeek }
       ];
-
       const unlockedCount = trophies.filter(t => t.unlocked).length;
       const pct = Math.round((unlockedCount / trophies.length) * 100);
-
       let shelvesHtml = "";
       for (let i = 0; i < trophies.length; i += 2) {
         const pair = trophies.slice(i, i + 2);
-        shelvesHtml += `
-          <div class="trophy-shelf">
-            <div class="trophy-shelf-row">
-              ${pair.map(t => `
-                <div class="trophy-pedestal ${t.unlocked ? "unlocked" : ""}">
-                  <div class="trophy-emblem">${t.icon}</div>
-                  <div class="trophy-plaque">
-                    <div class="trophy-name">${t.name}</div>
-                    <div class="trophy-desc">${t.unlocked ? "★ EARNED" : t.desc}</div>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-          </div>`;
+        shelvesHtml += `<div class="trophy-shelf"><div class="trophy-shelf-row">${pair.map(t => `<div class="trophy-pedestal ${t.unlocked ? "unlocked" : ""}"><div class="trophy-emblem">${t.icon}</div><div class="trophy-plaque"><div class="trophy-name">${t.name}</div><div class="trophy-desc">${t.unlocked ? "★ EARNED" : t.desc}</div></div></div>`).join("")}</div></div>`;
       }
-
-      mount.innerHTML = `
-        <div class="trophy-vault-frame">
-          <div class="trophy-room-header">
-            <div class="trophy-room-title">🏆 Trophy Room</div>
-            <div class="trophy-room-sub">Spoils of the Arena • ${unlockedCount} / ${trophies.length} Earned</div>
-            <div class="trophy-progress-bar">
-              <div class="trophy-progress-fill" style="width:${pct}%"></div>
-            </div>
-          </div>
-          ${shelvesHtml}
-        </div>`;
+      mount.innerHTML = `<div class="trophy-vault-frame"><div class="trophy-room-header"><div class="trophy-room-title">🏆 Trophy Room</div><div class="trophy-room-sub">Spoils of the Arena • ${unlockedCount} / ${trophies.length} Earned</div><div class="trophy-progress-bar"><div class="trophy-progress-fill" style="width:${pct}%"></div></div></div>${shelvesHtml}</div>`;
     }
 
     async function shareCanvasAsImage(canvas, filename, title) {
@@ -1953,7 +1936,7 @@
 
       const dayKey = DAYS.includes(currentTab) ? currentTab : DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
       let volume = 0, setsDone = 0;
-      state.days[dayKey].exercises.forEach(ex => ex.sets.forEach(s => { if (s.done) { setsDone++; volume += (parseFloat(s.weight) || 0) * (parseFloat(s.reps) || 0); } }));
+      state.days[dayKey].exercises.forEach(ex => ex.sets.forEach(s => { if (s.done) { setsDone++; volume += getSetVolume(s, Array.isArray(ex.pair)); } }));
 
       ctx.fillStyle = "rgba(18, 9, 11, 0.72)"; ctx.fillRect(60, 440, W - 120, 185);
       ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 2; ctx.strokeRect(60, 440, W - 120, 185);
@@ -1994,7 +1977,7 @@
       const target = document.getElementById("newExTarget").value.trim() || "Custom";
       const setCount = Math.max(1, Math.min(10, parseInt(document.getElementById("newExSets").value, 10) || 3));
       if (!name) return;
-      state.days[currentTab].exercises.push({ id: `${currentTab}_custom_${Date.now()}`, name, target, supersetNext: false, sets: Array.from({ length: setCount }, () => ({ weight: "", reps: "", done: false })) });
+      state.days[currentTab].exercises.push({ id: `${currentTab}_custom_${Date.now()}`, name, pair: null, target, sets: Array.from({ length: setCount }, () => ({ weight: "", reps: "", done: false })) });
       saveState(); document.getElementById("addModal").classList.remove("open"); renderDay();
     };
     document.getElementById("resetWeekBtn").onclick = () => {
