@@ -725,8 +725,8 @@
     const COLOSSEUM_KEY = "Colosseum";
 
     const MAJOR_LIFTS = [
-      "Flat Barbell Bench Press", "Incline Barbell Bench Press", "Barbell Back Squats",
-      "Conventional Deadlifts", "Romanian Deadlifts (RDLs)", "Bent-Over Barbell Rows",
+      "Barbell Bench Press", "Incline Barbell Bench Press", "Barbell Back Squat",
+      "Conventional Deadlift", "Romanian Deadlift (RDL)", "Bent-Over Barbell Row",
       "Standing Overhead Press", "Rack Pulls (Below Knees)"
     ];
 
@@ -756,12 +756,12 @@
     ];
 
     const SWAP_BANK = {
-      push: ["Flat Barbell Bench Press", "Incline Barbell Bench Press", "Incline DB Press", "Mid-Pulley Cable Chest Flyes", "Dips (Weighted if needed)", "Push-Ups (Weighted)"],
-      shoulder: ["Standing Overhead Press", "Seated Dumbbell OHP", "Arnold Press", "Cable Lateral Raises", "Face Pulls (Rear Delts)", "Cable Upright Rows"],
-      pull: ["Pull-Ups / Wide Lat Pulldowns", "Bent-Over Barbell Rows", "Seated Close-Grip Cable Rows", "Single-Arm Cable Rows", "One-Arm DB Row", "Straight-Arm Cable Pushdowns"],
-      legs: ["Barbell Back Squats", "Front Squat", "Romanian Deadlifts (RDLs)", "Conventional Deadlifts", "Bulgarian Split Squats", "Barbell Reverse Lunges", "Cable Pull-Throughs", "Barbell Hip Thrusts"],
-      arms: ["Barbell Curls / High Cable Curls", "Hammer Curls", "V-Bar Cable Tricep Pushdowns", "Overhead Rope Extension", "Skullcrusher"],
-      core: ["Hanging Leg Raises", "Kneeling Cable Crunches", "Ab Wheel Rollouts", "Pallof Presses", "Cable Woodchoppers", "RKC Plank"]
+      push: ["Barbell Bench Press", "Incline Barbell Bench Press", "Incline DB Press", "Mid-Pulley Cable Chest Flyes", "Weighted Dips", "Push-Ups (Weighted)"],
+      shoulder: ["Standing Overhead Press", "Dumbbell Shoulder Press", "Arnold Press", "Cable Lateral Raises", "Face Pulls", "Cable Upright Rows"],
+      pull: ["Pull-Ups", "Bent-Over Barbell Row", "Pendlay Row", "Seated Cable Row", "Single-Arm Cable Rows", "One-Arm DB Row", "Straight-Arm Pulldown"],
+      legs: ["Barbell Back Squat", "Front Squat", "Romanian Deadlift (RDL)", "Conventional Deadlift", "Bulgarian Split Squats", "Barbell Reverse Lunges", "Cable Pull-Throughs", "Barbell Hip Thrusts"],
+      arms: ["Barbell Curls / High Cable Curls", "Hammer Curls", "Tricep Pushdown (V-Bar)", "Triceps Pushdown (Rope)", "Overhead Triceps Ext (DB)", "Skullcrusher"],
+      core: ["Hanging Leg Raises", "Kneeling Cable Crunches", "Ab Wheel Rollout", "Pallof Press", "Cable Woodchoppers", "RKC Plank"]
     };
 
     function getSwapSuggestions(name) {
@@ -782,26 +782,26 @@
 
     const DEFAULT_PLAN = {
       Mon: { title: "Mars — Upper Push (Chest, Shoulders, Triceps)", finisher: "Boxing Bag HIIT: 6 rounds × 2 min / 1 min rest", exercises: [
-        { name: "Flat Barbell Bench Press", target: "6-8 reps • Mikolo Rack", sets: 4 },
+        { name: "Barbell Bench Press", target: "6-8 reps • Mikolo Rack", sets: 4 },
         { name: "Incline Barbell Bench Press", target: "8-10 reps • Bench + Rack", sets: 3 },
         { name: "Standing Overhead Press", target: "8-10 reps • Barbell", sets: 3 },
         { name: "Mid-Pulley Cable Chest Flyes", target: "12-15 reps • Dual Cables", sets: 3 },
         { name: "Cable Lateral Raises", target: "12-15 reps • Cables", sets: 4 },
-        { name: "V-Bar Cable Tricep Pushdowns", target: "12-15 reps • High Pulley", sets: 3 },
+        { name: "Tricep Pushdown (V-Bar)", target: "12-15 reps • High Pulley", sets: 3 },
         { name: "Heavy Bag HIIT Rounds", target: "2 min work / 1 min rest", sets: 6 }
       ]},
       Tue: { title: "Hercules — Gladiator Back & Biceps", finisher: "T70 Treadmill Incline Walk: 20-25 min @ 3.0-3.5 mph (8-12% incline)", exercises: [
-        { name: "Pull-Ups / Wide Lat Pulldowns", target: "6-10 reps • Bar / High Pulley", sets: 4 },
-        { name: "Bent-Over Barbell Rows", target: "8-10 reps • Barbell", sets: 4 },
-        { name: "Seated Close-Grip Cable Rows", target: "10-12 reps • Low Pulley", sets: 3 },
-        { name: "Straight-Arm Cable Pushdowns", target: "12-15 reps • High Pulley", sets: 3 },
-        { name: "Face Pulls (Rear Delts)", target: "15 reps • Mid/High Pulley", sets: 4 },
+        { name: "Pull-Ups", target: "6-10 reps • Bar / Wide Lat Pulldown", sets: 4 },
+        { name: "Bent-Over Barbell Row", target: "8-10 reps • Barbell", sets: 4 },
+        { name: "Seated Cable Row", target: "10-12 reps • Close-Grip Low Pulley", sets: 3 },
+        { name: "Straight-Arm Pulldown", target: "12-15 reps • High Pulley", sets: 3 },
+        { name: "Face Pulls", target: "15 reps • Rear Delts • Mid/High Pulley", sets: 4 },
         { name: "Barbell Curls / High Cable Curls", target: "10-12 reps • Superset", sets: 3 },
         { name: "T70 Incline Walk", target: "20-25 min • 8-12% incline", sets: 1 }
       ]},
       Wed: { title: "Atlas — Lower Body & Core", finisher: "Yesoul Bike Flush: 15 min @ 75-85 RPM", exercises: [
-        { name: "Barbell Back Squats", target: "6-8 reps • Mikolo Rack", sets: 4 },
-        { name: "Romanian Deadlifts (RDLs)", target: "8-10 reps • Barbell", sets: 3 },
+        { name: "Barbell Back Squat", target: "6-8 reps • Mikolo Rack", sets: 4 },
+        { name: "Romanian Deadlift (RDL)", target: "8-10 reps • Barbell", sets: 3 },
         { name: "Bulgarian Split Squats", target: "10 reps/leg • Bench", sets: 3 },
         { name: "Cable Pull-Throughs", target: "12-15 reps • Low Pulley", sets: 3 },
         { name: "Hanging Leg Raises", target: "12-15 reps • Pull-Up Bar", sets: 3 },
@@ -810,7 +810,7 @@
       ]},
       Thu: { title: "Mercury — Active Recovery & Conditioning", finisher: "Mobility, Dead Hangs & Light Bag Work", exercises: [
         { name: "Dead Hangs", target: "30-45 sec • Pull-Up Bar", sets: 3 },
-        { name: "Pallof Presses", target: "12 reps/side • Mid Pulley", sets: 3 },
+        { name: "Pallof Press", target: "12 reps/side • Mid Pulley", sets: 3 },
         { name: "Yesoul Bike Intervals", target: "30s sprint / 60s easy", sets: 10 },
         { name: "Heavy Bag Technical Rounds", target: "3 min rounds", sets: 4 }
       ]},
@@ -824,44 +824,62 @@
         { name: "T70 Sprint Intervals", target: "30s sprint / 60s walk", sets: 10 }
       ]},
       Sat: { title: "Colosseum — Posterior Chain & Conditioning", finisher: "Gladiator Circuit: 90s Bag + 90s Bike + 60s Rest", exercises: [
-        { name: "Conventional Deadlifts", target: "5-6 reps • Heavy Barbell", sets: 3 },
+        { name: "Conventional Deadlift", target: "5-6 reps • Heavy Barbell", sets: 3 },
         { name: "Barbell Hip Thrusts", target: "10-12 reps • Bench", sets: 3 },
         { name: "Barbell Reverse Lunges", target: "10 reps/leg • Barbell", sets: 3 },
         { name: "Barbell Shrugs", target: "10-12 reps • Heavy", sets: 4 },
         { name: "Cable Woodchoppers", target: "12 reps/side • Pulley", sets: 3 },
         { name: "Bag + Yesoul Bike Circuit", target: "90s bag / 90s bike / 60s rest", sets: 4 }
       ]},
-      Sun: { title: "Full Rest & Recovery", finisher: "Optional 20-30 min easy outdoor walk (Streak Shield active)", exercises: [{ name: "Optional Easy Walk", target: "20-30 min recovery", sets: 1 }] }
+      Sun: { title: "Full Rest & Recovery", finisher: "Optional 20-30 min easy outdoor walk (Streak Shield active)", exercises: [{ name: "Active Recovery / Easy Walk", target: "20-30 min recovery", sets: 1 }] }
     };
 
     const ROUTINES = [
       { id: "gladiator_cut", name: "Gladiator Cut (Default)", focus: "Balanced Cut • Push / Pull / Legs / Conditioning", desc: "Your signature 6-day strength, hypertrophy, heavy bag, bike & treadmill split.", days: DEFAULT_PLAN },
       { id: "spartan_p1", name: "Spartan Phase 1: Foundation (Wks 1–4)", focus: "Upper/Lower Power + Push/Pull/Legs Hypertrophy", desc: "Project Spartan Weeks 1–4: establish baseline strength (3–6 reps) and build volume (8–15 reps) with MetCon A / Agility A.", days: {
-        Mon: { title: "Day 1: Upper Power / Strength", finisher: "Controlled eccentric, explosive concentric", exercises: [{ name: "Barbell Bench Press", target: "4–6 reps • Start ~80% 1RM", sets: 3 }, { name: "Bent Over Barbell Row", target: "4–6 reps • Match Bench Grip Width", sets: 3 }, { name: "Weighted Dips (or Dip Machine)", target: "6–8 reps • RPE 8", sets: 2 }, { name: "Barbell Curl", target: "6–8 reps • RPE 8", sets: 2 }, { name: "Skullcrusher", target: "6–8 reps • RPE 8", sets: 2 }]},
-        Tue: { title: "Day 2: Lower Power / Strength", finisher: "Core & heavy calves", exercises: [{ name: "Barbell Back Squat", target: "4–6 reps • Start ~80% 1RM", sets: 3 }, { name: "Romanian Deadlift", target: "6–8 reps • Controlled", sets: 3 }, { name: "Leg Press", target: "8–10 reps • Heavy", sets: 3 }, { name: "Standing Calf Raise", target: "8–12 reps • Heavy", sets: 3 }, { name: "Plank", target: "60 sec hold", sets: 3 }, { name: "Hanging Leg Raise", target: "10–15 reps • RPE 8–9", sets: 3 }]},
+        Mon: { title: "Day 1: Upper Power / Strength", finisher: "Controlled eccentric, explosive concentric", exercises: [{ name: "Barbell Bench Press", target: "4–6 reps • Start ~80% 1RM", sets: 3 }, { name: "Bent-Over Barbell Row", target: "4–6 reps • Match Bench Grip Width", sets: 3 }, { name: "Weighted Dips", target: "6–8 reps • RPE 8", sets: 2 }, { name: "Barbell Curl", target: "6–8 reps • RPE 8", sets: 2 }, { name: "Skullcrusher", target: "6–8 reps • RPE 8", sets: 2 }]},
+        Tue: { title: "Day 2: Lower Power / Strength", finisher: "Core & heavy calves", exercises: [{ name: "Barbell Back Squat", target: "4–6 reps • Start ~80% 1RM", sets: 3 }, { name: "Romanian Deadlift (RDL)", target: "6–8 reps • Controlled", sets: 3 }, { name: "Leg Press", target: "8–10 reps • Heavy", sets: 3 }, { name: "Standing Calf Raise", target: "8–12 reps • Heavy", sets: 3 }, { name: "Plank", target: "60 sec hold", sets: 3 }, { name: "Hanging Leg Raises", target: "10–15 reps • RPE 8–9", sets: 3 }]},
         Wed: { title: "Day 3: Active Recovery / Rest", finisher: "Light mobility or walking", exercises: [{ name: "Active Recovery / Easy Walk", target: "20–30 min recovery", sets: 1 }]},
-        Thu: { title: "Day 4: Push Hypertrophy", finisher: "Increase reps weekly, then add small weight", exercises: [{ name: "Incline DB Press", target: "8–12 reps • RPE 8–9", sets: 4 }, { name: "Standing DB Shoulder Press", target: "8–12 reps • RPE 8–9", sets: 3 }, { name: "Flat DB Flyes", target: "12–15 reps • RPE 9", sets: 3 }, { name: "Lateral Raises", target: "15–20 reps • RPE 9", sets: 4 }, { name: "Triceps Pushdown (Rope)", target: "12–15 reps • RPE 9", sets: 4 }]},
-        Fri: { title: "Day 5: Pull Hypertrophy", finisher: "Increase reps weekly, then add small weight", exercises: [{ name: "Pull-ups (Weighted if needed)", target: "6–10 reps • RPE 8–9", sets: 4 }, { name: "Seated Cable Row (Wide Grip)", target: "10–15 reps • RPE 8–9", sets: 3 }, { name: "One-Arm DB Row", target: "10–12 reps/arm • RPE 8–9", sets: 3 }, { name: "Face Pulls", target: "12–15 reps • RPE 9", sets: 3 }, { name: "Seated DB Hammer Curls", target: "10–12 reps • RPE 9", sets: 3 }]},
-        Sat: { title: "Day 6: Legs Hypertrophy & Functional", finisher: "Rotate Weekly: MetCon Circuit A or Agility A", exercises: [{ name: "Front Squat", target: "8–12 reps • RPE 8", sets: 4 }, { name: "Barbell Lunges", target: "8–12 reps/leg • RPE 8", sets: 3 }, { name: "Leg Extensions", target: "12–15 reps • RPE 9", sets: 3 }, { name: "Lying Leg Curls", target: "12–15 reps • RPE 9", sets: 3 }, { name: "Calf Raise", target: "15–20 reps • RPE 9", sets: 3 }]},
-        Sun: { title: "Day 7: Active Recovery / Rest", finisher: "Stretch & recover (Streak Shield active)", exercises: [{ name: "Optional Easy Walk", target: "20–30 min recovery", sets: 1 }]}
+        Thu: { title: "Day 4: Push Hypertrophy", finisher: "Increase reps weekly, then add small weight", exercises: [{ name: "Incline DB Press", target: "8–12 reps • RPE 8–9", sets: 4 }, { name: "Dumbbell Shoulder Press", target: "8–12 reps • Standing • RPE 8–9", sets: 3 }, { name: "Flat DB Flyes", target: "12–15 reps • RPE 9", sets: 3 }, { name: "Cable Lateral Raises", target: "15–20 reps • RPE 9", sets: 4 }, { name: "Triceps Pushdown (Rope)", target: "12–15 reps • RPE 9", sets: 4 }]},
+        Fri: { title: "Day 5: Pull Hypertrophy", finisher: "Increase reps weekly, then add small weight", exercises: [{ name: "Pull-Ups", target: "6–10 reps • Weighted if needed • RPE 8–9", sets: 4 }, { name: "Seated Cable Row", target: "10–15 reps • Wide Grip • RPE 8–9", sets: 3 }, { name: "One-Arm DB Row", target: "10–12 reps/arm • RPE 8–9", sets: 3 }, { name: "Face Pulls", target: "12–15 reps • RPE 9", sets: 3 }, { name: "Seated DB Hammer Curls", target: "10–12 reps • RPE 9", sets: 3 }]},
+        Sat: { title: "Day 6: Legs Hypertrophy & Functional", finisher: "Rotate Weekly: MetCon Circuit A or Agility A", exercises: [{ name: "Front Squat", target: "8–12 reps • RPE 8", sets: 4 }, { name: "Barbell Lunges", target: "8–12 reps/leg • RPE 8", sets: 3 }, { name: "Leg Extensions", target: "12–15 reps • RPE 9", sets: 3 }, { name: "Lying Leg Curls", target: "12–15 reps • RPE 9", sets: 3 }, { name: "Standing Calf Raise", target: "15–20 reps • RPE 9", sets: 3 }]},
+        Sun: { title: "Day 7: Active Recovery / Rest", finisher: "Stretch & recover (Streak Shield active)", exercises: [{ name: "Active Recovery / Easy Walk", target: "20–30 min recovery", sets: 1 }]}
       }},
       { id: "spartan_p2", name: "Spartan Phase 2: Intensification (Wks 5–8)", focus: "Higher Intensity (~85%+) • Higher Volume", desc: "Project Spartan Weeks 5–8: push loads on main lifts and higher RPE on accessories.", days: {
-        Mon: { title: "Day 1: Upper Power / Strength", finisher: "Use rest-pause on last set", exercises: [{ name: "Barbell Bench Press", target: "3–5 reps • ~85%+", sets: 4 }, { name: "Pendlay Row", target: "5–8 reps • Explosive", sets: 4 }, { name: "Overhead Press (Barbell)", target: "6–10 reps • RPE 8–9", sets: 3 }, { name: "Close Grip Bench Press", target: "6–10 reps • RPE 8–9", sets: 3 }, { name: "Preacher Curl", target: "8–12 reps • RPE 9", sets: 3 }]},
-        Tue: { title: "Day 2: Lower Power / Strength", finisher: "Core anti-rotation & heavy calves", exercises: [{ name: "Barbell Back Squat", target: "3–5 reps • ~85%+", sets: 4 }, { name: "Conventional Deadlift (Top Set + Back-off)", target: "1×3–5 + 2×5", sets: 3 }, { name: "Glute Ham Raise", target: "10–15 reps • RPE 8–9", sets: 3 }, { name: "Seated Calf Raise", target: "10–15 reps • Heavy", sets: 3 }, { name: "Ab Wheel Rollout", target: "8–12 reps • RPE 9", sets: 3 }, { name: "Pallof Press", target: "10–12 reps/side", sets: 3 }]},
+        Mon: { title: "Day 1: Upper Power / Strength", finisher: "Use rest-pause on last set", exercises: [{ name: "Barbell Bench Press", target: "3–5 reps • ~85%+", sets: 4 }, { name: "Pendlay Row", target: "5–8 reps • Explosive", sets: 4 }, { name: "Standing Overhead Press", target: "6–10 reps • Barbell • RPE 8–9", sets: 3 }, { name: "Close Grip Bench Press", target: "6–10 reps • RPE 8–9", sets: 3 }, { name: "Preacher Curl", target: "8–12 reps • RPE 9", sets: 3 }]},
+        Tue: { title: "Day 2: Lower Power / Strength", finisher: "Core anti-rotation & heavy calves", exercises: [{ name: "Barbell Back Squat", target: "3–5 reps • ~85%+", sets: 4 }, { name: "Conventional Deadlift", target: "1×3–5 (Top Set RPE 9) + 2×5 Back-off", sets: 3 }, { name: "Glute Ham Raise", target: "10–15 reps • RPE 8–9", sets: 3 }, { name: "Seated Calf Raise", target: "10–15 reps • Heavy", sets: 3 }, { name: "Ab Wheel Rollout", target: "8–12 reps • RPE 9", sets: 3 }, { name: "Pallof Press", target: "10–12 reps/side", sets: 3 }]},
         Wed: { title: "Day 3: Active Recovery / Rest", finisher: "Light mobility or walking", exercises: [{ name: "Active Recovery / Easy Walk", target: "20–30 min recovery", sets: 1 }]},
-        Thu: { title: "Day 4: Push Hypertrophy", finisher: "Increase volume or shorten rest", exercises: [{ name: "Incline Barbell Press", target: "8–10 reps • RPE 9", sets: 4 }, { name: "Overhead Press (DB)", target: "6–10 reps • RPE 8–9", sets: 3 }, { name: "Dips (Weighted if needed)", target: "8–12 reps • RPE 9", sets: 3 }, { name: "Cable Crossover", target: "12–15 reps • RPE 9–10", sets: 3 }, { name: "Overhead Triceps Ext (DB)", target: "10–15 reps • RPE 9", sets: 3 }]},
-        Fri: { title: "Day 5: Pull Hypertrophy", finisher: "Higher RPE & tight form", exercises: [{ name: "Weighted Pull-ups", target: "5–8 reps • RPE 9", sets: 4 }, { name: "T-Bar Row", target: "8–12 reps • RPE 9", sets: 4 }, { name: "Lat Pulldown (Close Grip)", target: "10–15 reps • RPE 9", sets: 3 }, { name: "DB Pullover", target: "12–15 reps • RPE 9", sets: 3 }, { name: "Incline DB Curl", target: "10–15 reps • RPE 9", sets: 3 }]},
+        Thu: { title: "Day 4: Push Hypertrophy", finisher: "Increase volume or shorten rest", exercises: [{ name: "Incline Barbell Bench Press", target: "8–10 reps • RPE 9", sets: 4 }, { name: "Dumbbell Shoulder Press", target: "6–10 reps • RPE 8–9", sets: 3 }, { name: "Weighted Dips", target: "8–12 reps • Weighted if needed • RPE 9", sets: 3 }, { name: "Cable Crossover", target: "12–15 reps • RPE 9–10", sets: 3 }, { name: "Overhead Triceps Ext (DB)", target: "10–15 reps • RPE 9", sets: 3 }]},
+        Fri: { title: "Day 5: Pull Hypertrophy", finisher: "Higher RPE & tight form", exercises: [{ name: "Pull-Ups", target: "5–8 reps • Weighted • RPE 9", sets: 4 }, { name: "T-Bar Row", target: "8–12 reps • RPE 9", sets: 4 }, { name: "Lat Pulldown (Close Grip)", target: "10–15 reps • RPE 9", sets: 3 }, { name: "DB Pullover", target: "12–15 reps • RPE 9", sets: 3 }, { name: "Incline DB Curl", target: "10–15 reps • RPE 9", sets: 3 }]},
         Sat: { title: "Day 6: Legs Hypertrophy & Functional", finisher: "Rotate Weekly: MetCon Circuit B or Power B", exercises: [{ name: "Weighted Squat", target: "10–15 reps • RPE 9", sets: 4 }, { name: "Goblet Bulgarian Split Squat", target: "10–12 reps/leg", sets: 3 }, { name: "Leg Press (Higher Rep)", target: "15–20 reps", sets: 3 }, { name: "Seated Leg Curls", target: "15–20 reps", sets: 3 }, { name: "Standing Calf Raise", target: "20–25 reps", sets: 3 }]},
-        Sun: { title: "Day 7: Active Recovery / Rest", finisher: "Stretch & recover", exercises: [{ name: "Optional Easy Walk", target: "20–30 min recovery", sets: 1 }]}
+        Sun: { title: "Day 7: Active Recovery / Rest", finisher: "Stretch & recover", exercises: [{ name: "Active Recovery / Easy Walk", target: "20–30 min recovery", sets: 1 }]}
       }},
       { id: "spartan_p3", name: "Spartan Phase 3: Peak (Wks 9–12)", focus: "Peak Strength (~90%+) • Drop Sets & AMRAP", desc: "Project Spartan Weeks 9–12: peak force production on main lifts and max metabolic stress.", days: {
-        Mon: { title: "Day 1: Upper Power / Strength", finisher: "Drop sets / rest-pause on accessories", exercises: [{ name: "Barbell Bench Press", target: "2–4 reps • Peak ~90%+", sets: 3 }, { name: "Barbell Row (Peak Power)", target: "4–6 reps • Explosive", sets: 3 }, { name: "Weighted Dips", target: "6–10 reps • RPE 9", sets: 3 }, { name: "Spider Curl", target: "10–15 reps • RPE 10", sets: 3 }]},
-        Tue: { title: "Day 2: Lower Power / Strength", finisher: "Max-tension core work", exercises: [{ name: "Barbell Back Squat", target: "2–4 reps • Peak ~90%+", sets: 3 }, { name: "Sumo or Deficit Deadlift", target: "1×2–4 + 2×4", sets: 3 }, { name: "Single-Leg Press", target: "10–12 reps/leg", sets: 3 }, { name: "Standing Calf Raise", target: "15–20 reps", sets: 4 }, { name: "Weighted Hanging Leg Raise", target: "AMRAP • RPE 10", sets: 3 }, { name: "RKC Plank", target: "15–30 sec", sets: 3 }]},
+        Mon: { title: "Day 1: Upper Power / Strength", finisher: "Drop sets / rest-pause on accessories", exercises: [{ name: "Barbell Bench Press", target: "2–4 reps • Peak ~90%+", sets: 3 }, { name: "Bent-Over Barbell Row", target: "4–6 reps • Peak Power Explosive", sets: 3 }, { name: "Weighted Dips", target: "6–10 reps • RPE 9", sets: 3 }, { name: "Spider Curl", target: "10–15 reps • RPE 10", sets: 3 }]},
+        Tue: { title: "Day 2: Lower Power / Strength", finisher: "Max-tension core work", exercises: [{ name: "Barbell Back Squat", target: "2–4 reps • Peak ~90%+", sets: 3 }, { name: "Sumo or Deficit Deadlift", target: "1×2–4 + 2×4", sets: 3 }, { name: "Single-Leg Press", target: "10–12 reps/leg", sets: 3 }, { name: "Standing Calf Raise", target: "15–20 reps", sets: 4 }, { name: "Hanging Leg Raises", target: "AMRAP • Weighted • RPE 10", sets: 3 }, { name: "RKC Plank", target: "15–30 sec", sets: 3 }]},
         Wed: { title: "Day 3: Active Recovery / Rest", finisher: "Light mobility or walking", exercises: [{ name: "Active Recovery / Easy Walk", target: "20–30 min recovery", sets: 1 }]},
-        Thu: { title: "Day 4: Push Hypertrophy", finisher: "Short rest & drop sets", exercises: [{ name: "Incline DB Press", target: "6–10 reps • drop set", sets: 3 }, { name: "DB Shoulder Press", target: "8–12 reps", sets: 3 }, { name: "Machine Fly", target: "15–20 reps • drop set", sets: 3 }, { name: "Lateral Raises (Cable)", target: "15–20 reps • drop set", sets: 4 }, { name: "Triceps Pushdown (V-Bar)", target: "10–15 reps • drop set", sets: 3 }, { name: "Overhead Rope Extension", target: "12–15 reps", sets: 3 }]},
-        Fri: { title: "Day 5: Pull Hypertrophy", finisher: "Maximize metabolic stress", exercises: [{ name: "Pull-ups (Max Reps)", target: "AMRAP", sets: 3 }, { name: "Chest Supported Row", target: "10–15 reps", sets: 3 }, { name: "Straight Arm Pulldown", target: "15–20 reps", sets: 3 }, { name: "Reverse Pec Deck", target: "15–20 reps", sets: 4 }, { name: "Concentration Curl", target: "12–15 reps/arm", sets: 3 }]},
+        Thu: { title: "Day 4: Push Hypertrophy", finisher: "Short rest & drop sets", exercises: [{ name: "Incline DB Press", target: "6–10 reps • drop set", sets: 3 }, { name: "Dumbbell Shoulder Press", target: "8–12 reps", sets: 3 }, { name: "Machine Fly", target: "15–20 reps • drop set", sets: 3 }, { name: "Cable Lateral Raises", target: "15–20 reps • drop set", sets: 4 }, { name: "Tricep Pushdown (V-Bar)", target: "10–15 reps • drop set", sets: 3 }, { name: "Overhead Rope Extension", target: "12–15 reps", sets: 3 }]},
+        Fri: { title: "Day 5: Pull Hypertrophy", finisher: "Maximize metabolic stress", exercises: [{ name: "Pull-Ups", target: "AMRAP • Max Reps", sets: 3 }, { name: "Chest Supported Row", target: "10–15 reps", sets: 3 }, { name: "Straight-Arm Pulldown", target: "15–20 reps", sets: 3 }, { name: "Reverse Pec Deck", target: "15–20 reps", sets: 4 }, { name: "Concentration Curl", target: "12–15 reps/arm", sets: 3 }]},
         Sat: { title: "Day 6: Legs Hypertrophy & Functional", finisher: "Rotate Weekly: MetCon Circuit C or Agility C", exercises: [{ name: "Hack Squat", target: "10–12 reps", sets: 4 }, { name: "DB Walking Lunges", target: "10–15 reps/leg", sets: 3 }, { name: "Leg Extensions", target: "15–20 reps • drop set", sets: 4 }, { name: "Seated Leg Curls", target: "15–20 reps", sets: 3 }, { name: "Calf Press on Leg Press", target: "20–30 reps", sets: 4 }]},
-        Sun: { title: "Day 7: Active Recovery / Rest", finisher: "Stretch & recover", exercises: [{ name: "Optional Easy Walk", target: "20–30 min recovery", sets: 1 }]}
+        Sun: { title: "Day 7: Active Recovery / Rest", finisher: "Stretch & recover", exercises: [{ name: "Active Recovery / Easy Walk", target: "20–30 min recovery", sets: 1 }]}
+      }},
+      { id: "titan_p1", name: "Titan of the Arena: Phase 1", focus: "Push / Legs / Pull / Power / Combat Endurance", desc: "Raw power, high-volume hypertrophy, explosiveness, and combat conditioning.", days: {
+        Mon: { title: "Push — Unstoppable Force", finisher: "Explosive Push-Ups + Daily Grip Ritual", exercises: [{ name: "Barbell Bench Press", target: "5 reps • Heavy", sets: 5 }, { name: "Incline DB Press", target: "8–10 reps", sets: 4 }, { name: "Standing Overhead Press", target: "6–8 reps • Barbell", sets: 4 }, { name: "Weighted Dips", target: "Failure", sets: 4 }, { name: "Arnold Press", target: "10–12 reps", sets: 3 }, { name: "Triceps Pushdown (Rope)", target: "12–15 reps", sets: 3 }, { name: "Cable Lateral Raises", target: "12–15 reps", sets: 4 }, { name: "Explosive Push-Ups", target: "Max reps • Finisher", sets: 3 }]},
+        Tue: { title: "Legs & Core — Earth-Shaking Stance", finisher: "Farmer's Walk + Daily Grip Ritual", exercises: [{ name: "Barbell Back Squat", target: "5 reps • Heavy", sets: 5 }, { name: "Romanian Deadlift (RDL)", target: "8–10 reps", sets: 4 }, { name: "Standing Calf Raise", target: "10 reps • Heavy", sets: 5 }, { name: "Walking Lunges", target: "10 reps/leg", sets: 3 }, { name: "Leg Press", target: "15–20 reps", sets: 4 }, { name: "Hanging Leg Raises", target: "Failure", sets: 4 }, { name: "Ab Wheel Rollout", target: "10–12 reps", sets: 4 }, { name: "Farmer's Walk", target: "50m • Finisher", sets: 3 }]},
+        Wed: { title: "Pull — Forging the Back", finisher: "Farmer's Walk + Dead Hangs + Daily Grip Ritual", exercises: [{ name: "Pull-Ups", target: "Failure • Weighted", sets: 5 }, { name: "Bent-Over Barbell Row", target: "8–10 reps", sets: 4 }, { name: "T-Bar Row", target: "8–10 reps • Heavy", sets: 4 }, { name: "Seated Cable Row", target: "10–12 reps", sets: 3 }, { name: "Heavy Barbell Curls", target: "6–8 reps", sets: 4 }, { name: "Farmer's Walk", target: "50m • Finisher", sets: 3 }, { name: "Dead Hangs", target: "Max time • Grip Work", sets: 3 }]},
+        Thu: { title: "Power & Explosiveness — Triceratops Fist", finisher: "Daily Grip Ritual", exercises: [{ name: "Run (Easy Pace)", target: "20–30 min", sets: 1 }, { name: "Barbell Bench Press", target: "5 reps • Heavy", sets: 5 }, { name: "Wide Grip Lat Pulldown", target: "12 reps", sets: 4 }, { name: "Chest Flys", target: "10 reps", sets: 3 }, { name: "Face Pulls", target: "15 reps", sets: 4 }, { name: "Barbell Curls / Skullcrushers", target: "12 reps each • Superset", sets: 3 }, { name: "Box Jumps", target: "3 reps • Max height", sets: 5 }, { name: "Power Cleans", target: "3 reps • Explosive", sets: 5 }, { name: "Kettlebell Swings (Heavy)", target: "15 reps", sets: 4 }, { name: "Sled Push/Pull", target: "40m • High resistance", sets: 4 }, { name: "Medicine Ball Slams", target: "12 reps • Max force", sets: 3 }]},
+        Fri: { title: "Endurance & Calisthenics — Endless Battle", finisher: "Long-Distance Run + Daily Grip Ritual", exercises: [{ name: "Shadowboxing Warm-up", target: "15 min", sets: 1 }, { name: "Weighted Shadowboxing", target: "3 min • 2–5 lb DBs", sets: 1 }, { name: "AMRAP 20: Arena Circuit", target: "5 Muscle-ups / 20 Push-ups / 25 Squats / 10 Burpees", sets: 1 }, { name: "Bag Work: Controlled Chaos", target: "3 min work / 60s rest", sets: 5 }, { name: "Long-Distance Run", target: "5–10k steady", sets: 1 }]},
+        Sat: { title: "Active Recovery & Rest", finisher: "Mobility & light stretching", exercises: [{ name: "Active Recovery / Easy Walk", target: "20–30 min recovery", sets: 1 }]},
+        Sun: { title: "Full Rest & Recovery", finisher: "Rest & refuel", exercises: [{ name: "Active Recovery / Easy Walk", target: "Rest day", sets: 1 }]}
+      }},
+      { id: "titan_p2", name: "Titan of the Arena: Phase 2", focus: "Upper/Lower Power + Hypertrophy + Combat", desc: "Heavy neurological strength paired with high-volume supersets and combat conditioning.", days: {
+        Mon: { title: "Upper Power — Titan Strength", finisher: "Daily Grip Ritual", exercises: [{ name: "Barbell Bench Press", target: "3–5 reps • Heavy", sets: 5 }, { name: "Pendlay Row", target: "5 reps • Explosive", sets: 5 }, { name: "Weighted Dips", target: "6–8 reps • Heavy", sets: 4 }, { name: "Dumbbell Shoulder Press", target: "6–8 reps • Seated", sets: 4 }, { name: "Close Grip Bench Press", target: "8 reps", sets: 3 }, { name: "Chin-Ups", target: "Failure", sets: 3 }]},
+        Tue: { title: "Lower Power — Earthquake Stomp", finisher: "Daily Grip Ritual", exercises: [{ name: "Barbell Back Squat", target: "3–5 reps • Heavy", sets: 5 }, { name: "Conventional Deadlift", target: "5+ reps • AMRAP top set", sets: 1 }, { name: "Front Squat", target: "6–8 reps", sets: 4 }, { name: "Glute Ham Raise", target: "Failure", sets: 4 }, { name: "Standing Calf Raise", target: "10 reps • 2s pause", sets: 5 }]},
+        Wed: { title: "Active Recovery & Mobility", finisher: "Deep hip/glute recovery", exercises: [{ name: "Low-Intensity Cardio", target: "30–40 min • Walk/jog/bike", sets: 1 }, { name: "Psoas & Hip Release", target: "15 min", sets: 1 }, { name: "Full Body Foam Roll", target: "15 min", sets: 1 }]},
+        Thu: { title: "Upper Hypertrophy — Back Forging", finisher: "Daily Grip Ritual", exercises: [{ name: "Pull-Ups", target: "8–10 reps • Weighted", sets: 5 }, { name: "Incline DB Press / Chest-Supported Rows", target: "10–12 reps each • Superset", sets: 4 }, { name: "Seated Cable Flys / Face Pulls", target: "12–15 reps each • Superset", sets: 3 }, { name: "Cable Lateral Raises", target: "12–15 reps • Drop set final", sets: 4 }, { name: "Single-Arm Preacher Curls", target: "10–12 reps", sets: 3 }, { name: "Overhead Triceps Ext (DB)", target: "10–12 reps", sets: 3 }]},
+        Fri: { title: "Lower Hypertrophy & Explosiveness", finisher: "Daily Grip Ritual", exercises: [{ name: "Pause Squats", target: "8 reps • 2s pause", sets: 4 }, { name: "Hack Squat or Leg Press", target: "15–20 reps", sets: 5 }, { name: "Leg Extensions / Lying Leg Curls", target: "15 reps each • Superset", sets: 4 }, { name: "Bulgarian Split Squats", target: "10–12 reps/leg", sets: 3 }, { name: "Broad Jumps", target: "5 reps • Max distance", sets: 4 }]},
+        Sat: { title: "Combat Conditioning — Final Battle", finisher: "Daily Grip Ritual", exercises: [{ name: "Assault Bike Sprints", target: "20s max / 40s easy", sets: 10 }, { name: "Battle Ropes", target: "45s on / 15s off", sets: 5 }, { name: "Sled Push / Farmer's Walk Medley", target: "20m push + 20m carry", sets: 4 }, { name: "Horse Stance Hold", target: "Max time • Willpower Finisher", sets: 3 }]},
+        Sun: { title: "Full Rest & Recovery", finisher: "Rest & refuel", exercises: [{ name: "Active Recovery / Easy Walk", target: "Rest day", sets: 1 }]}
       }}
     ];
 
@@ -1822,7 +1840,6 @@
       const unlockedCount = trophies.filter(t => t.unlocked).length;
       const pct = Math.round((unlockedCount / trophies.length) * 100);
 
-      // Group trophies 2 per wooden shelf
       let shelvesHtml = "";
       for (let i = 0; i < trophies.length; i += 2) {
         const pair = trophies.slice(i, i + 2);
