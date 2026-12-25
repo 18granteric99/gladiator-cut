@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gladiator Cut — Trophy Room</title>
+  <title>GLADIATOR CUT — Arena & Trophy Room</title>
   <style>
     :root {
-      --bg: #0e0a07;
-      --panel: #19120c;
-      --panel-2: #241910;
+      --bg: #0b0806;
+      --surface: #16100b;
+      --surface-2: #221810;
       --gold: #d4af37;
-      --gold-dim: #7c6222;
+      --gold-soft: rgba(212, 175, 55, 0.35);
       --crimson: #8f1d1d;
-      --text: #f3e8d2;
-      --muted: #b6a587;
-      --border: rgba(212, 175, 55, 0.35);
+      --text: #f3e7d0;
+      --muted: #b5a384;
+      --shelf: linear-gradient(180deg, #3b2a1b 0%, #23180f 55%, #120c07 100%);
     }
 
     * { box-sizing: border-box; }
@@ -22,23 +22,24 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #23170d 0%, var(--bg) 60%);
+      background: radial-gradient(circle at 50% 0%, #2a1b10 0%, var(--bg) 62%);
       color: var(--text);
       min-height: 100vh;
     }
 
-    header {
+    /* Top App Header */
+    .app-header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(14, 10, 7, 0.92);
+      z-index: 20;
+      background: rgba(11, 8, 6, 0.94);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      border-bottom: 1px solid var(--gold-soft);
+      padding: 12px 16px;
     }
 
-    .header-inner {
-      max-width: 1180px;
+    .app-header-inner {
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -47,398 +48,772 @@
       justify-content: space-between;
     }
 
-    .brand h1 {
+    .title-block h1 {
       margin: 0;
-      font-size: 1.2rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 1.25rem;
+      letter-spacing: 0.12em;
       color: var(--gold);
     }
 
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
+    .title-block .sub {
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .controls {
+    .nav-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
 
-    button {
-      background: var(--panel-2);
+    .btn {
+      background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--gold-soft);
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
+      padding: 8px 13px;
+      font-size: 0.86rem;
       cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
     }
 
-    button.active {
-      background: linear-gradient(180deg, #b88b24, #7a5812);
-      color: #fff;
+    .btn:hover { border-color: var(--gold); }
+    .btn.active {
+      background: linear-gradient(180deg, #b88a22, #765410);
       border-color: var(--gold);
-      font-weight: 600;
+      color: #fff;
+      font-weight: 700;
+    }
+    .btn.crimson {
+      background: linear-gradient(180deg, #9d2222, #641212);
+      border-color: #d06666;
+      color: #fff;
+      font-weight: 700;
     }
 
-    main {
-      max-width: 1180px;
+    /* Main Workspace */
+    .workspace {
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 18px 16px 72px;
+      display: grid;
+      grid-template-columns: minmax(310px, 1fr) minmax(420px, 1.45fr);
+      gap: 18px;
+      align-items: start;
     }
 
-    .section-title {
-      margin: 24px 0 12px;
-      font-size: 0.95rem;
-      letter-spacing: 0.12em;
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--gold-soft);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--gold);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 14px;
+    /* Workout Logger (Hall of Iron) */
+    .day-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
-    .trophy-card {
-      background: linear-gradient(180deg, var(--panel-2), var(--panel));
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+    .exercise-list {
       display: flex;
       flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      gap: 10px;
     }
 
-    .trophy-card:hover {
+    .ex-card {
+      background: rgba(11, 8, 6, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .ex-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .ex-name { font-weight: 700; color: var(--text); }
+    .ex-meta { font-size: 0.8rem; color: var(--muted); }
+
+    .log-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+    }
+
+    .log-row input {
+      width: 100%;
+      background: #100b07;
+      border: 1px solid var(--gold-soft);
+      border-radius: 7px;
+      padding: 7px 9px;
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .timer-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--gold-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .timer-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.15rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Trophy Room Shelf Case (4 across) */
+    .trophy-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .shelf-case {
+      background: #0d0906;
+      border: 2px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 14px 12px 18px;
+    }
+
+    .shelf-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 10px 8px 14px;
+      margin-bottom: 10px;
+      border-bottom: 8px solid transparent;
+      border-image: var(--shelf) 1;
+      box-shadow: inset 0 -10px 14px -10px rgba(0, 0, 0, 0.9);
+      position: relative;
+    }
+
+    .shelf-row:last-child { margin-bottom: 0; }
+
+    @media (max-width: 640px) {
+      .shelf-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .shelf-slot {
+      background: #070504;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 8px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .shelf-slot:hover {
       transform: translateY(-2px);
       border-color: var(--gold);
     }
 
-    .trophy-card.locked .art-wrap img {
-      filter: grayscale(1) brightness(0.45) contrast(1.1);
-    }
-
-    .trophy-card.unlocked {
-      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.28), 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .art-wrap {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      background: #090604;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .art-wrap img {
+    .shelf-slot img {
       width: 100%;
-      height: 100%;
+      aspect-ratio: 3 / 4;
       object-fit: cover;
+      border-radius: 5px;
       display: block;
     }
 
-    .img-fallback {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px;
+    .shelf-slot.locked img {
+      filter: grayscale(1) brightness(0.14) contrast(1.35);
+    }
+
+    .shelf-slot.unlocked {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.22);
+    }
+
+    .slot-label {
+      font-size: 0.7rem;
+      line-height: 1.15;
       text-align: center;
       color: var(--muted);
-      font-size: 0.78rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
     }
 
-    .badge {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(14, 10, 7, 0.88);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-    }
+    .shelf-slot.unlocked .slot-label { color: var(--gold); font-weight: 600; }
 
-    .trophy-card.locked .badge {
-      border-color: rgba(255, 255, 255, 0.2);
-      color: var(--muted);
-    }
-
-    .meta {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .meta h3 {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--gold);
-    }
-
-    .meta p {
-      margin: 0;
-      font-size: 0.83rem;
-      line-height: 1.35;
-      color: var(--muted);
-    }
-
-    .file-tag {
-      margin-top: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.74rem;
-      color: #8f7e62;
-    }
-
+    /* Dialogs */
     dialog {
       border: 1px solid var(--gold);
       border-radius: 14px;
-      background: var(--panel);
+      background: var(--surface);
       color: var(--text);
-      max-width: 480px;
+      max-width: 520px;
       width: calc(100% - 24px);
       padding: 0;
     }
 
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.78);
-    }
+    dialog.wide { max-width: 820px; }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.82); }
 
-    .modal-body {
-      padding: 16px;
-    }
-
-    .modal-body img {
+    .modal-inner { padding: 16px; }
+    .modal-inner img.hero-trophy {
       width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
+      max-height: 62vh;
+      object-fit: contain;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      background: #070504;
+      border: 1px solid var(--gold-soft);
     }
 
     .modal-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
       justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .showcase-shelf {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      background: #0b0806;
+      border: 1px solid var(--gold-soft);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .showcase-item {
+      border-bottom: 6px solid #2b1d12;
+      padding-bottom: 6px;
+      text-align: center;
+    }
+
+    .showcase-item img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .showcase-item span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: var(--gold);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>Gladiator Cut Trophy Room</h1>
-        <p id="progressLabel">0 / 32 Unlocked</p>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="title-block">
+        <h1>GLADIATOR CUT</h1>
+        <div class="sub" id="statusBar">Streak: 1d • Volume: 0 lbs • Trophies: 1 / 32</div>
       </div>
-      <div class="controls">
-        <button id="filterAll" class="active" type="button">All</button>
-        <button id="filterUnlocked" type="button">Unlocked</button>
-        <button id="filterLocked" type="button">Locked</button>
-        <button id="resetUnlocks" type="button">Reset</button>
+      <div class="nav-tabs">
+        <button class="btn active" id="tabArena" type="button">Arena + Trophy Room</button>
+        <button class="btn" id="tabLog" type="button">Session Log</button>
+        <button class="btn crimson" id="resetAllBtn" type="button">Reset</button>
       </div>
     </div>
   </header>
 
-  <main id="trophyRoot"></main>
+  <main class="workspace" id="mainWorkspace">
+    <!-- Left: Hall of Iron (Workout App) -->
+    <section class="panel" id="hallOfIron">
+      <div class="panel-head">
+        <h2>Hall of Iron</h2>
+        <span class="sub" id="dayLabel">Monday — Push</span>
+      </div>
 
+      <div class="day-pills" id="dayPills"></div>
+      <div class="exercise-list" id="exerciseList"></div>
+
+      <div class="timer-bar">
+        <div>
+          <div class="sub">Rest Timer</div>
+          <div class="timer-readout" id="timerDisplay">01:30</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn" data-sec="60" type="button">60s</button>
+          <button class="btn" data-sec="90" type="button">90s</button>
+          <button class="btn" data-sec="120" type="button">2m</button>
+          <button class="btn crimson" id="toggleTimerBtn" type="button">Start</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Trophy Room (4-across Shelf Case) -->
+    <section class="panel" id="trophyRoomPanel">
+      <div class="panel-head">
+        <div>
+          <h2>Trophy Room</h2>
+          <div class="sub" id="trophyCountLabel">Spoils of the Arena • 1 / 32 Earned</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn crimson" id="shareShelfBtn" type="button">Share Shelf</button>
+        </div>
+      </div>
+
+      <div class="trophy-toolbar">
+        <button class="btn active" data-filter="all" type="button">All (32)</button>
+        <button class="btn" data-filter="unlocked" type="button">Unlocked</button>
+        <button class="btn" data-filter="locked" type="button">Locked</button>
+      </div>
+
+      <div class="shelf-case" id="shelfCase"></div>
+    </section>
+  </main>
+
+  <section class="panel" id="sessionLogPanel" style="max-width:1320px;margin:18px auto 72px;display:none;">
+    <div class="panel-head">
+      <h2>Logged Sets</h2>
+      <button class="btn" id="backToArenaBtn" type="button">Back to Arena</button>
+    </div>
+    <div id="sessionLogContent" class="sub">No sets logged yet.</div>
+  </section>
+
+  <!-- Enlarged Trophy Modal -->
   <dialog id="trophyModal">
-    <div class="modal-body">
-      <img id="modalImg" alt="" />
-      <h2 id="modalTitle" style="margin:12px 0 4px;color:var(--gold)"></h2>
-      <p id="modalRule" style="margin:0 0 6px;color:var(--text)"></p>
-      <p id="modalFile" class="file-tag"></p>
+    <div class="modal-inner">
+      <img id="modalImg" class="hero-trophy" alt="" />
+      <h3 id="modalTitle" style="margin:12px 0 4px;color:var(--gold);"></h3>
+      <p id="modalRule" style="margin:0 0 6px;color:var(--muted);font-size:0.9rem;"></p>
       <div class="modal-actions">
-        <button id="toggleUnlockBtn" type="button">Toggle Unlock</button>
-        <button id="closeModalBtn" type="button">Close</button>
+        <button class="btn" id="modalToggleBtn" type="button">Toggle Unlock</button>
+        <button class="btn crimson" id="modalShareBtn" type="button">Social Share</button>
+        <button class="btn" id="modalCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Unlocked Shelf Share Modal -->
+  <dialog id="shelfShareModal" class="wide">
+    <div class="modal-inner">
+      <h3 style="margin:0 0 4px;color:var(--gold);">Unlocked Trophy Shelf</h3>
+      <p id="shelfShareSummary" class="sub" style="margin:0 0 12px;"></p>
+      <div class="showcase-shelf" id="shelfShareGrid"></div>
+      <div class="modal-actions">
+        <button class="btn crimson" id="copyShelfTextBtn" type="button">Copy / Share Summary</button>
+        <button class="btn" id="closeShelfShareBtn" type="button">Close</button>
       </div>
     </div>
   </dialog>
 
   <script>
     const TROPHY_BASE_PATH = "trophies/";
-    const STORAGE_KEY = "gladiator_cut_trophies_v2";
+    const STORAGE_KEY = "gladiator_cut_app_state_v1";
+
+    const SPLITS = {
+      Mon: { label: "Monday — Push", exercises: [
+        { name: "Barbell Bench Press", target: "4x6–8" },
+        { name: "Incline Barbell Bench Press", target: "3x8–10" },
+        { name: "Standing Overhead Press", target: "3x8" },
+        { name: "Cable Lateral Raises", target: "4x12–15" }
+      ]},
+      Tue: { label: "Tuesday — Pull", exercises: [
+        { name: "Pull-Ups", target: "4xAMRAP" },
+        { name: "Bent-Over Barbell Row", target: "4x8" },
+        { name: "Seated Cable Row", target: "3x10–12" },
+        { name: "Barbell Curls", target: "3x10" }
+      ]},
+      Wed: { label: "Wednesday — Legs", exercises: [
+        { name: "Barbell Back Squat", target: "4x6" },
+        { name: "Romanian Deadlift (RDL)", target: "3x8–10" },
+        { name: "Bulgarian Split Squats", target: "3x10/leg" },
+        { name: "Hanging Leg Raises", target: "4x12" }
+      ]},
+      Thu: { label: "Thursday — Conditioning", exercises: [
+        { name: "Heavy Bag HIIT Rounds", target: "8x3m" },
+        { name: "T70 Incline Walk", target: "25m" },
+        { name: "Cable Woodchoppers", target: "3x12/side" }
+      ]},
+      Fri: { label: "Friday — Upper Power", exercises: [
+        { name: "Rack Pulls (Below Knees)", target: "3x5" },
+        { name: "Incline Bench Cable Flyes", target: "3x12" },
+        { name: "Hammer Curls", target: "3x12" }
+      ]},
+      Sat: { label: "Saturday — Full Arena", exercises: [
+        { name: "Conventional Deadlift", target: "3x3–5" },
+        { name: "Barbell Hip Thrusts", target: "3x10" },
+        { name: "Bag + Yesoul Bike Circuit", target: "20m" }
+      ]},
+      Sun: { label: "Sunday — Recovery", exercises: [
+        { name: "Active Recovery / Easy Walk", target: "30m" }
+      ]}
+    };
 
     const TROPHIES = [
-      // Core 8
-      { id: "firstblood", group: "Core Trophies", name: "First Blood", file: "t-firstblood.png", rule: "Log your first completed workout." },
-      { id: "10000poundclub", group: "Core Trophies", name: "10,000 lb Club", file: "t-10,000poundclub.png", rule: "Lift 10,000 lbs in a single day." },
-      { id: "centurion", group: "Core Trophies", name: "Centurion", file: "t-centurion.png", rule: "Complete 100 total sets." },
-      { id: "ironwill", group: "Core Trophies", name: "Iron Will", file: "t-ironwill.png", rule: "Reach a 14-day active streak." },
-      { id: "firstquest", group: "Core Trophies", name: "First Quest", file: "t-firstquest.png", rule: "Beat 1 Colosseum challenge." },
-      { id: "collector", group: "Core Trophies", name: "Collector", file: "t-collector.png", rule: "Unlock 10 Arena stickers." },
-      { id: "champion", group: "Core Trophies", name: "Champion", file: "t-champion.png", rule: "Defeat the final Gladiator boss." },
-      { id: "monsterslayer", group: "Core Trophies", name: "Monster Slayer", file: "t-monsterslayer.png", rule: "Defeat the dragon/beast boss challenge." },
-
-      // Expansion 10
-      { id: "nomercy", group: "Expansion Trophies", name: "No Mercy", file: "t-nomercy.png", rule: "Finish 5 workouts with all prescribed sets and reps completed, or hit 3 conditioning/HIIT finishers in one week." },
-      { id: "atlasload", group: "Expansion Trophies", name: "Atlas Load", file: "t-atlasload.png", rule: "Log 250,000 lbs lifetime." },
-      { id: "arenaveteran", group: "Expansion Trophies", name: "Arena Veteran", file: "t-arenaveteran.png", rule: "Complete 25 logged training sessions." },
-      { id: "spartanphalanx", group: "Expansion Trophies", name: "Spartan Phalanx", file: "t-spartanphalanx.png", rule: "Complete every scheduled session in a full Monday–Sunday week across any program." },
-      { id: "emperorofiron", group: "Expansion Trophies", name: "Emperor of Iron", file: "t-emperorofiron.png", rule: "Set a new all-time PR on Bench Press, Squat, Deadlift, or Overhead Press." },
-      { id: "unbroken", group: "Expansion Trophies", name: "Unbroken", file: "t-unbroken.png", rule: "Maintain a 30-day active streak (or 7 straight weeks without missing a scheduled day)." },
-      { id: "praetorian", group: "Expansion Trophies", name: "Praetorian", file: "t-praetorian.png", rule: "Complete 10 sessions using the rest timer without skipping or going past your target window." },
-      { id: "warhorse", group: "Expansion Trophies", name: "Warhorse", file: "t-warhorse.png", rule: "Log 10 bike, treadmill, or heavy-bag conditioning sessions." },
-      { id: "titansforge", group: "Expansion Trophies", name: "Titan's Forge", file: "t-titansforge.png", rule: "Log a full week in Titan Phase 1 and a full week in Titan Phase 2." },
-      { id: "prcarvedinstone", group: "Expansion Trophies", name: "PR Carved in Stone", file: "t-prcarvedinstone.png", rule: "Log 10 total personal records across any exercises." },
-
-      // Extra Arena Trophies (14)
-      { id: "colosseumsovereign", group: "Arena Honors", name: "Colosseum Sovereign", file: "t-colosseumsovereign.png", rule: "Beat every boss battle across all three programs." },
-      { id: "bloodandsand", group: "Arena Honors", name: "Blood & Sand", file: "t-bloodandsand.png", rule: "Log 50 heavy-bag or conditioning rounds total." },
-      { id: "ironclad", group: "Arena Honors", name: "Ironclad", file: "t-ironclad.png", rule: "Complete 20 sessions with zero skipped supersets." },
-      { id: "legionnaire", group: "Arena Honors", name: "Legionnaire", file: "t-legionnaire.png", rule: "Log workouts on 3 different days of the week for 4 straight weeks." },
-      { id: "apexpredator", group: "Arena Honors", name: "Apex Predator", file: "t-apexpredator.png", rule: "Hit a PR on the same lift twice within 30 days." },
-      { id: "dawnpatrol", group: "Arena Honors", name: "Dawn Patrol", file: "t-dawnpatrol.png", rule: "Complete 10 workouts before 8:00 AM." },
-      { id: "midnightgladiator", group: "Arena Honors", name: "Midnight Gladiator", file: "t-midnightgladiator.png", rule: "Complete 10 workouts after 9:00 PM." },
-      { id: "titansgrip", group: "Arena Honors", name: "Titan's Grip", file: "t-titansgrip.png", rule: "Log 25 sets of deadlifts, rows, hangs, or farmer's walks." },
-      { id: "unstoppableforce", group: "Arena Honors", name: "Unstoppable Force", file: "t-unstoppableforce.png", rule: "Move 100,000 lbs in a single week." },
-      { id: "relichunter", group: "Arena Honors", name: "Relic Hunter", file: "t-relichunter.png", rule: "Unlock 50% of all Arena stickers." },
-      { id: "pacingmaster", group: "Arena Honors", name: "Pacing Master", file: "t-pacingmaster.png", rule: "Hit your target rest window on 50 consecutive sets." },
-      { id: "marathonerofthearena", group: "Arena Honors", name: "Marathoner of the Arena", file: "t-marathonerofthearena.png", rule: "Log 30 total miles across treadmill, bike, or sled work." },
-      { id: "threecrownvictor", group: "Arena Honors", name: "Three-Crown Victor", file: "t-threecrownvictor.png", rule: "Complete at least one full week in Gladiator Cut, Spartan, and Titan." },
-      { id: "immortal", group: "Arena Honors", name: "Immortal", file: "t-immortal.png", rule: "Reach a 60-day active streak." }
+      { id: "firstblood", name: "First Blood", file: "t-firstblood.png", rule: "Log your first completed workout." },
+      { id: "10000poundclub", name: "10,000 lb Club", file: "t-10,000poundclub.png", rule: "Lift 10,000 lbs in a single day." },
+      { id: "centurion", name: "Centurion", file: "t-centurion.png", rule: "Complete 100 total sets." },
+      { id: "ironwill", name: "Iron Will", file: "t-ironwill.png", rule: "Reach a 14-day active streak." },
+      { id: "firstquest", name: "First Quest", file: "t-firstquest.png", rule: "Beat 1 Colosseum challenge." },
+      { id: "collector", name: "Collector", file: "t-collector.png", rule: "Unlock 10 Arena stickers." },
+      { id: "champion", name: "Champion", file: "t-champion.png", rule: "Defeat the final Gladiator boss." },
+      { id: "monsterslayer", name: "Monster Slayer", file: "t-monsterslayer.png", rule: "Defeat the dragon/beast boss challenge." },
+      { id: "nomercy", name: "No Mercy", file: "t-nomercy.png", rule: "Finish 5 workouts with all prescribed sets/reps, or hit 3 conditioning/HIIT finishers in one week." },
+      { id: "atlasload", name: "Atlas Load", file: "t-atlasload.png", rule: "Log 250,000 lbs lifetime." },
+      { id: "arenaveteran", name: "Arena Veteran", file: "t-arenaveteran.png", rule: "Complete 25 logged training sessions." },
+      { id: "spartanphalanx", name: "Spartan Phalanx", file: "t-spartanphalanx.png", rule: "Complete every scheduled session in a full Mon–Sun week across any program." },
+      { id: "emperorofiron", name: "Emperor of Iron", file: "t-emperorofiron.png", rule: "Set a new all-time PR on Bench Press, Squat, Deadlift, or Overhead Press." },
+      { id: "unbroken", name: "Unbroken", file: "t-unbroken.png", rule: "Maintain a 30-day active streak (or 7 straight weeks without missing a scheduled day)." },
+      { id: "praetorian", name: "Praetorian", file: "t-praetorian.png", rule: "Complete 10 sessions using the rest timer without skipping or going past your target window." },
+      { id: "warhorse", name: "Warhorse", file: "t-warhorse.png", rule: "Log 10 bike, treadmill, or heavy-bag conditioning sessions." },
+      { id: "titansforge", name: "Titan's Forge", file: "t-titansforge.png", rule: "Log a full week in Titan Phase 1 and a full week in Titan Phase 2." },
+      { id: "prcarvedinstone", name: "PR Carved in Stone", file: "t-prcarvedinstone.png", rule: "Log 10 total personal records across any exercises." },
+      { id: "colosseumsovereign", name: "Colosseum Sovereign", file: "t-colosseumsovereign.png", rule: "Beat every boss battle across all three programs." },
+      { id: "bloodandsand", name: "Blood & Sand", file: "t-bloodandsand.png", rule: "Log 50 heavy-bag or conditioning rounds total." },
+      { id: "ironclad", name: "Ironclad", file: "t-ironclad.png", rule: "Complete 20 sessions with zero skipped supersets." },
+      { id: "legionnaire", name: "Legionnaire", file: "t-legionnaire.png", rule: "Log workouts on 3 different days of the week for 4 straight weeks." },
+      { id: "apexpredator", name: "Apex Predator", file: "t-apexpredator.png", rule: "Hit a PR on the same lift twice within 30 days." },
+      { id: "dawnpatrol", name: "Dawn Patrol", file: "t-dawnpatrol.png", rule: "Complete 10 workouts before 8:00 AM." },
+      { id: "midnightgladiator", name: "Midnight Gladiator", file: "t-midnightgladiator.png", rule: "Complete 10 workouts after 9:00 PM." },
+      { id: "titansgrip", name: "Titan's Grip", file: "t-titansgrip.png", rule: "Log 25 sets of deadlifts, rows, hangs, or farmer's walks." },
+      { id: "unstoppableforce", name: "Unstoppable Force", file: "t-unstoppableforce.png", rule: "Move 100,000 lbs in a single week." },
+      { id: "relichunter", name: "Relic Hunter", file: "t-relichunter.png", rule: "Unlock 50% of all Arena stickers." },
+      { id: "pacingmaster", name: "Pacing Master", file: "t-pacingmaster.png", rule: "Hit your target rest window on 50 consecutive sets." },
+      { id: "marathonerofthearena", name: "Marathoner of the Arena", file: "t-marathonerofthearena.png", rule: "Log 30 total miles across treadmill, bike, or sled work." },
+      { id: "threecrownvictor", name: "Three-Crown Victor", file: "t-threecrownvictor.png", rule: "Complete at least one full week in Gladiator Cut, Spartan, and Titan." },
+      { id: "immortal", name: "Immortal", file: "t-immortal.png", rule: "Reach a 60-day active streak." }
     ];
 
-    let unlocked = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '["firstblood"]'));
-    let filterMode = "all";
-    let activeTrophy = null;
+    const defaultState = {
+      day: "Mon",
+      unlocked: ["firstblood"],
+      logs: [],
+      volume: 0,
+      streak: 1
+    };
 
-    const root = document.getElementById("trophyRoot");
-    const progressLabel = document.getElementById("progressLabel");
-    const modal = document.getElementById("trophyModal");
+    let state = loadState();
+    let trophyFilter = "all";
+    let activeModalTrophy = null;
+    let remainingSec = 90;
+    let timerInterval = null;
 
-    function saveUnlocks() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...unlocked]));
+    function loadState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return parsed ? { ...defaultState, ...parsed } : { ...defaultState };
+      } catch {
+        return { ...defaultState };
+      }
     }
 
-    function trophySrc(file) {
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function trophyUrl(file) {
       return `${TROPHY_BASE_PATH}${file}`;
     }
 
-    function render() {
-      const visible = TROPHIES.filter(t => {
-        const isUnlocked = unlocked.has(t.id);
-        if (filterMode === "unlocked") return isUnlocked;
-        if (filterMode === "locked") return !isUnlocked;
-        return true;
+    function renderHeader() {
+      document.getElementById("statusBar").textContent =
+        `Streak: ${state.streak}d • Volume: ${state.volume.toLocaleString()} lbs • Trophies: ${state.unlocked.length} / ${TROPHIES.length}`;
+      document.getElementById("trophyCountLabel").textContent =
+        `Spoils of the Arena • ${state.unlocked.length} / ${TROPHIES.length} Earned`;
+    }
+
+    function renderHallOfIron() {
+      const pillsEl = document.getElementById("dayPills");
+      pillsEl.innerHTML = Object.keys(SPLITS).map(d =>
+        `<button class="btn ${state.day === d ? "active" : ""}" data-day="${d}" type="button">${d}</button>`
+      ).join("");
+
+      pillsEl.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.day = btn.dataset.day;
+          saveState();
+          renderHallOfIron();
+        });
       });
 
-      progressLabel.textContent = `Spoils of the Arena • ${unlocked.size} / ${TROPHIES.length} Earned`;
+      const split = SPLITS[state.day];
+      document.getElementById("dayLabel").textContent = split.label;
 
-      const groups = [...new Set(visible.map(t => t.group))];
-      root.innerHTML = groups.map(group => {
-        const cards = visible.filter(t => t.group === group).map(t => {
-          const isUnlocked = unlocked.has(t.id);
-          return `
-            <article class="trophy-card ${isUnlocked ? "unlocked" : "locked"}" data-id="${t.id}">
-              <div class="art-wrap">
-                <img src="${trophySrc(t.file)}" alt="${t.name}" loading="lazy"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="img-fallback">🏆<span>${t.file}</span></div>
-                <span class="badge">${isUnlocked ? "Earned" : "Locked"}</span>
-              </div>
-              <div class="meta">
-                <h3>${t.name}</h3>
-                <p>${t.rule}</p>
-                <span class="file-tag">${t.file}</span>
-              </div>
-            </article>
-          `;
-        }).join("");
+      const listEl = document.getElementById("exerciseList");
+      listEl.innerHTML = split.exercises.map((ex, idx) => `
+        <div class="ex-card">
+          <div class="ex-top">
+            <span class="ex-name">${ex.name}</span>
+            <span class="ex-meta">${ex.target}</span>
+          </div>
+          <div class="log-row">
+            <input type="number" placeholder="Weight (lbs)" id="w_${idx}" min="0" step="5" />
+            <input type="number" placeholder="Reps" id="r_${idx}" min="1" step="1" />
+            <button class="btn" data-ex-idx="${idx}" type="button">Log Set</button>
+          </div>
+        </div>
+      `).join("");
 
-        return `<h2 class="section-title">${group}</h2><div class="grid">${cards}</div>`;
-      }).join("");
-
-      root.querySelectorAll(".trophy-card").forEach(card => {
-        card.addEventListener("click", () => {
-          const trophy = TROPHIES.find(x => x.id === card.dataset.id);
-          if (!trophy) return;
-          activeTrophy = trophy;
-          const modalImg = document.getElementById("modalImg");
-          modalImg.onerror = () => { modalImg.style.display = "none"; };
-          modalImg.onload = () => { modalImg.style.display = "block"; };
-          modalImg.src = trophySrc(trophy.file);
-          modalImg.alt = trophy.name;
-          document.getElementById("modalTitle").textContent = trophy.name;
-          document.getElementById("modalRule").textContent = trophy.rule;
-          document.getElementById("modalFile").textContent = `Asset: ${trophySrc(trophy.file)}`;
-          document.getElementById("toggleUnlockBtn").textContent =
-            unlocked.has(trophy.id) ? "Mark Locked" : "Mark Unlocked";
-          modal.showModal();
+      listEl.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.exIdx);
+          const ex = split.exercises[idx];
+          const w = Number(document.getElementById(`w_${idx}`).value) || 0;
+          const r = Number(document.getElementById(`r_${idx}`).value) || 0;
+          if (!r) return;
+          const setVol = w * r;
+          state.volume += setVol;
+          state.logs.unshift({ day: state.day, name: ex.name, weight: w, reps: r, vol: setVol, at: new Date().toLocaleTimeString() });
+          if (!state.unlocked.includes("firstblood")) state.unlocked.push("firstblood");
+          if (state.logs.length >= 100 && !state.unlocked.includes("centurion")) state.unlocked.push("centurion");
+          if (state.volume >= 250000 && !state.unlocked.includes("atlasload")) state.unlocked.push("atlasload");
+          saveState();
+          renderAll();
         });
       });
     }
 
-    document.getElementById("filterAll").addEventListener("click", e => {
-      filterMode = "all";
-      setActiveFilter(e.target);
-      render();
-    });
+    function renderShelfCase() {
+      const unlockedSet = new Set(state.unlocked);
+      const filtered = TROPHIES.filter(t => {
+        const isUnlocked = unlockedSet.has(t.id);
+        if (trophyFilter === "unlocked") return isUnlocked;
+        if (trophyFilter === "locked") return !isUnlocked;
+        return true;
+      });
 
-    document.getElementById("filterUnlocked").addEventListener("click", e => {
-      filterMode = "unlocked";
-      setActiveFilter(e.target);
-      render();
-    });
-
-    document.getElementById("filterLocked").addEventListener("click", e => {
-      filterMode = "locked";
-      setActiveFilter(e.target);
-      render();
-    });
-
-    document.getElementById("resetUnlocks").addEventListener("click", () => {
-      unlocked = new Set();
-      saveUnlocks();
-      render();
-    });
-
-    document.getElementById("toggleUnlockBtn").addEventListener("click", () => {
-      if (!activeTrophy) return;
-      if (unlocked.has(activeTrophy.id)) {
-        unlocked.delete(activeTrophy.id);
-      } else {
-        unlocked.add(activeTrophy.id);
+      const rows = [];
+      for (let i = 0; i < filtered.length; i += 4) {
+        const chunk = filtered.slice(i, i + 4);
+        const slots = chunk.map(t => {
+          const isUnlocked = unlockedSet.has(t.id);
+          return `
+            <button class="shelf-slot ${isUnlocked ? "unlocked" : "locked"}" data-id="${t.id}" type="button" title="${t.name}">
+              <img src="${trophyUrl(t.file)}" alt="${t.name}" loading="lazy" />
+              <span class="slot-label">${t.name}</span>
+            </button>
+          `;
+        }).join("");
+        rows.push(`<div class="shelf-row">${slots}</div>`);
       }
-      saveUnlocks();
-      document.getElementById("toggleUnlockBtn").textContent =
-        unlocked.has(activeTrophy.id) ? "Mark Locked" : "Mark Unlocked";
-      render();
-    });
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => modal.close());
+      const shelfCase = document.getElementById("shelfCase");
+      shelfCase.innerHTML = rows.join("") || `<div class="sub">No trophies match this filter.</div>`;
 
-    function setActiveFilter(btn) {
-      document.querySelectorAll(".controls button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      shelfCase.querySelectorAll(".shelf-slot").forEach(slot => {
+        slot.addEventListener("click", () => openTrophyModal(slot.dataset.id));
+      });
     }
 
-    window.unlockGladiatorTrophy = function(id) {
-      if (!TROPHIES.some(t => t.id === id)) return;
-      unlocked.add(id);
-      saveUnlocks();
-      render();
-    };
+    function renderLogs() {
+      const el = document.getElementById("sessionLogContent");
+      if (!state.logs.length) {
+        el.textContent = "No sets logged yet.";
+        return;
+      }
+      el.innerHTML = state.logs.slice(0, 50).map(l =>
+        `<div style="padding:6px 0;border-bottom:1px solid rgba(212,175,55,0.15);">${l.at} • <strong>${l.day}</strong> — ${l.name}: ${l.weight} lbs × ${l.reps} (${l.vol} lbs)</div>`
+      ).join("");
+    }
 
-    render();
+    function openTrophyModal(id) {
+      const trophy = TROPHIES.find(t => t.id === id);
+      if (!trophy) return;
+      activeModalTrophy = trophy;
+      const modal = document.getElementById("trophyModal");
+      const img = document.getElementById("modalImg");
+      const isUnlocked = state.unlocked.includes(trophy.id);
+      img.src = trophyUrl(trophy.file);
+      img.alt = trophy.name;
+      img.style.filter = isUnlocked ? "none" : "grayscale(1) brightness(0.22) contrast(1.3)";
+      document.getElementById("modalTitle").textContent = `${trophy.name} ${isUnlocked ? "• UNLOCKED" : "• LOCKED"}`;
+      document.getElementById("modalRule").textContent = trophy.rule;
+      document.getElementById("modalToggleBtn").textContent = isUnlocked ? "Mark Locked" : "Mark Unlocked";
+      modal.showModal();
+    }
+
+    async function sharePayload(title, text, url) {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch {}
+      }
+      try {
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        alert("Share summary copied to clipboard.");
+      } catch {
+        alert(text);
+      }
+    }
+
+    // Filter buttons
+    document.querySelectorAll(".trophy-toolbar .btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        trophyFilter = btn.dataset.filter;
+        document.querySelectorAll(".trophy-toolbar .btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderShelfCase();
+      });
+    });
+
+    // Shelf share modal (shows unlocked trophies in small shelf form)
+    document.getElementById("shareShelfBtn").addEventListener("click", () => {
+      const unlockedList = TROPHIES.filter(t => state.unlocked.includes(t.id));
+      document.getElementById("shelfShareSummary").textContent =
+        `${unlockedList.length} / ${TROPHIES.length} Trophies Unlocked • ${state.volume.toLocaleString()} lbs Total Volume`;
+      document.getElementById("shelfShareGrid").innerHTML = unlockedList.length
+        ? unlockedList.map(t => `
+            <div class="showcase-item">
+              <img src="${trophyUrl(t.file)}" alt="${t.name}" />
+              <span>${t.name}</span>
+            </div>
+          `).join("")
+        : `<div class="sub">No unlocked trophies yet.</div>`;
+      document.getElementById("shelfShareModal").showModal();
+    });
+
+    document.getElementById("copyShelfTextBtn").addEventListener("click", () => {
+      const names = TROPHIES.filter(t => state.unlocked.includes(t.id)).map(t => t.name).join(", ");
+      sharePayload(
+        "Gladiator Cut Trophy Shelf",
+        `Gladiator Cut Trophy Shelf (${state.unlocked.length}/${TROPHIES.length}): ${names || "Starting out"}`,
+        window.location.href
+      );
+    });
+
+    document.getElementById("closeShelfShareBtn").addEventListener("click", () => {
+      document.getElementById("shelfShareModal").close();
+    });
+
+    // Single trophy modal actions
+    document.getElementById("modalToggleBtn").addEventListener("click", () => {
+      if (!activeModalTrophy) return;
+      const idx = state.unlocked.indexOf(activeModalTrophy.id);
+      if (idx >= 0) state.unlocked.splice(idx, 1);
+      else state.unlocked.push(activeModalTrophy.id);
+      saveState();
+      renderAll();
+      openTrophyModal(activeModalTrophy.id);
+    });
+
+    document.getElementById("modalShareBtn").addEventListener("click", () => {
+      if (!activeModalTrophy) return;
+      sharePayload(
+        `Gladiator Cut — ${activeModalTrophy.name}`,
+        `Unlocked "${activeModalTrophy.name}" in Gladiator Cut: ${activeModalTrophy.rule}`,
+        window.location.href
+      );
+    });
+
+    document.getElementById("modalCloseBtn").addEventListener("click", () => {
+      document.getElementById("trophyModal").close();
+    });
+
+    // Tabs & Reset
+    document.getElementById("tabArena").addEventListener("click", () => {
+      document.getElementById("mainWorkspace").style.display = "grid";
+      document.getElementById("sessionLogPanel").style.display = "none";
+      document.getElementById("tabArena").classList.add("active");
+      document.getElementById("tabLog").classList.remove("active");
+    });
+
+    document.getElementById("tabLog").addEventListener("click", () => {
+      document.getElementById("mainWorkspace").style.display = "none";
+      document.getElementById("sessionLogPanel").style.display = "block";
+      document.getElementById("tabLog").classList.add("active");
+      document.getElementById("tabArena").classList.remove("active");
+    });
+
+    document.getElementById("backToArenaBtn").addEventListener("click", () => {
+      document.getElementById("tabArena").click();
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      state = { ...defaultState, unlocked: ["firstblood"] };
+      saveState();
+      renderAll();
+    });
+
+    // Rest timer
+    function updateTimerDisplay() {
+      const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+      const s = String(remainingSec % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+
+    document.querySelectorAll(".timer-bar [data-sec]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        remainingSec = Number(btn.dataset.sec);
+        updateTimerDisplay();
+      });
+    });
+
+    document.getElementById("toggleTimerBtn").addEventListener("click", e => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        e.target.textContent = "Start";
+        return;
+      }
+      e.target.textContent = "Pause";
+      timerInterval = setInterval(() => {
+        if (remainingSec > 0) {
+          remainingSec -= 1;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          e.target.textContent = "Start";
+        }
+      }, 1000);
+    });
+
+    function renderAll() {
+      renderHeader();
+      renderHallOfIron();
+      renderShelfCase();
+      renderLogs();
+    }
+
+    updateTimerDisplay();
+    renderAll();
   </script>
 </body>
 </html>
